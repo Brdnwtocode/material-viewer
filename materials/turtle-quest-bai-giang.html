@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài giảng Turtle Quest: cú pháp và tư duy làm game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--bg:#f2f8f8;--fg:#0b2530;--mu:#4a6670;--ln:#c9dde0;--cd:#fff;--ac:#0e8f7e;--wn:#b45309;--er:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#041f2b;--fg:#e8f6f4;--mu:#8fb3bb;--ln:#164354;--cd:#0a2c3b;--ac:#2dd4bf;--wn:#fbbf24;--er:#ff8a80}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#041f2b;--fg:#e8f6f4;--mu:#8fb3bb;--ln:#164354;--cd:#0a2c3b;--ac:#2dd4bf;--wn:#fbbf24;--er:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.7 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 18px 90px}
+h1{font-size:clamp(32px,7vw,54px);line-height:1.06;margin:0 0 8px;letter-spacing:-.02em}h1 span{color:var(--ac)}
+h2{font-size:25px;line-height:1.25;margin:58px 0 8px;padding-top:14px;border-top:3px solid var(--fg)}
+h2 small{display:block;font-size:13px;font-weight:500;color:var(--ac);margin-bottom:3px}
+h3{font-size:18px;margin:26px 0 6px}
+.sub{color:var(--mu);font-size:18px;margin:0 0 16px}a{color:var(--ac)}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+code{font-size:.87em;background:var(--ln);padding:1px 6px;border-radius:4px}
+pre{background:var(--cd);border:1px solid var(--ln);border-left:4px solid var(--ac);padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6;margin:12px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+nav a{text-decoration:none;border:1px solid var(--ac);padding:5px 12px;border-radius:99px;font-size:14px;font-weight:500}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:14px 16px}.card b{color:var(--ac)}.card p{margin:4px 0 0;font-size:15px}
+.tip,.bug{border-left:4px solid var(--ac);background:var(--cd);padding:8px 14px;margin:12px 0;border-radius:0 8px 8px 0;font-size:15.5px}
+.bug{border-color:var(--wn)}.tip b{color:var(--ac)}.bug b{color:var(--wn)}
+.fig{margin:18px 0;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mu);margin-top:4px}
+.fig text{font:13px "Be Vietnam Pro",system-ui,sans-serif;fill:var(--fg)}.fig .m{font-family:"JetBrains Mono",monospace;font-size:12px}.fig .a{fill:var(--ac)}
+.fig .n{fill:var(--cd);stroke:var(--ac);stroke-width:2}.fig .l{fill:none;stroke:var(--mu);stroke-width:2}
+.demo{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;margin:16px 0}
+.demo h4{margin:0 0 8px;font-size:15px;color:var(--ac)}
+button{font:500 14px "Be Vietnam Pro",system-ui,sans-serif;padding:8px 13px;border:1px solid var(--ac);background:none;color:var(--fg);border-radius:8px;cursor:pointer;margin:4px 6px 4px 0}
+button.p{background:var(--ac);color:var(--bg)}
+button:focus-visible,canvas:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+canvas{max-width:100%;height:auto;border:1px solid var(--ln);border-radius:8px;display:block;background:var(--bg)}
+.out{font:13px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;color:var(--mu);margin:8px 0 0;min-height:1.5em}
+.br div{font:14px "JetBrains Mono",monospace;padding:4px 10px;border-radius:6px;border:1px solid transparent}.br .on{background:var(--ac);color:var(--bg);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--ac)}
+table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;border-bottom:2px solid var(--fg);padding:6px 8px 6px 0}td{border-top:1px solid var(--ln);padding:7px 8px 7px 0;vertical-align:top}.sc{overflow-x:auto}
+.q{margin:16px 0}.q button{display:block;width:100%;text-align:left;font-weight:400;border-color:var(--ln)}
+.q .ok{background:var(--ac);color:var(--bg);border-color:var(--ac)}.q .no{background:var(--er);color:#fff;border-color:var(--er)}
+</style></head><body><main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--mu)"/></marker></defs></svg>
+<h1>Bài giảng <span>Turtle Quest</span></h1>
+<p class="sub">Cú pháp mới, và quan trọng hơn: cách nghĩ của người làm game. Đọc, thử các demo, rồi mới viết code.</p>
+<nav><a href="#tuduy">Tư duy</a><a href="#l1">Level 1</a><a href="#l2">Level 2</a><a href="#l3">Level 3</a><a href="#l4">Level 4</a><a href="#l5">Level 5</a><a href="#boss">Boss</a><a href="#nangcao">Nâng cao</a><a href="#loi">Gỡ lỗi</a><a href="#quiz">Câu đố</a></nav>
+
+<h2 id="tuduy"><small>Bắt đầu từ đây</small>Bốn cách nghĩ của người làm game</h2>
+<div class="gr">
+<div class="card"><b>1. Chia nhỏ</b><p>Game lớn là nhiều mảnh nhỏ ghép lại. Làm xong từng mảnh, chạy thử, rồi mới ghép.</p></div>
+<div class="card"><b>2. Mọi thứ là đối tượng</b><p>Con rắn, thức ăn, bảng điểm: mỗi thứ <u>nhớ</u> vài thông tin (vị trí, màu) và biết <u>làm</u> vài việc (đi, hiện, biến mất).</p></div>
+<div class="card"><b>3. Chờ rồi phản ứng</b><p>Game không hỏi liên tục “đã bấm phím chưa?”. Nó đăng ký: “khi có phím, gọi hàm này”.</p></div>
+<div class="card"><b>4. Nhỏ, chạy, sửa</b><p>Viết 3 dòng, chạy. Viết thêm 3 dòng, chạy. Lỗi sẽ luôn nằm ở 3 dòng mới nhất.</p></div></div>
+<figure class="fig"><svg viewBox="0 0 460 250" role="img" aria-label="Cây chia nhỏ game Snake"><path class="l" d="M230 52V70M60 70H400M60 70V82M170 70V82M290 70V82M400 70V82M290 124V150M240 150H340M240 150V162M340 150V162"/>
+<rect class="n" x="170" y="14" width="120" height="38" rx="8"/><text x="230" y="38" text-anchor="middle">Game Snake</text>
+<rect class="n" x="14" y="82" width="92" height="42" rx="8"/><text x="60" y="108" text-anchor="middle">Cửa sổ</text>
+<rect class="n" x="124" y="82" width="92" height="42" rx="8"/><text x="170" y="108" text-anchor="middle">Bảng điểm</text>
+<rect class="n" x="244" y="82" width="92" height="42" rx="8"/><text x="290" y="108" text-anchor="middle">Con rắn</text>
+<rect class="n" x="354" y="82" width="92" height="42" rx="8"/><text x="400" y="108" text-anchor="middle">Thức ăn</text>
+<rect class="n" x="194" y="162" width="92" height="42" rx="8"/><text x="240" y="188" text-anchor="middle">Đầu rắn</text>
+<rect class="n" x="294" y="162" width="92" height="42" rx="8"/><text x="340" y="188" text-anchor="middle">Thân rắn</text>
+<text class="a m" x="60" y="142" text-anchor="middle">Level 1</text><text class="a m" x="170" y="142" text-anchor="middle">Level 5</text><text class="a m" x="400" y="142" text-anchor="middle">Level 3</text><text class="a m" x="240" y="222" text-anchor="middle">Level 4</text><text class="a m" x="340" y="222" text-anchor="middle">Level 2</text></svg>
+<figcaption>Chia nhỏ game Snake. Mỗi level luyện một nhánh của cái cây này.</figcaption></figure>
+<h3>Ba câu hỏi cho mỗi “thứ” trong game</h3>
+<div class="sc"><table><tr><th>Thứ</th><th>Nhớ gì? (biến)</th><th>Làm gì? (hàm)</th><th>Khi nào? (sự kiện)</th></tr>
+<tr><td>Con rùa</td><td>vị trí, hướng, màu</td><td><code>forward</code>, <code>setheading</code></td><td>khi bấm phím mũi tên</td></tr>
+<tr><td>Bảng điểm</td><td><code>diem</code>, <code>thoi_gian</code></td><td><code>write</code>, <code>clear</code></td><td>khi ăn điểm, mỗi giây</td></tr>
+<tr><td>Kho báu</td><td>danh sách <code>kho_bau</code></td><td>xuất hiện, biến mất</td><td>mỗi 1,5 giây, khi rùa chạm</td></tr></table></div>
+<div class="tip"><b>Liên hệ bài trước:</b> “nhớ gì” là <em>thuộc tính</em>, “làm gì” là <em>phương thức</em> của một đối tượng. Mỗi <code>Turtle()</code> chính là một đối tượng được tạo từ khuôn <code>class Turtle</code>.</div>
+
+<h2 id="l1"><small>Level 1</small>Dựng sân khấu: Screen và tracer</h2>
+<pre>import turtle
+man_hinh = turtle.Screen()                 # chỉ có MỘT cửa sổ cho cả game
+man_hinh.setup(width=600, height=600)      # kích thước (pixel)
+man_hinh.title("Sân chơi của Rùa")         # tên trên thanh tiêu đề
+man_hinh.bgcolor("midnightblue")           # màu nền
+man_hinh.tracer(0)                         # tắt hoạt họa
+# ... tạo và vẽ mọi thứ ở đây ...
+man_hinh.update()                          # "mở màn": hiện mọi thứ cùng lúc
+man_hinh.mainloop()                        # giữ cửa sổ mở và chờ sự kiện</pre>
+<div class="tip"><b>Ý tưởng:</b> bình thường turtle vẽ chậm từng bước để em nhìn thấy rùa đi. Trong game ta muốn nhanh và mượt, nên <b>kéo màn lại</b> (<code>tracer(0)</code>), dựng xong cảnh rồi <b>mở màn</b> (<code>update()</code>). Hãy thử demo:</div>
+<div class="demo"><h4>Demo: tracer bật và tắt</h4><canvas id="c1" width="320" height="110"></canvas>
+<button id="a1">tracer(1): vẽ từng chấm</button><button id="a2" class="p">tracer(0) + update(): hiện một lần</button></div>
+<div class="bug"><b>Lỗi hay gặp:</b> đã <code>tracer(0)</code> mà quên <code>update()</code> thì cửa sổ trống trơn. Và mọi dòng viết <u>sau</u> <code>mainloop()</code> sẽ không bao giờ chạy.</div>
+
+<h2 id="l2"><small>Level 2</small>Nhiều đối tượng và danh sách</h2>
+<pre>quan_doan = []                       # danh sách rỗng: một dãy ngăn để cất rùa
+for i in range(6):
+    con = turtle.Turtle()            # tạo MỘT con rùa mới, có trí nhớ riêng
+    con.shape("turtle")
+    con.color(mau[i])
+    con.penup()
+    con.goto(-200 + i * 80, -150)    # cách nhau 80 bước
+    quan_doan.append(con)            # cất vào ngăn kế tiếp
+
+for con in quan_doan:                # ra lệnh cho CẢ đội
+    con.setheading(90)
+    con.forward(100)</pre>
+<figure class="fig"><svg viewBox="0 0 400 130" role="img" aria-label="Danh sách các con rùa"><g class="m">
+<rect class="n" x="8" y="44" width="56" height="44" rx="6"/><rect class="n" x="72" y="44" width="56" height="44" rx="6"/><rect class="n" x="136" y="44" width="56" height="44" rx="6"/><rect class="n" x="200" y="44" width="56" height="44" rx="6"/><rect class="n" x="264" y="44" width="56" height="44" rx="6"/><rect class="n" x="328" y="44" width="56" height="44" rx="6"/></g>
+<circle cx="36" cy="66" r="12" fill="#e53935"/><circle cx="100" cy="66" r="12" fill="#fb8c00"/><circle cx="164" cy="66" r="12" fill="#fdd835"/><circle cx="228" cy="66" r="12" fill="#43a047"/><circle cx="292" cy="66" r="12" fill="#1e88e5"/><circle cx="356" cy="66" r="12" fill="#8e24aa"/>
+<g class="m" text-anchor="middle"><text x="36" y="34">[0]</text><text x="100" y="34">[1]</text><text x="164" y="34">[2]</text><text x="228" y="34">[3]</text><text x="292" y="34">[4]</text><text x="356" y="34">[5]</text></g>
+<text x="200" y="116" text-anchor="middle">quan_doan: các ngăn đánh số từ 0, mỗi ngăn giữ một con rùa</text></svg>
+<figcaption>Danh sách là một dãy ngăn có số thứ tự. Ngăn đầu tiên là số 0, không phải số 1.</figcaption></figure>
+<div class="tip"><b>Ý tưởng:</b> <code>turtle.Turtle()</code> giống một cái khuôn làm bánh: mỗi lần dùng ra một chiếc bánh mới, màu và vị trí riêng. Biến <code>con</code> chỉ là cái nhãn dán vào con rùa của vòng lặp hiện tại. Muốn giữ cả đội thì phải cất vào danh sách.</div>
+<div class="bug"><b>Lỗi hay gặp:</b> tạo rùa trong vòng lặp nhưng quên <code>append</code>. Khi đó em chỉ còn điều khiển được con rùa cuối cùng.</div>
+<p><b>Thêm:</b> <code>for thu_tu, con in enumerate(quan_doan):</code> cho em cả số thứ tự lẫn con rùa. <code>len(quan_doan)</code> cho biết có bao nhiêu con.</p>
+
+<h2 id="l3"><small>Level 3</small>Ngẫu nhiên và ra quyết định</h2>
+<pre>import random
+kho_bau = (random.randint(-250, 250), random.randint(-250, 250))   # chỗ giấu bí mật
+
+def danh_gia(d):                 # d = khoảng cách từ chỗ đoán tới kho báu
+    if d < 20:
+        return "TÌM THẤY!"
+    elif d < 80:
+        return "NÓNG!"
+    elif d < 160:
+        return "ẤM"
+    else:
+        return "LẠNH"</pre>
+<div class="tip"><b>Ý tưởng:</b> Python đọc <code>if / elif / else</code> từ trên xuống và <b>dừng ngay ở nhánh đúng đầu tiên</b>. Vì vậy phải xếp điều kiện từ nhỏ đến lớn. Kéo thanh trượt, rồi thử xếp sai thứ tự:</div>
+<div class="demo"><h4>Demo: nhánh nào được chọn?</h4>
+<label>d = <b id="v2">100</b> <input id="s2" type="range" min="0" max="250" value="100" aria-label="khoảng cách d"></label>
+<div class="br" id="b2"></div>
+<label><input type="checkbox" id="w2"> Xếp sai thứ tự (kiểm tra <code>d &lt; 160</code> trước)</label><div class="out" id="o2"></div></div>
+<h3>Khoảng cách tính thế nào?</h3>
+<p>Hai điểm cách nhau <code>dx</code> theo chiều ngang và <code>dy</code> theo chiều dọc. Đường thẳng nối chúng là cạnh huyền của một tam giác vuông (định lý Pythagoras):</p>
+<pre>d = ((x1 - x2) ** 2 + (y1 - y2) ** 2) ** 0.5     # tự tính
+d = hero.distance(sao)                           # turtle tính sẵn cho em</pre>
+<div class="tip"><b>Mẹo:</b> game không cần hai thứ “chạm đúng từng pixel”. Ta chỉ hỏi <code>distance &lt; 20</code>: “đủ gần chưa?”.</div>
+
+<h2 id="l4"><small>Level 4</small>Sự kiện: đừng hỏi, hãy đăng ký</h2>
+<pre>def di_chuyen(huong):            # hàm sẽ chạy MỖI KHI có sự kiện
+    hero.setheading(huong)       # 0 phải, 90 lên, 180 trái, 270 xuống
+    hero.forward(20)
+    kiem_tra_an()
+
+man_hinh.listen()                                         # bật tai nghe bàn phím
+man_hinh.onkeypress(lambda: di_chuyen(90), "Up")          # khi bấm Up, gọi di_chuyen(90)
+man_hinh.onclick(dich_chuyen)                             # khi click, gọi dich_chuyen(x, y)</pre>
+<div class="tip"><b>Ý tưởng:</b> giống chuông cửa: em không đứng nhìn cửa cả ngày, em nhờ chuông báo khi có khách. <code>onkeypress</code> là việc dặn: “khi có phím này, hãy gọi hàm kia”. Hàm đó gọi là <b>trình xử lý sự kiện</b>. Hãy thử demo, bấm phím mũi tên khi đã bấm vào khung (hoặc dùng nút), và click để dịch chuyển:</div>
+<div class="demo"><h4>Demo: phím, chuột và khoảng cách</h4>
+<canvas id="c3" width="360" height="240" tabindex="0" aria-label="Sân chơi demo, dùng phím mũi tên"></canvas>
+<div><button data-h="90">↑ Up</button><button data-h="180">← Left</button><button data-h="270">↓ Down</button><button data-h="0">→ Right</button></div>
+<div class="out" id="o3"></div></div>
+<div class="bug"><b>Hai lỗi kinh điển:</b><br>1) Viết <code>onkeypress(di_chuyen(90), "Up")</code> có ngoặc: hàm chạy ngay lập tức và không chờ phím nào cả. Chỉ đưa <u>tên hàm</u>, hoặc bọc bằng <code>lambda</code> khi cần truyền giá trị.<br>2) Quên <code>listen()</code>: cửa sổ không nghe được phím.</div>
+<p><b>lambda là gì?</b> Một hàm nhỏ không tên. <code>lambda: di_chuyen(90)</code> nghĩa là “một hàm, khi gọi thì chạy <code>di_chuyen(90)</code>”.</p>
+
+<h2 id="l5"><small>Level 5</small>Trạng thái và thời gian</h2>
+<pre>diem = 0                         # TRẠNG THÁI: những biến cho biết game đang ra sao
+thoi_gian = 30
+
+def ve_bang():
+    bang.clear()                                              # xóa chữ cũ
+    bang.write(f"Điểm: {diem}   Thời gian: {thoi_gian}",     # viết chữ mới
+               align="center", font=("Arial", 20, "bold"))
+
+def dem_nguoc():
+    global thoi_gian                    # cho phép hàm SỬA biến bên ngoài
+    thoi_gian -= 1
+    ve_bang()
+    if thoi_gian > 0:
+        man_hinh.ontimer(dem_nguoc, 1000)    # hẹn giờ gọi lại CHÍNH NÓ sau 1 giây
+    else:
+        ket_thuc()</pre>
+<div class="tip"><b>Ý tưởng 1, trạng thái:</b> game là một cuốn sổ ghi điểm, thời gian, vị trí. Mỗi sự kiện sửa cuốn sổ, rồi ta vẽ lại màn hình cho khớp với sổ.<br><b>Ý tưởng 2, đồng hồ:</b> không dùng <code>while True</code> với <code>sleep</code>, vì vòng lặp đó chiếm hết thời gian và cửa sổ không còn nghe được phím hay click. Thay vào đó ta nhờ <code>ontimer</code> đặt báo thức, và hàm tự đặt báo thức tiếp theo.</div>
+<div class="demo"><h4>Demo: chuỗi báo thức (chạy nhanh hơn thật)</h4><button id="a4" class="p">Chạy dem_nguoc()</button><div class="out" id="o4"></div></div>
+<div class="bug"><b>Lỗi hay gặp:</b> thiếu <code>global diem</code> thì Python báo lỗi hoặc tạo biến mới trong hàm. Quên <code>clear()</code> thì chữ mới chồng lên chữ cũ.</div>
+
+<h2 id="boss"><small>Boss</small>Ghép tất cả: game chạy bằng sự kiện</h2>
+<figure class="fig"><svg viewBox="0 0 480 215" role="img" aria-label="Sự kiện, hàm xử lý, trạng thái và màn hình"><g class="n"><rect x="5" y="20" width="95" height="40" rx="8"/><rect x="5" y="85" width="95" height="40" rx="8"/><rect x="5" y="150" width="95" height="40" rx="8"/><rect x="130" y="20" width="110" height="40" rx="8"/><rect x="130" y="85" width="110" height="40" rx="8"/><rect x="130" y="150" width="110" height="40" rx="8"/><rect x="270" y="40" width="95" height="130" rx="8"/><rect x="392" y="75" width="83" height="60" rx="8"/></g>
+<path class="l" d="M100 40H128M100 105H128M100 170H128M240 40L268 70M240 105H268M240 170L268 140M365 105H390" marker-end="url(#ar)"/>
+<g text-anchor="middle"><text x="52" y="44">Bàn phím</text><text x="52" y="109">Chuột</text><text x="52" y="174">Đồng hồ</text>
+<text class="m" x="185" y="44">di_chuyen()</text><text class="m" x="185" y="109">dich_chuyen()</text><text class="m" x="185" y="174">dem_nguoc()</text>
+<text x="317" y="82" class="a">Trạng thái</text><text class="m" x="317" y="104">diem</text><text class="m" x="317" y="122">thoi_gian</text><text class="m" x="317" y="140">kho_bau</text>
+<text x="433" y="102">Màn hình</text><text class="m" x="433" y="120">update()</text></g></svg>
+<figcaption>Sự kiện gọi hàm xử lý, hàm sửa trạng thái, cuối cùng <code>update()</code> vẽ lại màn hình.</figcaption></figure>
+<h3>Duyệt danh sách an toàn</h3>
+<pre>for k in kho_bau[:]:                  # [:] = duyệt trên một BẢN SAO
+    if hero.distance(k) &lt; 20:
+        k.hideturtle()                # ẩn kho báu
+        kho_bau.remove(k)             # bỏ khỏi danh sách thật
+        diem += 1</pre>
+<div class="bug"><b>Vì sao có <code>[:]</code>?</b> Nếu vừa duyệt vừa xóa chính danh sách đó, Python bị “lệch ngăn” và bỏ sót phần tử. Duyệt bản sao thì danh sách thật xóa thoải mái.</div>
+<h3>Điểm móc: thêm tính năng mà không sửa code chính</h3>
+<pre>khi_nhat = []                                  # ổ cắm rỗng, khai báo từ đầu
+for ham in khi_nhat:                           # code chính chỉ gọi những gì đã cắm vào
+    ham()
+
+khi_nhat.append(lambda: phat_not(988, 80))     # cắm thêm âm thanh
+khi_nhat.append(hieu_ung_nhap_nhay)            # cắm thêm hiệu ứng</pre>
+<div class="tip"><b>Ý tưởng:</b> như ổ điện nhiều chấu. Code chính không cần biết em cắm gì. Nhờ vậy mỗi bạn thêm âm nhạc, hiệu ứng, bom, mà không làm hỏng phần đã chạy tốt.</div>
+
+<h2 id="nangcao"><small>Thử thách 🧠</small>Công cụ của người làm game chuyên nghiệp</h2>
+<div class="gr">
+<div class="card"><b>Từ điển (dict)</b><p>Tủ có nhãn: tìm theo tên, không theo số thứ tự.</p><pre>diem = {"An": 12, "Binh": 9}
+diem["An"] = max(diem["An"], 15)</pre></div>
+<div class="card"><b>Sắp xếp top 3</b><p><code>lambda kv: kv[1]</code> nói “sắp theo điểm”.</p><pre>sorted(diem.items(),
+  key=lambda kv: kv[1],
+  reverse=True)[:3]</pre></div>
+<div class="card"><b>json: ghi sổ</b><p>Lưu vào file để lần sau mở game vẫn còn điểm cao.</p><pre>with open("scores.json", "w") as f:
+    json.dump(diem, f)</pre></div>
+<div class="card"><b>try / except</b><p>Kế hoạch dự phòng khi chuyện không như ý (chưa có file).</p><pre>try:
+    f = open("scores.json")
+except FileNotFoundError:
+    diem = {}</pre></div>
+<div class="card"><b>class</b><p>Khuôn riêng cho nhân vật: có tên, HP, và biết bị đánh.</p><pre>class Linh(turtle.Turtle):
+    def __init__(self, ten, hp):
+        super().__init__(shape="turtle")
+        self.ten = ten
+        self.hp = hp</pre></div></div>
+
+<h2 id="loi"><small>Đấu trường lỗi</small>Gặp lỗi? Đọc triệu chứng, tìm nguyên nhân</h2>
+<div class="sc"><table><tr><th>Triệu chứng</th><th>Nguyên nhân thường gặp</th><th>Cách sửa</th></tr>
+<tr><td>Cửa sổ trống trơn</td><td>Quên <code>update()</code> sau <code>tracer(0)</code></td><td>Gọi <code>update()</code> sau khi vẽ</td></tr>
+<tr><td>Bấm phím không có gì xảy ra</td><td>Quên <code>listen()</code>, hoặc viết <code>ham()</code> có ngoặc</td><td>Gọi <code>listen()</code>, truyền tên hàm hoặc <code>lambda</code></td></tr>
+<tr><td><code>NameError</code></td><td>Gõ sai tên biến/hàm, hoặc dùng trước khi tạo</td><td>So tên với chỗ tạo, kiểm tra chữ hoa chữ thường</td></tr>
+<tr><td><code>UnboundLocalError</code></td><td>Sửa biến ngoài hàm mà thiếu <code>global</code></td><td>Thêm <code>global ten_bien</code> đầu hàm</td></tr>
+<tr><td><code>IndentationError</code></td><td>Thụt lề sai</td><td>Các dòng cùng khối phải thụt đều nhau (4 dấu cách)</td></tr>
+<tr><td>Chữ chồng lên nhau</td><td>Quên <code>clear()</code> trước <code>write()</code></td><td>Gọi <code>bang.clear()</code> trước khi viết</td></tr>
+<tr><td>Rùa vẽ nét không mong muốn</td><td>Quên <code>penup()</code> trước <code>goto()</code></td><td>Nhấc bút khi di chuyển</td></tr>
+<tr><td>Kho báu nhặt xong vẫn còn</td><td>Chỉ <code>hideturtle()</code> mà không <code>remove</code>, hoặc duyệt không có <code>[:]</code></td><td>Ẩn, xóa khỏi danh sách, duyệt bản sao</td></tr>
+<tr><td>Game đơ, không bấm được</td><td>Dùng <code>while True</code> thay cho <code>ontimer</code></td><td>Đổi sang <code>ontimer</code> tự gọi lại</td></tr></table></div>
+<h3>Quy trình gỡ lỗi</h3>
+<ol><li><b>Đọc dòng cuối</b> của thông báo lỗi trước. Nó nói loại lỗi và số dòng.</li><li><b>Tái hiện:</b> lỗi xảy ra mỗi lần hay thỉnh thoảng?</li><li><b>In ra để xem:</b> thêm <code>print(diem, thoi_gian)</code> nhìn giá trị thật.</li><li><b>Thu hẹp:</b> tắt bớt code bằng <code>#</code> cho tới khi lỗi biến mất. Dòng vừa bật lại là thủ phạm.</li><li><b>Hỏi bạn bên cạnh</b> trước khi hỏi cô/thầy. Giải thích lỗi thành lời thường tự tìm ra lỗi.</li></ol>
+
+<h2 id="quiz"><small>Kiểm tra nhanh</small>Em hiểu chưa?</h2>
+<div id="qz"></div>
+
+<script>
+const $=s=>document.querySelector(s),css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+// Demo 1: tracer
+(()=>{const x=$('#c1').getContext('2d'),P=Array.from({length:60},(_,i)=>[18+i*4.7,55+32*Math.sin(i/5)]);let t;
+const clr=()=>x.clearRect(0,0,320,110),dot=p=>{x.fillStyle=css('--ac');x.beginPath();x.arc(p[0],p[1],3.5,0,7);x.fill()};
+$('#a1').onclick=()=>{clearInterval(t);clr();let i=0;t=setInterval(()=>{dot(P[i++]);if(i>=60)clearInterval(t)},40)};
+$('#a2').onclick=()=>{clearInterval(t);clr();P.forEach(dot)}})();
+// Demo 2: if/elif
+(()=>{const R=[['d < 20','TÌM THẤY!'],['d < 80','NÓNG!'],['d < 160','ẤM'],['else','LẠNH']];
+function f(){const d=+$('#s2').value,w=$('#w2').checked;$('#v2').textContent=d;
+ const ord=w?[2,0,1,3]:[0,1,2,3];let hit=ord.find(i=>i==3||d<[20,80,160][i]);
+ $('#b2').innerHTML=ord.map((i,k)=>`<div class="${i==hit?'on':''}">${k?(i==3?'else':'elif'):'if'} ${i==3?'':R[i][0]}: → "${R[i][1]}"</div>`).join('');
+ const dung=d<20?0:d<80?1:d<160?2:3;
+ $('#o2').textContent=w&&hit!=dung?`Sai rồi! Với d = ${d} đáng lẽ phải là "${R[dung][1]}" nhưng Python dừng ở nhánh đầu tiên đúng: "${R[hit][1]}".`:`Kết quả: ${R[hit][1]}`}
+$('#s2').oninput=$('#w2').onchange=f;f()})();
+// Demo 3: events + distance
+(()=>{const c=$('#c3'),x=c.getContext('2d'),W=360,H=240;let hx=0,hy=0,h=0,sx=90,sy=60,n=0,log='Chưa có sự kiện nào.';
+const T=(a,b)=>[W/2+a,H/2-b],R=()=>Math.round((Math.random()*2-1)*150);
+function draw(){x.clearRect(0,0,W,H);x.strokeStyle=css('--ln');x.beginPath();x.moveTo(0,H/2);x.lineTo(W,H/2);x.moveTo(W/2,0);x.lineTo(W/2,H);x.stroke();
+ let p=T(sx,sy);x.fillStyle='#f5b700';x.beginPath();x.arc(p[0],p[1],9,0,7);x.fill();
+ p=T(hx,hy);x.save();x.translate(p[0],p[1]);x.rotate(-h*Math.PI/180);x.fillStyle=css('--ac');x.beginPath();x.moveTo(14,0);x.lineTo(-10,9);x.lineTo(-10,-9);x.fill();x.restore();
+ const dx=hx-sx,dy=hy-sy,d=Math.hypot(dx,dy);
+ $('#o3').textContent=`${log}\nrùa (${hx}, ${hy})  sao (${sx}, ${sy})\ndx = ${dx}, dy = ${dy}  →  khoảng cách = √(dx² + dy²) = ${d.toFixed(1)}  ${d<20?'(< 20: CHẠM!)':'(chưa chạm)'}\nSố sao đã ăn: ${n}`}
+function chk(){if(Math.hypot(hx-sx,hy-sy)<20){n++;sx=R();sy=R()}draw()}
+function di(g){h=g;hx=Math.max(-170,Math.min(170,hx+Math.round(20*Math.cos(g*Math.PI/180))));hy=Math.max(-110,Math.min(110,hy+Math.round(20*Math.sin(g*Math.PI/180))));log=`onkeypress → di_chuyen(${g})`;chk()}
+c.onkeydown=e=>{const m={ArrowUp:90,ArrowDown:270,ArrowLeft:180,ArrowRight:0}[e.key];if(m!==undefined){e.preventDefault();di(m)}};
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>di(+b.dataset.h));
+c.onclick=e=>{c.focus();const r=c.getBoundingClientRect(),k=W/r.width;hx=Math.round((e.clientX-r.left)*k-W/2);hy=Math.round(H/2-(e.clientY-r.top)*k);log=`onclick → dich_chuyen(${hx}, ${hy})`;chk()};draw()})();
+// Demo 4: ontimer chain
+$('#a4').onclick=function(){const o=$('#o4');let t=5;this.disabled=true;o.textContent='man_hinh.ontimer(dem_nguoc, 1000)   # hẹn giờ lần đầu\n';
+ const s=()=>{t--;o.textContent+=`dem_nguoc() chạy: thoi_gian = ${t}`+(t>0?'  → còn thời gian, tự hẹn giờ lại\n':'  → hết giờ, gọi ket_thuc()\n');if(t>0)setTimeout(s,700);else $('#a4').disabled=false};setTimeout(s,700)};
+// Quiz
+[['Em gọi tracer(0) nhưng quên update(). Điều gì xảy ra?',['Game chạy nhanh hơn','Cửa sổ không hiện hình','Rùa tự đi một mình'],1],
+['Dòng nào đúng để bấm phím Up thì gọi di_chuyen(90)?',['onkeypress(di_chuyen(90), "Up")','onkeypress(lambda: di_chuyen(90), "Up")','onkeypress(di_chuyen, 90, "Up")'],1],
+['Nếu xếp elif d < 160 lên trước d < 20, với d = 10 kết quả là gì?',['TÌM THẤY!','ẤM','LẠNH'],1],
+['Vì sao dùng ontimer thay vì while True với sleep?',['Vì while True chiếm hết thời gian, cửa sổ không nghe được phím và click','Vì ontimer luôn nhanh hơn','Vì Python không có while'],0],
+['Hàm cần sửa biến diem nằm ngoài hàm. Phải thêm gì?',['return diem','global diem','import diem'],1],
+['for k in kho_bau[:] — dấu [:] để làm gì?',['Xóa hết danh sách','Duyệt trên bản sao để xóa phần tử an toàn','Đảo ngược danh sách'],1]]
+.forEach(([q,o,a],i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p><b>${i+1}. ${q}</b></p>`;
+ o.forEach((t,j)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{d.querySelectorAll('button').forEach((y,k)=>y.className=k==a?'ok':y==b?'no':'')};d.append(b)});$('#qz').append(d)});
+</script></main></body></html>

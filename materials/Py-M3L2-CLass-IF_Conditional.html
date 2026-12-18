@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="vi" class="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python M3 L2 - Lesson</title><style>
+:root{--bg:#fbfaf7;--fg:#1a1a1a;--mut:#6b6b6b;--ac:#0f766e;--card:#fff;--ln:#e4e0d8;--code:#f3f1ec}
+@media(prefers-color-scheme:dark){:root{--bg:#14181a;--fg:#ece9e2;--mut:#9a9a9a;--ac:#2dd4bf;--card:#1c2124;--ln:#30373a;--code:#0f1315}}
+body{font:17px/1.65 Georgia,serif;background:var(--bg);color:var(--fg);max-width:820px;margin:auto;padding:28px 20px 80px}
+h1{font-size:2rem;margin:.2em 0}h2{margin-top:2.2em;border-top:1px solid var(--ln);padding-top:.8em;font-size:1.35rem}h3{font-size:1.05rem;color:var(--ac)}
+.m{color:var(--mut);font-size:.9rem}.t{display:inline-block;background:var(--ac);color:var(--bg);border-radius:99px;padding:0 .7em;font:600 .8rem sans-serif;margin-right:.5em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto;font:15px/1.5 Menlo,Consolas,monospace}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:4px 16px;margin:12px 0}
+details{margin:6px 0}summary{cursor:pointer;color:var(--ac)}table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border-bottom:1px solid var(--ln);padding:6px;text-align:left}
+#L{position:fixed;top:12px;right:12px;font:600 .85rem sans-serif;padding:6px 12px;border-radius:99px;border:1px solid var(--ac);background:var(--card);color:var(--ac);cursor:pointer}
+html.vi .e{display:none}html.en .v{display:none}
+</style></head><body><button id="L" onclick="var h=document.documentElement;h.className=h.className=='vi'?'en':'vi'">EN / VI</button>
+<p class="m"><span class=e>Python for Kids · Module 3 · Lesson 2 · 120 min · ages 7–16</span><span class=v>Python for Kids · Module 3 · Bài 2 · 120 phút · 7–16 tuổi</span></p>
+<h1><span class=e>Making Decisions: Comparison, Booleans, Logic &amp; if</span><span class=v>Máy tính biết “quyết định”: So sánh, Boolean, Logic &amp; if</span></h1>
+<p><span class=e><b>Goal:</b> students write programs that choose what to do. By the end they can compare values, combine conditions with and/or/not, and use if / else / elif.</span><span class=v><b>Mục tiêu:</b> học sinh viết chương trình biết lựa chọn. Cuối buổi biết so sánh giá trị, kết hợp điều kiện bằng and/or/not, và dùng if / else / elif.</span></p>
+<table><tr><th>#</th><th><span class=e>Part</span><span class=v>Phần</span></th><th>min</th></tr>
+<tr><td>01</td><td><span class=e>Warm-up game “Stand if True”</span><span class=v>Trò khởi động “Đúng thì đứng”</span></td><td>10</td></tr>
+<tr><td>02</td><td><span class=e>Specialized English</span><span class=v>Tiếng Anh chuyên ngành</span></td><td>10</td></tr>
+<tr><td>03</td><td><span class=e>Python + classwork (7 blocks)</span><span class=v>Python + bài tập trên lớp (7 phần)</span></td><td>85</td></tr>
+<tr><td>04</td><td><span class=e>End activity “Human program” + exit ticket</span><span class=v>Hoạt động cuối “Con người là chương trình” + phiếu ra về</span></td><td>15</td></tr></table>
+
+<h2>01 · <span class=e>Warm-up: Stand if True</span><span class=v>Khởi động: Đúng thì đứng</span></h2>
+<p><span class=e>Teacher says a statement; students stand up if it is true, stay seated if false. Start easy (“5 &gt; 3”), end with combos (“5 &gt; 3 <i>and</i> 2 &gt; 9”). Students feel what and/or/not do before seeing any code.</span><span class=v>Giáo viên đọc một câu; đúng thì học sinh đứng, sai thì ngồi. Bắt đầu dễ (“5 &gt; 3”), kết thúc bằng câu ghép (“5 &gt; 3 <i>và</i> 2 &gt; 9”). Các em cảm nhận and/or/not trước khi thấy code.</span></p>
+
+<h2>02 · <span class=e>Specialized English</span><span class=v>Tiếng Anh chuyên ngành</span></h2>
+<div class=c><table><tr><td>compare</td><td><span class=e>to see which is bigger/smaller/same</span><span class=v>so sánh</span></td></tr><tr><td>condition</td><td><span class=e>a question with a True/False answer</span><span class=v>điều kiện</span></td></tr><tr><td>True / False</td><td><span class=e>the only two Boolean values</span><span class=v>đúng / sai</span></td></tr><tr><td>indent</td><td><span class=e>space before a line (4 spaces)</span><span class=v>thụt lề</span></td></tr><tr><td>branch</td><td><span class=e>a path the program can take</span><span class=v>nhánh</span></td></tr><tr><td>nested</td><td><span class=e>one thing inside another</span><span class=v>lồng nhau</span></td></tr><tr><td>equal / greater / less</td><td><span class=e>==, &gt;, &lt;</span><span class=v>bằng / lớn hơn / nhỏ hơn</span></td></tr></table></div>
+<p class=m><span class=e>Drill: say a word, students act it out or give an example in English.</span><span class=v>Luyện: GV nói từ, học sinh diễn tả hoặc cho ví dụ bằng tiếng Anh.</span></p>
+
+<h2>03 · Python</h2>
+<p class=m><span class=e>Each block: real-life hook → idea → code → classwork. ★ = standard, ★★★ = advanced.</span><span class=v>Mỗi phần: ví dụ đời thường → ý tưởng → code → bài tập. ★ = chuẩn, ★★★ = nâng cao.</span></p>
+
+<h3><span class=t>12'</span><span class=e>3.1 Comparison</span><span class=v>3.1 So sánh</span></h3>
+<p><span class=e><b>Hook:</b> who is taller, An or Binh? Who gets on the roller coaster — “height ≥ 120cm?” Computers answer with True or False.</span><span class=v><b>Ví dụ:</b> An hay Bình cao hơn? Ai được chơi tàu lượn — “cao ≥ 120cm?” Máy tính trả lời bằng True hoặc False.</span></p>
+<pre>x, y = 7, 5
+print(x == y)   # equal / bằng
+print(x != y)   # not equal / khác
+print(x &gt; y, x &lt; y, x &gt;= 5, y &lt;= 4)</pre>
+<p class=m><span class=e>Common mistake: <code>=</code> stores a value, <code>==</code> asks a question.</span><span class=v>Lỗi hay gặp: <code>=</code> là gán giá trị, <code>==</code> là đặt câu hỏi.</span></p>
+<div class=c><p><span class=e><b>★</b> Predict the output of the lines above, then run it. Compare your age with a friend's.</span><span class=v><b>★</b> Đoán kết quả các dòng trên rồi chạy thử. So sánh tuổi của em với một bạn.</span></p>
+<p><span class=e><b>★★★</b> Is <code>"apple" == "Apple"</code>? Try <code>"a" &lt; "b"</code>. What rule does Python use?</span><span class=v><b>★★★</b> <code>"apple" == "Apple"</code> là gì? Thử <code>"a" &lt; "b"</code>. Python dùng quy tắc nào?</span></p>
+<details><summary>Answer / Đáp án</summary><p>False, True, then True False True False · "apple"=="Apple" → False (case matters / phân biệt hoa thường); strings compare alphabetically / chuỗi so sánh theo thứ tự chữ cái.</p></details></div>
+
+<h3><span class=t>10'</span><span class=e>3.2 Booleans</span><span class=v>3.2 Boolean</span></h3>
+<p><span class=e><b>Hook:</b> a light switch — only ON or OFF. A Boolean is a variable holding True or False.</span><span class=v><b>Ví dụ:</b> công tắc đèn — chỉ BẬT hoặc TẮT. Boolean là biến chứa True hoặc False.</span></p>
+<pre>is_raining = True
+print(bool(0), bool(-3), bool(""), bool("hi"), bool([]))
+# False True False True False</pre>
+<p><span class=e>Rule: 0, empty string, empty list = False. Everything else = True.</span><span class=v>Quy tắc: 0, chuỗi rỗng, list rỗng = False. Mọi thứ còn lại = True.</span></p>
+<div class=c><p><span class=e><b>★</b> Create 3 Boolean variables about yourself (<code>likes_pizza</code>, …) and print them.</span><span class=v><b>★</b> Tạo 3 biến Boolean về bản thân (<code>likes_pizza</code>, …) rồi in ra.</span></p>
+<p><span class=e><b>★★★</b> Guess <code>bool("False")</code> and <code>bool(0.0)</code>, then test. Why is the first surprising?</span><span class=v><b>★★★</b> Đoán <code>bool("False")</code> và <code>bool(0.0)</code>, rồi kiểm tra. Vì sao kết quả đầu bất ngờ?</span></p>
+<details><summary>Answer / Đáp án</summary><p>True, False. "False" is a non-empty string / là chuỗi không rỗng.</p></details></div>
+
+<h3><span class=t>13'</span><span class=e>3.3 Logical Operators</span><span class=v>3.3 Toán tử logic</span></h3>
+<p><span class=e><b>Hook:</b> “You can play outside if homework is done <b>and</b> it is not raining.” “You can have dessert if you eat rice <b>or</b> soup.”</span><span class=v><b>Ví dụ:</b> “Được ra ngoài chơi nếu làm xong bài <b>và</b> trời không mưa.” “Được ăn tráng miệng nếu ăn cơm <b>hoặc</b> ăn canh.”</span></p>
+<table><tr><th>and</th><td><span class=e>True if both are true</span><span class=v>Đúng khi cả hai đúng</span></td><td><code>x &lt; 5 and x &lt; 10</code></td></tr><tr><th>or</th><td><span class=e>True if at least one is true</span><span class=v>Đúng khi ít nhất một đúng</span></td><td><code>x &lt; 5 or x &lt; 4</code></td></tr><tr><th>not</th><td><span class=e>reverses the result</span><span class=v>Đảo kết quả</span></td><td><code>not(x &lt; 5 and x &lt; 10)</code></td></tr></table>
+<pre>x = 3
+print(x &lt; 5 and x &lt; 10)       # True
+print(x &lt; 2 or x &lt; 4)         # True
+print(not(x &lt; 5 and x &lt; 10))  # False</pre>
+<div class=c><p><span class=e><b>★</b> With <code>x = 8</code>, predict the 3 lines. Then write a condition for “age is 7 to 16”.</span><span class=v><b>★</b> Với <code>x = 8</code>, đoán 3 dòng trên. Sau đó viết điều kiện “tuổi từ 7 đến 16”.</span></p>
+<p><span class=e><b>★★★</b> Write a condition that is True for a leap year: divisible by 4, and (not by 100, or by 400). Test 2024, 1900, 2000.</span><span class=v><b>★★★</b> Viết điều kiện đúng cho năm nhuận: chia hết cho 4 và (không chia hết cho 100, hoặc chia hết cho 400). Thử 2024, 1900, 2000.</span></p>
+<details><summary>Answer / Đáp án</summary><p>x=8: False, False, True · <code>age &gt;= 7 and age &lt;= 16</code> · <code>y%4==0 and (y%100!=0 or y%400==0)</code> → True, False, True.</p></details></div>
+
+<h3><span class=t>10'</span><span class=e>3.4 if Statement</span><span class=v>3.4 Câu lệnh if</span></h3>
+<p><span class=e><b>Hook:</b> “If it rains, take an umbrella.” If not, nothing happens. Indentation tells Python what belongs inside the if.</span><span class=v><b>Ví dụ:</b> “Nếu trời mưa thì mang ô.” Không mưa thì không làm gì. Thụt lề cho Python biết lệnh nào thuộc về if.</span></p>
+<pre>x, y = 7, 5
+if x &gt; y:
+    print('x is greater')   # indented / thụt lề</pre>
+<p class=m><span class=e>Don't forget the colon <code>:</code> and 4 spaces. Non-zero numbers and non-empty lists count as True (<code>if -3:</code>, <code>if L:</code>).</span><span class=v>Đừng quên dấu hai chấm <code>:</code> và 4 dấu cách. Số khác 0 và list không rỗng cũng là True (<code>if -3:</code>, <code>if L:</code>).</span></p>
+<div class=c><p><span class=e><b>★</b> Set <code>score = 9</code>; if score &gt;= 8, print “Great!”.</span><span class=v><b>★</b> Đặt <code>score = 9</code>; nếu score &gt;= 8 thì in “Giỏi!”.</span></p>
+<p><span class=e><b>★★★</b> Try <code>L = []</code> then <code>L = ['red']</code> with <code>if L:</code> printing “has items”. Explain why it works.</span><span class=v><b>★★★</b> Thử <code>L = []</code> rồi <code>L = ['red']</code> với <code>if L:</code> in “có phần tử”. Giải thích vì sao chạy được.</span></p></div>
+
+<h3><span class=t>10'</span><span class=e>3.5 Nested if</span><span class=v>3.5 if lồng nhau</span></h3>
+<p><span class=e><b>Hook:</b> a game gate: first “do you have a ticket?”, and only then “is your bag checked?”</span><span class=v><b>Ví dụ:</b> cổng vào trò chơi: trước hết “có vé không?”, rồi mới “đã kiểm tra túi chưa?”.</span></p>
+<pre>x, y, z = 7, 4, 2
+if x &gt; y:
+    print("x is greater than y")
+    if x &gt; z:
+        print("x is greater than y and z")</pre>
+<div class=c><p><span class=e><b>★</b> Change z to 9. What prints? Why?</span><span class=v><b>★</b> Đổi z thành 9. In ra gì? Vì sao?</span></p>
+<p><span class=e><b>★★★</b> Rewrite it as ONE if using <code>and</code>. Is the output the same?</span><span class=v><b>★★★</b> Viết lại thành MỘT if dùng <code>and</code>. Kết quả có giống không?</span></p>
+<details><summary>Answer / Đáp án</summary><p>★ only “x is greater than y”. ★★★ not the same: the first print is lost when merged / bản gộp mất dòng print đầu.</p></details></div>
+
+<h3><span class=t>10'</span><span class=e>3.6 else</span><span class=v>3.6 else</span></h3>
+<p><span class=e><b>Hook:</b> “If you finish the quiz you get a sticker, <b>otherwise</b> you try again.” Else is plan B.</span><span class=v><b>Ví dụ:</b> “Nếu làm xong bài kiểm tra thì được sticker, <b>nếu không</b> thì làm lại.” Else là phương án B.</span></p>
+<pre>x, y = 7, 5
+if x &lt; y:
+    print('y is greater')
+else:
+    print('x is greater')</pre>
+<div class=c><p><span class=e><b>★</b> Even or odd: <code>n = 14</code>, use <code>n % 2 == 0</code>.</span><span class=v><b>★</b> Chẵn hay lẻ: <code>n = 14</code>, dùng <code>n % 2 == 0</code>.</span></p>
+<p><span class=e><b>★★★</b> Ticket price: under 6 or over 60 is free; otherwise 50,000 VND. One if/else with <code>or</code>.</span><span class=v><b>★★★</b> Giá vé: dưới 6 hoặc trên 60 tuổi miễn phí; còn lại 50.000đ. Một if/else với <code>or</code>.</span></p></div>
+
+<h3><span class=t>20'</span><span class=e>3.7 elif</span><span class=v>3.7 elif</span></h3>
+<p><span class=e><b>Hook:</b> report card: ≥9 Excellent, ≥7 Good, ≥5 Pass, else Try again. Python checks top to bottom and stops at the first True.</span><span class=v><b>Ví dụ:</b> học bạ: ≥9 Xuất sắc, ≥7 Giỏi, ≥5 Đạt, còn lại Cố gắng. Python kiểm tra từ trên xuống và dừng ở điều kiện True đầu tiên.</span></p>
+<pre>x, y = 5, 5
+if x &gt; y:
+    print('x is greater')
+elif x &lt; y:
+    print('y is greater')
+else:
+    print('x and y are equal')</pre>
+<div class=c><p><span class=e><b>★</b> Grade program: score → “Excellent / Good / Pass / Try again”. Test 10, 7, 5, 2.</span><span class=v><b>★</b> Chương trình xếp loại: điểm → “Xuất sắc / Giỏi / Đạt / Cố gắng”. Thử 10, 7, 5, 2.</span></p>
+<p><span class=e><b>★★★</b> Rock-Paper-Scissors judge: <code>a</code> and <code>b</code> are “rock/paper/scissors”; print who wins or “draw”. Then swap two elifs in the grade program — what breaks?</span><span class=v><b>★★★</b> Trọng tài Kéo-Búa-Bao: <code>a</code>, <code>b</code> là “rock/paper/scissors”; in ra ai thắng hoặc “hòa”. Rồi đổi chỗ hai elif ở chương trình xếp loại — hỏng ở đâu?</span></p>
+<details><summary>Hint / Gợi ý</summary><p>if a == b → draw; elif (rock beats scissors) or (scissors beats paper) or (paper beats rock) → A wins; else B wins. Order matters: if “≥5” comes first, 10 prints “Pass”.</p></details></div>
+
+<h2>04 · <span class=e>End activity: Human Program</span><span class=v>Hoạt động cuối: Con người là chương trình</span></h2>
+<p><span class=e>Put an if/elif/else on the board (e.g. a weather outfit chooser). One student is the “computer” and walks the branches while others shout input values. Then each student writes a 3-branch rule for the next player.</span><span class=v>Viết một đoạn if/elif/else lên bảng (vd: chọn trang phục theo thời tiết). Một em làm “máy tính” đi theo các nhánh trong khi các bạn hô giá trị đầu vào. Sau đó mỗi em tự viết luật 3 nhánh cho bạn tiếp theo.</span></p>
+<div class=c><p><b>Exit ticket / Phiếu ra về:</b> <span class=e>1) What does <code>==</code> do? 2) When is <code>A or B</code> False? 3) If two elif conditions are true, which branch runs?</span><span class=v>1) <code>==</code> làm gì? 2) <code>A or B</code> sai khi nào? 3) Nếu hai điều kiện elif cùng đúng thì nhánh nào chạy?</span></p></div>
+<p class=m><span class=e>Homework: see the separate Project file.</span><span class=v>Bài về nhà: xem file Dự án riêng.</span></p>
+</body></html>

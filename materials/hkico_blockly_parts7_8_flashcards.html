@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HKICO Blockly Flashcards — Parts 7–8 (Variables, Functions)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0b0f19;
+      color: #f1f5f9;
+    }
+    code { font-family: 'JetBrains Mono', monospace; }
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .card-inner {
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .block-img {
+      max-height: 286px;
+      min-height: 104px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0b0f19] text-slate-100 flex flex-col">
+
+  <!-- TOP BAR -->
+  <header class="border-b border-slate-800 bg-[#0f172a]/90 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white font-black shadow-lg">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <div>
+          <h1 id="app-title" class="text-base sm:text-lg font-extrabold text-white">HKICO Blockly Flashcards (Parts 7–8)</h1>
+          <p id="app-subtitle" class="text-[11px] text-slate-400">Variables • Functions / Procedures | Interactive Study Deck</p>
+        </div>
+      </div>
+
+      <!-- Controls: Language & Order -->
+      <div class="flex items-center gap-2">
+        <button id="btn-lang" onclick="toggleLang()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition flex items-center gap-1.5 shadow">
+          <i class="fa-solid fa-language"></i> <span id="lang-label">ENG</span>
+        </button>
+        <button id="btn-order" onclick="toggleOrder()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition flex items-center gap-1.5">
+          <i id="order-icon" class="fa-solid fa-arrow-down-1-9"></i> <span id="order-label">Sequential</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- FILTER & SEARCH BAR -->
+  <div class="max-w-5xl w-full mx-auto px-4 pt-5 space-y-3">
+    <div class="flex flex-col sm:flex-row gap-3">
+      <!-- Search -->
+      <div class="relative flex-1">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+        <input id="search-input" type="text" oninput="applyFilters()" placeholder="Search by question, block name, or keyword..." class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-500 focus:outline-none text-sm text-white placeholder-slate-500">
+        <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+        <button onclick="setCategory('all')" data-cat="all" class="cat-btn px-3 py-2 rounded-xl text-xs font-bold bg-cyan-600 text-white transition whitespace-nowrap">All</button>
+        <button onclick="setCategory('part7')" data-cat="part7" class="cat-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition whitespace-nowrap">Part 7: Variables</button>
+        <button onclick="setCategory('part8')" data-cat="part8" class="cat-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition whitespace-nowrap">Part 8: Functions</button>
+      </div>
+    </div>
+
+    <!-- Progress & Extra Toggle -->
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span id="card-counter" class="font-bold text-white bg-slate-800 px-2.5 py-1 rounded-md border border-slate-700">1 / 20</span>
+        <span id="deck-status"></span>
+      </div>
+      <button id="btn-global-extra" onclick="toggleExtra()" class="px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-amber-300 border border-amber-500/30 transition flex items-center gap-1.5">
+        <i class="fa-solid fa-lightbulb"></i> <span id="extra-toggle-label">Show Explanation / Example</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- FLASHCARD STAGE -->
+  <main class="max-w-3xl w-full mx-auto px-4 py-6 flex-1 flex flex-col justify-center">
+    <div id="empty-state" class="hidden text-center py-16 bg-slate-900/70 rounded-2xl border border-slate-800 space-y-3">
+      <i class="fa-solid fa-face-sad-tear text-4xl text-slate-500"></i>
+      <p id="empty-text" class="text-slate-300 font-semibold">No flashcards match your search.</p>
+      <button onclick="clearSearch(); setCategory('all');" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">Reset Filters</button>
+    </div>
+
+    <div id="card-container" class="perspective-1000 w-full cursor-pointer" onclick="flipCard()">
+      <div id="card-inner" class="card-inner relative w-full min-h-[520px] sm:min-h-[580px] transform-style-3d">
+
+        <!-- FRONT (QUESTION) -->
+        <div class="backface-hidden absolute inset-0 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 border border-slate-700/80 p-6 sm:p-8 flex flex-col justify-between shadow-2xl">
+          <div class="flex items-center justify-between">
+            <span id="front-badge" class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">Part 7: Variables</span>
+            <span class="text-[11px] text-slate-500 font-semibold flex items-center gap-1"><i class="fa-solid fa-rotate"></i> <span id="tap-flip-front">Click or Space to flip</span></span>
+          </div>
+
+          <div class="my-auto py-4 flex flex-col items-center text-center space-y-5">
+            <div id="front-image-wrap" class="hidden bg-slate-950/80 p-4 rounded-2xl border border-slate-800">
+              <img id="front-image" src="" alt="Blockly Block" class="block-img mx-auto">
+            </div>
+            <h2 id="front-question" class="text-xl sm:text-2xl font-extrabold text-white leading-snug"></h2>
+          </div>
+
+          <div class="text-center text-[11px] text-slate-500" id="front-hint">Question</div>
+        </div>
+
+        <!-- BACK (ANSWER + TOGGLABLE EXPLANATION) -->
+        <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-gradient-to-br from-slate-900 via-[#0f172a] to-indigo-950/60 border border-cyan-500/40 p-6 sm:p-8 flex flex-col justify-between shadow-2xl overflow-y-auto">
+          <div class="flex items-center justify-between">
+            <span id="back-badge" class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Answer</span>
+            <button onclick="event.stopPropagation(); toggleExtra();" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 transition">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> <span id="back-extra-btn">Explanation / Example</span>
+            </button>
+          </div>
+
+          <div class="my-auto py-4 space-y-4 text-center">
+            <div id="back-answer" class="text-lg sm:text-xl font-bold text-emerald-300 leading-relaxed"></div>
+
+            <!-- Togglable Explanation / Example / Paraphrased Question -->
+            <div id="back-extra-box" class="hidden text-left bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-2.5 text-xs sm:text-sm">
+              <div>
+                <span id="lbl-explain" class="font-bold text-amber-400 uppercase text-[10px] tracking-wider block">Explanation & Example</span>
+                <p id="back-explain" class="text-slate-300 mt-0.5 leading-relaxed"></p>
+              </div>
+              <div class="pt-2 border-t border-slate-800/80">
+                <span id="lbl-paraphrase" class="font-bold text-cyan-400 uppercase text-[10px] tracking-wider block">Paraphrased Question</span>
+                <p id="back-paraphrase" class="text-slate-400 italic mt-0.5"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center text-[11px] text-slate-500" id="tap-flip-back">Click or Space to flip back</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- NAVIGATION BUTTONS -->
+    <div id="nav-controls" class="flex items-center justify-center gap-4 mt-6">
+      <button onclick="prevCard()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 transition flex items-center gap-2">
+        <i class="fa-solid fa-arrow-left"></i> <span id="btn-prev-lbl">Previous</span>
+      </button>
+      <button onclick="flipCard()" class="px-6 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/20 transition flex items-center gap-2">
+        <i class="fa-solid fa-rotate"></i> <span id="btn-flip-lbl">Flip</span>
+      </button>
+      <button onclick="nextCard()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 transition flex items-center gap-2">
+        <span id="btn-next-lbl">Next</span> <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </main>
+
+  <script>
+    const IMAGES = {"image65":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAAAeCAYAAAAb3PFfAAAC/0lEQVR4Xu2aPavyMBSA73/WTVARQRdxcHMQERx08Q9oF0EQpzq5qK3KO/UHdMvb0zbtyUdt6k3Lvb0pPCAxPTnJk5OW6/16vV7E8Lv54hsMvw8jsQYYiTWgsMT9fk+m0ykZjUaGkphMJsSyLGHtsygk8XQ6keFwaKiI+XwuOJBRSOJ6vRYGMpRHu90mh8NB8MAjlfh4PIQ2YLlcCgOFnD2CL+8s6fMhdhDady2hvRRgHr5DLL4dYbl+MEFbaFe5tyjdbjdcc94DjyDRdV1yu92kImUSw0kRj9hJm01AqR6RFnH8CiUqULXExWIheOCRSrxer4oSo0UWhO0sYu9g4UGoTzwvFR1JpyWLFkNSzWlfnzg76BdtELbtTT47J+gV95PET/p78F3Q7x8SEd6bXnQjRRK9NA86B0ZiXp5qfCwRkAkEBIl4kSRJ0MkklcRMlF1w+5wKTXc7rkROUMbOZyoF+sSf38WXibCC/kls3B5uLHZThTklfdTyVOFbErMQJMaVlieRToipQnplVaMgEe9ueknGho0VLxo8T5lT4m38+Hu84LgasUTUJ3lmJ/cq5qlARRIzjlNuQoxE2fOEVgReKGGR8zYMjgX9oD99VqvEx3lHcgi9n6/EXIkqeeZTkcS8FxvuJSesBDrBrKMSH3FiH+boY8Zlc/J9vGFU4scxkUTaHgoteJyq5JlHZRIB/phMK5OTyPdFVZm2Bwvk8hWh+mKjMi6Ony0RH72eC8cqejHzgxqn4STP06w8w81Fx0LHPvMZUalEQzkYiTWgFImr1UoYyFAenU5Hv8Tj8SgMZCiPRqNBNpuN4IGnkEQAjtRer0cGg4GhJPr9Pmk2m6TVaoV/QeMd8BSWCGy3WzIej4WdY9DHbDYjl8tFWHsZH0k0/CyMxBpgJNYAI7EGGIk1QCox6/fET9AV6/l8/olYAN+ehyDx3S/7RYBkHMfJ/FePIvyVWPf7PaSoSKlEXUnpjKVzsXTHgoXXEUubROC7CWF0xdJ9bP3UWEUFAv8Be5dYccUc9yAAAAAASUVORK5CYII=","image66":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGsAAAAlCAYAAABF7RcQAAAFhklEQVR4Xu2aaU8bRxjH/VVQPkulvMknSNM0aUtvRC8VVUUKYCCknIFc0HLFxjb3DcaAMTZ1Ma5NOcNhYwORIuVVXkRRXv27sz5Yz7PAer1rgtiVfrI93t2ZeX77zM56bDo+PobB5cDEFxh8uBiyLhGGrEuEIesSYci6RBiyLhGKZMV297GzvIrVaa/4ysPvfxoH23vk2KtIZG2bxEYJZ8pan/Mj2D8LT3Mf5mutcJk74Sz7K4PZyi74ng5gN7xBjpey6Q1iodGOGXMHOcdVwiX039c2ROKjhFNlbcz9A9+TAUz+3grrx2Ww3rx3Kv1fPYBbkBme8JLzsGxafj6JmaouOO5WkmOvGn2F97HUMUripARZWdv+MBZb+jBc3EgqOw3brTJMlraKWbbu8mNnZQ3hcY+YTSM/NJH9ryqaywr2ujD+6yNSkRJYls1UtMNZ3o6Z8g7F2dTzSTlsn1bkFb4N+UBTWfGDGBYf9sLxWRWpSA96v6hGoGMCe3PBvLPrCsDX0k/apAU9wkgzXNQgXLgdGPulBb2SePq7JogIJRBZkc1dzNdZSeV68a9lmgQx3yw2Oki7coVd7K7KTuz/t411dwCeBjvGfm6GTRhB2KSNj7sSiKwXy2tiJXzlesCGTD5wF8HmmI+0LVf6vqwR79epuMZ2Iwg4nFgUZtYbCwEiQglEFsssNr3mK8+F0OY74GWIlA9+W8sFbhQlBSbcMAvvzddhKiiGWya4CZpww1SAkm6+PHu2p/ykbVZLFO/xGvt8uUIGvv4DnscDJOCMw3gch4eHpPw8TPxBesjaf4nsZckENYPuYlzTU5bntdBo9bJY35bahknAj46OcHBwgGg0mrUwlbJCeIOT7Y1HrvwdXlnuJTvN73fSoczAyWeWu7AAJpMpgViW2O/kMxWQDVSWpB/Ji0wcHZLb+02nTEy4vn1TC3/nOAk4kxWLxURh7D3//VmoGgYzhjUm420UoZtOvHorEZIuV5lZaVnS4U7yvYLM8pnL03X11rmwI7OPvKxk+1OZlZFlCZH8hcczIMhaah8hAWcwSdmKYqiSlRjPE5t8VqW2RHblJiuIto9MNIsUyNpzuTBdJDywl/Zjg/9Ownmy+Hsu68952cXuWYtP5O9ZalEnK0V6iGOdYrKSQx+3X66ypN8xadcKR5XJYkx5se6SKZeghyw20/U8dGTEdnXci4DNia2lEBGhBFWyWOPTjU3PmhLDYMbwmOxsbrLYMHgdbcl9WJZlJUsB58lSMwz2fl6NuZrniZiuv4Dv2SDm7ndj4rdnCI96iAglqJJlTYlJbvJD4UmWpW7OfAeVyUq+z5hgsH2ZROln9cjKSg31KicYPbfLMfpTM9z1PaKkwe9q098tWyaJCCUQWeyheK66k1SuB7bbFdidXSHByzdhm4u0TRNuCdK4FQv226C/a4yIUAKRtRNYE5+8ScU6MV9jIcHLNxMlj0m79ELTH3IZbB1r6PsGUpFesGD5mvuwJDzx5xP2m+BQUT1pj54MC/X52uSn9OchK2vLuwJXZRepyCB3NM+so3hcmLEsYKq0lVRmkBuay0oRGprHQp0VIz82wX6nEo67VeKkgIdv0Fnwx1412MOy708Nh0EpW94gAo4ZeIUx3t1gT8MmIeJrg014dngqrtPwYqSw5w72hxvpOS6KVNsvAhav5R6Npu5qCA27Mf/AIl41vCTGUFEDFurt4n87+GMNlKOJLMbe6ha8j/rFLLPfMYv/qegrrBGzyd89gdhelBxjkB2ayUrBsszdyNLdLr5u/21kk1ZoLstAPzSRxdZm+EVMtRjnOh1TXHim4guzIbXyGYlEVDVAz3OpXT7n+VDOZVKzYsnDhLPKtTqXmiVvHna8ludSuxTPk8u5/gearwPEKcTBhAAAAABJRU5ErkJggg==","image67":"data:image/png;base64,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","image68":"data:image/png;base64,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","image69":"data:image/png;base64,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","image70":"data:image/png;base64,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","image71":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHAAAAAlCAYAAACao20PAAADn0lEQVR4Xu2az08TQRTH+T/1YjyJidFE5WSMiTFRg5EYDxj1AFQBTVPkRykiUH4GEioUFwzdlv5gEy6k6YEDp2dndqc7s9Ptdn8MdM2b5JOU2d333n6/+2a3XfqKxSLwnJ+fw+npKRIT+roxsFarQblcluaDEHWsSqUizQehWq3GMpangUSkUqkEhUIhtPAslq7rkcbqdILdQESKMhbRMcpYBLdYngYSou6aqGKRE4wylptIfrnKWF0ZiPQuSgyslKqQy+Rhb/EACQnRkejp1JihxMCyXoGFoSyM9ieRkHwbmIU/60eSxgx1Br7LwvCNBBKSxL0UGhhnlBtYq9Yo/Bwx8Of7VakYxD8Tj6ZhN70v6c4IZSAxbn9Zo/e7pQ8bcLB22No293pJKgbxj9IOPDkuw8qnLZro461x+PF8AZaG12nC5JN5qRjEP0oNLGol2n18wq8PUpB8mobRu0mpGMQ/Sg0s5Isw/2ZZSuqfHBgXAPWsc7432NIuAQzd/nxxBlsd9okSpQYe7+kw+/KXlNQ/vW3gkQGeBqpCuYHTLxalpN1ChSHjogF1wUAd6tYmgAYctTmWCskGL2i2Yc+3OoLEuwRDY9uan8fsHJdark1eso8Yj9RnGmjWSwdvLP1s5qobrD4rDok/dgZstm40uroQlBpY2G924KuAHUiFscyxTsw00OxGJmr7K94yhArDdS+NI86bcSxjLLHNC8fMbcd3rAKkPiuv1IEsB5dPNNCu3z5WPC86L52XjFoDm/fAdMB7IC+KuITy5iQskeQutLvX0X3c305RmTnC/ap1DN99bJh1SAa2cti1euYSLi65VjeUGlg8LEHm7Yqd8Gbzi+fDaZhqfp34cj8lFcMT1kD+OCo1ubJDG8jldan1vzKQ/OKyntiBz7cnYKQ/CfODK7A5sQMnhTJMPctIxQiEXkJtU4nAdH+PJVQSldXBLaHCvJUjEgOvcwnt9BJW2/wLqyPbsJ3K0YcaNp8e5DrThTAPMcLDinMZZaPV4W6iWvsLhrBhdwvd3zo+uIGJwA8x+VVN0p3haWCQf6nAH7O9EW8h7hADfy/nXd/KexpI6NSB7UAD22Hfr83hsrI4CN2BQUADo2Py8Qzszil6G+EGGhgdkTzE+AUNjI5rMzAzlIWRO9+RkEwOzFyPgWuJbdgY30FCQnQkejo1ZigxELk60MCY02cYBvCggfECOzDmoIExBw2MOWhgzEEDYw4aGHP+AdZj8oMkd/qRAAAAAElFTkSuQmCC","image72":"data:image/png;base64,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"};
+
+    const CARDS = [
+      // ==================== PART 7: VARIABLES BLOCKS ====================
+      {
+        id: 1, cat: "part7", img: "image65",
+        q_en: "What is the name and function of this block?",
+        q_vi: "Tên và chức năng của khối lệnh này là gì?",
+        a_en: "Set variable — Assigns a value to a variable.",
+        a_vi: "Set variable — Gán một giá trị cho một biến.",
+        ex_en: "Example: `set score to 0` stores the value 0 in the variable named `score`.",
+        ex_vi: "Ví dụ: `set score to 0` lưu giá trị 0 vào biến tên `score`.",
+        p_en: "Which block gives a variable its value?",
+        p_vi: "Khối lệnh nào gán giá trị cho một biến?",
+        kw: "set variable assign value store"
+      },
+      {
+        id: 2, cat: "part7", img: "image66",
+        q_en: "What is the function of the 'Get variable' block?",
+        q_vi: "Chức năng của khối lệnh 'Get variable' là gì?",
+        a_en: "Retrieves the current value of a variable.",
+        a_vi: "Lấy ra giá trị hiện tại của một biến.",
+        ex_en: "Use `get score` wherever you need to read what is currently stored in `score`.",
+        ex_vi: "Dùng `get score` ở bất cứ nơi nào cần đọc giá trị đang lưu trong `score`.",
+        p_en: "Which block lets you read the value stored in a variable?",
+        p_vi: "Khối lệnh nào cho phép đọc giá trị đang lưu trong một biến?",
+        kw: "get variable retrieve read current value"
+      },
+      {
+        id: 3, cat: "part7", img: "image67",
+        q_en: "What does the 'Change variable' block do?",
+        q_vi: "Khối lệnh 'Change variable' dùng để làm gì?",
+        a_en: "Increases or decreases the value of a variable.",
+        a_vi: "Tăng hoặc giảm giá trị của một biến.",
+        ex_en: "Example: `change score by 1` adds 1 to the current value; `change by -1` subtracts 1.",
+        ex_vi: "Ví dụ: `change score by 1` cộng thêm 1 vào giá trị hiện tại; `change by -1` trừ đi 1.",
+        p_en: "Which block updates a variable by adding or subtracting from its current value?",
+        p_vi: "Khối lệnh nào cập nhật biến bằng cách cộng hoặc trừ vào giá trị hiện tại?",
+        kw: "change variable increase decrease increment"
+      },
+      {
+        id: 4, cat: "part7", img: "image68",
+        q_en: "What is the function of the 'Create variable' block?",
+        q_vi: "Chức năng của khối lệnh 'Create variable' là gì?",
+        a_en: "Creates a new variable.",
+        a_vi: "Tạo ra một biến mới.",
+        ex_en: "In Blockly you use the Variables category to make a new named variable before using it.",
+        ex_vi: "Trong Blockly bạn dùng nhóm Variables để tạo một biến mới có tên trước khi sử dụng.",
+        p_en: "Which block/action makes a new named variable available?",
+        p_vi: "Khối lệnh/hành động nào tạo ra một biến mới có tên để sử dụng?",
+        kw: "create variable new make"
+      },
+      {
+        id: 5, cat: "part7", img: null,
+        q_en: "What is a variable in programming?",
+        q_vi: "Biến (variable) trong lập trình là gì?",
+        a_en: "A variable is a named storage location used to hold a value that can be used and changed during program execution.",
+        a_vi: "Biến là một vị trí lưu trữ có tên, dùng để chứa một giá trị có thể được sử dụng và thay đổi trong khi chương trình chạy.",
+        ex_en: "Think of it as a labelled box: the name is the label and the value is what is inside.",
+        ex_vi: "Hãy tưởng tượng nó như một hộp có nhãn: tên biến là nhãn, giá trị là thứ bên trong.",
+        p_en: "How is a variable defined in Blockly theory?",
+        p_vi: "Biến được định nghĩa như thế nào trong lý thuyết Blockly?",
+        kw: "variable named storage value definition concept"
+      },
+      {
+        id: 6, cat: "part7", img: null,
+        q_en: "Can a variable's value be updated during a program?",
+        q_vi: "Giá trị của một biến có thể được cập nhật trong chương trình không?",
+        a_en: "Yes. A variable's value can be changed (updated) while the program is running.",
+        a_vi: "Có. Giá trị của biến có thể được thay đổi (cập nhật) trong khi chương trình đang chạy.",
+        ex_en: "A counter variable is started at 0 and then increased on each loop iteration.",
+        ex_vi: "Một biến đếm được bắt đầu bằng 0 rồi tăng lên sau mỗi lần lặp.",
+        p_en: "True or False: once set, a variable's value can never change.",
+        p_vi: "Đúng hay Sai: sau khi gán, giá trị biến không thể thay đổi.",
+        kw: "variable update change value mutable"
+      },
+      {
+        id: 7, cat: "part7", img: null,
+        q_en: "What identifies a variable in a program?",
+        q_vi: "Điều gì nhận diện một biến trong chương trình?",
+        a_en: "A variable name identifies the stored value.",
+        a_vi: "Tên biến dùng để nhận diện giá trị được lưu trữ.",
+        ex_en: "The name `score` lets you refer to the same stored value in set, get and change blocks.",
+        ex_vi: "Tên `score` cho phép bạn tham chiếu cùng một giá trị trong các khối set, get và change.",
+        p_en: "Which part of a variable is used to reference it in a program?",
+        p_vi: "Bộ phận nào của biến được dùng để tham chiếu đến nó trong chương trình?",
+        kw: "variable name identifies reference"
+      },
+      {
+        id: 8, cat: "part7", img: null,
+        q_en: "What kinds of values can a variable store?",
+        q_vi: "Biến có thể lưu những loại giá trị nào?",
+        a_en: "Depending on the application and generated language, a variable can store numbers, text and Boolean values.",
+        a_vi: "Tùy vào ứng dụng và ngôn ngữ được tạo ra, biến có thể lưu số, văn bản và giá trị Boolean (Đúng/Sai).",
+        ex_en: "For example: `age = 10` (number), `name = \"HKICO\"` (text), `passed = true` (Boolean).",
+        ex_vi: "Ví dụ: `age = 10` (số), `name = \"HKICO\"` (văn bản), `passed = true` (Boolean).",
+        p_en: "Can a Blockly variable hold text and Boolean values as well as numbers?",
+        p_vi: "Biến Blockly có thể chứa văn bản và giá trị Boolean bên cạnh số không?",
+        kw: "variable store numbers text boolean types"
+      },
+      {
+        id: 9, cat: "part7", img: null,
+        q_en: "What is the difference between a global and a local variable?",
+        q_vi: "Sự khác nhau giữa biến toàn cục và biến cục bộ là gì?",
+        a_en: "A global variable can be accessed throughout the program, while a local variable is restricted to a particular scope.",
+        a_vi: "Biến toàn cục có thể được truy cập trong toàn bộ chương trình, còn biến cục bộ chỉ giới hạn trong một phạm vi nhất định.",
+        ex_en: "A local variable inside a function usually cannot be read outside that function.",
+        ex_vi: "Biến cục bộ bên trong một hàm thường không thể đọc được bên ngoài hàm đó.",
+        p_en: "Which type of variable is accessible only within its defined scope?",
+        p_vi: "Loại biến nào chỉ có thể truy cập trong phạm vi được định nghĩa của nó?",
+        kw: "global local variable scope access"
+      },
+
+      // ==================== PART 8: FUNCTIONS / PROCEDURES BLOCKS ====================
+      {
+        id: 10, cat: "part8", img: "image69",
+        q_en: "What is the name and function of this block?",
+        q_vi: "Tên và chức năng của khối lệnh này là gì?",
+        a_en: "Define function — Creates a new function.",
+        a_vi: "Define function — Tạo một hàm mới.",
+        ex_en: "You can add parameters (inputs) to the function definition and then call it from anywhere.",
+        ex_vi: "Bạn có thể thêm tham số (đầu vào) vào định nghĩa hàm rồi gọi hàm đó ở bất cứ đâu.",
+        p_en: "Which block creates a reusable section of code?",
+        p_vi: "Khối lệnh nào tạo ra một đoạn code có thể dùng lại?",
+        kw: "define function create procedure reusable"
+      },
+      {
+        id: 11, cat: "part8", img: "image70",
+        q_en: "What is the function of 'Define function with return'?",
+        q_vi: "Chức năng của khối 'Define function with return' là gì?",
+        a_en: "Creates a function that returns a value.",
+        a_vi: "Tạo một hàm có trả về một giá trị.",
+        ex_en: "Unlike a plain function, this one sends a result back to the caller via a return block.",
+        ex_vi: "Khác với hàm thường, hàm này gửi một kết quả ngược lại cho nơi gọi thông qua khối return.",
+        p_en: "Which block defines a function that produces a result?",
+        p_vi: "Khối lệnh nào định nghĩa một hàm tạo ra kết quả?",
+        kw: "define function with return result value"
+      },
+      {
+        id: 12, cat: "part8", img: "image71",
+        q_en: "What does the 'Return' block do?",
+        q_vi: "Khối lệnh 'Return' dùng để làm gì?",
+        a_en: "Sends a result back from a function.",
+        a_vi: "Gửi một kết quả trở lại từ một hàm.",
+        ex_en: "Example: inside a function, `return x + 1` passes the computed value back to the caller.",
+        ex_vi: "Ví dụ: bên trong hàm, `return x + 1` chuyển giá trị đã tính ngược lại cho nơi gọi.",
+        p_en: "Which block sends a value from a function back to the part of the program that called it?",
+        p_vi: "Khối lệnh nào gửi giá trị từ hàm ngược lại cho phần chương trình đã gọi nó?",
+        kw: "return send result back function"
+      },
+      {
+        id: 13, cat: "part8", img: "image72",
+        q_en: "What is the function of the 'Conditional return' block?",
+        q_vi: "Chức năng của khối lệnh 'Conditional return' là gì?",
+        a_en: "Returns a value depending on a condition.",
+        a_vi: "Trả về một giá trị tùy thuộc vào một điều kiện.",
+        ex_en: "Example: `if x > 0 return \"positive\" else return \"negative\"` gives different results for different inputs.",
+        ex_vi: "Ví dụ: `if x > 0 return \"positive\" else return \"negative\"` cho kết quả khác nhau theo đầu vào.",
+        p_en: "Which block returns different values based on whether a condition is true or false?",
+        p_vi: "Khối lệnh nào trả về các giá trị khác nhau tùy theo điều kiện đúng hay sai?",
+        kw: "conditional return if else condition value"
+      },
+      {
+        id: 14, cat: "part8", img: null,
+        q_en: "What is a function?",
+        q_vi: "Hàm (function) là gì?",
+        a_en: "A function is a reusable section of code that performs a particular task.",
+        a_vi: "Hàm là một đoạn code có thể dùng lại, thực hiện một công việc cụ thể.",
+        ex_en: "A function can be defined once and called multiple times, which avoids repeating the same blocks.",
+        ex_vi: "Một hàm có thể được định nghĩa một lần và gọi nhiều lần, giúp tránh lặp lại cùng một nhóm khối.",
+        p_en: "How is a function described in Blockly theory?",
+        p_vi: "Hàm được mô tả như thế nào trong lý thuyết Blockly?",
+        kw: "function reusable section code task concept"
+      },
+      {
+        id: 15, cat: "part8", img: null,
+        q_en: "What is a parameter?",
+        q_vi: "Tham số (parameter) là gì?",
+        a_en: "A parameter is a variable used in a function definition (a named input).",
+        a_vi: "Tham số là một biến dùng trong định nghĩa hàm (một đầu vào có tên).",
+        ex_en: "A function `greet(name)` has one parameter called `name` that acts as a placeholder inside the function.",
+        ex_vi: "Hàm `greet(name)` có một tham số tên `name`, đóng vai trò là chỗ giữ giá trị bên trong hàm.",
+        p_en: "What do you call a named input defined in a function?",
+        p_vi: "Đầu vào có tên được định nghĩa trong hàm gọi là gì?",
+        kw: "parameter named input function definition placeholder"
+      },
+      {
+        id: 16, cat: "part8", img: null,
+        q_en: "What is an argument?",
+        q_vi: "Đối số (argument) là gì?",
+        a_en: "An argument is the actual value passed to a function when it is called.",
+        a_vi: "Đối số là giá trị thực tế được truyền vào một hàm khi hàm được gọi.",
+        ex_en: "In the call `greet(\"HKICO\")`, the string \"HKICO\" is the argument for the parameter `name`.",
+        ex_vi: "Trong lời gọi `greet(\"HKICO\")`, chuỗi \"HKICO\" là đối số cho tham số `name`.",
+        p_en: "Which term describes the actual value given to a function at call time?",
+        p_vi: "Thuật ngữ nào mô tả giá trị thực tế được đưa vào hàm lúc gọi?",
+        kw: "argument actual value passed function call"
+      },
+      {
+        id: 17, cat: "part8", img: null,
+        q_en: "Can a function return a value?",
+        q_vi: "Một hàm có thể trả về một giá trị không?",
+        a_en: "Yes. A function can return a value to the part of the program that called it using a return block.",
+        a_vi: "Có. Một hàm có thể trả về một giá trị cho phần chương trình đã gọi nó bằng khối return.",
+        ex_en: "A function `double(x)` can return `x * 2`, so `double(4)` gives 8.",
+        ex_vi: "Hàm `double(x)` có thể trả về `x * 2`, nên `double(4)` cho kết quả 8.",
+        p_en: "Which statement about functions is true: they can send a result back to the caller?",
+        p_vi: "Phát biểu nào về hàm là đúng: hàm có thể gửi kết quả ngược lại cho nơi gọi?",
+        kw: "function return value result caller"
+      },
+      {
+        id: 18, cat: "part8", img: null,
+        q_en: "What happens if a function has no return value?",
+        q_vi: "Điều gì xảy ra nếu một hàm không có giá trị trả về?",
+        a_en: "A function without a return value performs an action without returning a result.",
+        a_vi: "Một hàm không có giá trị trả về thực hiện một hành động mà không trả kết quả.",
+        ex_en: "A `drawHouse()` function may draw blocks on the screen but produce no value to use elsewhere.",
+        ex_vi: "Hàm `drawHouse()` có thể vẽ các khối lên màn hình nhưng không tạo ra giá trị để dùng ở nơi khác.",
+        p_en: "True or False: every function must return a value.",
+        p_vi: "Đúng hay Sai: mọi hàm đều phải trả về một giá trị.",
+        kw: "function without return performs action no result"
+      },
+      {
+        id: 19, cat: "part8", img: null,
+        q_en: "How do you execute a function?",
+        q_vi: "Làm thế nào để thực thi một hàm?",
+        a_en: "A function must be called to execute its instructions.",
+        a_vi: "Một hàm phải được gọi thì các lệnh bên trong mới được thực thi.",
+        ex_en: "Defining a function alone does nothing; you need a `call` block to run it.",
+        ex_vi: "Chỉ định nghĩa hàm thì chưa làm gì; bạn cần một khối `call` để chạy nó.",
+        p_en: "Which action causes the instructions inside a function to run?",
+        p_vi: "Hành động nào khiến các lệnh bên trong hàm được chạy?",
+        kw: "function call execute run invoke"
+      },
+      {
+        id: 20, cat: "part8", img: null,
+        q_en: "Why should programmers use functions?",
+        q_vi: "Tại sao lập trình viên nên dùng hàm?",
+        a_en: "Functions help reduce code repetition and organise code into reusable sections; a function can be defined once and called multiple times.",
+        a_vi: "Hàm giúp giảm lặp code và tổ chức code thành các đoạn dùng lại; một hàm có thể định nghĩa một lần và gọi nhiều lần.",
+        ex_en: "Instead of writing the same 5 blocks three times, define one function and call it three times.",
+        ex_vi: "Thay vì viết lại cùng 5 khối ba lần, hãy định nghĩa một hàm và gọi nó ba lần.",
+        p_en: "What is the main benefit of using functions in a program?",
+        p_vi: "Lợi ích chính của việc dùng hàm trong chương trình là gì?",
+        kw: "functions reduce repetition reusable organise define once call multiple"
+      }
+    ];
+
+    let lang = 'en';
+    let isRandom = false;
+    let showExtra = false;
+    let currentCat = 'all';
+    let filteredCards = [...CARDS];
+    let currentIndex = 0;
+    let isFlipped = false;
+
+    const UI_TEXT = {
+      en: {
+        title: "HKICO Blockly Flashcards (Parts 7–8)",
+        subtitle: "Variables • Functions / Procedures | Interactive Study Deck",
+        langLabel: "ENG",
+        orderSeq: "Sequential",
+        orderRand: "Random",
+        searchPlaceholder: "Search by question, block name, or keyword...",
+        extraShow: "Show Explanation / Example",
+        extraHide: "Hide Explanation / Example",
+        tapFront: "Click or Space to flip",
+        tapBack: "Click or Space to flip back",
+        answerBadge: "Answer",
+        extraBtn: "Explanation / Example",
+        lblExplain: "Explanation & Example",
+        lblParaphrase: "Paraphrased Question",
+        prev: "Previous",
+        flip: "Flip",
+        next: "Next",
+        empty: "No flashcards match your search.",
+        cats: { all: "All", part7: "Part 7: Variables", part8: "Part 8: Functions" }
+      },
+      vi: {
+        title: "Thẻ ghi nhớ HKICO Blockly (Phần 7–8)",
+        subtitle: "Biến • Hàm / Thủ tục | Ôn tập tương tác",
+        langLabel: "VIE",
+        orderSeq: "Tuần tự",
+        orderRand: "Ngẫu nhiên",
+        searchPlaceholder: "Tìm theo câu hỏi, tên khối lệnh hoặc từ khóa...",
+        extraShow: "Hiện giải thích / Ví dụ",
+        extraHide: "Ẩn giải thích / Ví dụ",
+        tapFront: "Bấm hoặc nhấn Space để lật",
+        tapBack: "Bấm hoặc nhấn Space để lật lại",
+        answerBadge: "Đáp án",
+        extraBtn: "Giải thích / Ví dụ",
+        lblExplain: "Giải thích & Ví dụ",
+        lblParaphrase: "Câu hỏi diễn đạt lại",
+        prev: "Trước",
+        flip: "Lật thẻ",
+        next: "Tiếp",
+        empty: "Không tìm thấy thẻ nào phù hợp.",
+        cats: { all: "Tất cả", part7: "Phần 7: Biến", part8: "Phần 8: Hàm" }
+      }
+    };
+
+    function toggleLang() {
+      lang = lang === 'en' ? 'vi' : 'en';
+      updateUIText();
+      renderCard();
+    }
+
+    function toggleOrder() {
+      isRandom = !isRandom;
+      applyFilters();
+      updateUIText();
+    }
+
+    function toggleExtra() {
+      showExtra = !showExtra;
+      document.getElementById('back-extra-box').classList.toggle('hidden', !showExtra);
+      updateUIText();
+    }
+
+    function setCategory(cat) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? "cat-btn px-3 py-2 rounded-xl text-xs font-bold bg-cyan-600 text-white transition whitespace-nowrap"
+          : "cat-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition whitespace-nowrap";
+      });
+      applyFilters();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      document.getElementById('clear-search').classList.toggle('hidden', q.length === 0);
+
+      filteredCards = CARDS.filter(c => {
+        const matchCat = currentCat === 'all' || c.cat === currentCat;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const haystack = `${c.q_en} ${c.q_vi} ${c.a_en} ${c.a_vi} ${c.ex_en} ${c.ex_vi} ${c.p_en} ${c.p_vi} ${c.kw}`.toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (isRandom) {
+        for (let i = filteredCards.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [filteredCards[i], filteredCards[j]] = [filteredCards[j], filteredCards[i]];
+        }
+      }
+
+      currentIndex = 0;
+      isFlipped = false;
+      document.getElementById('card-inner').classList.remove('rotate-y-180');
+      renderCard();
+    }
+
+    function flipCard() {
+      if (filteredCards.length === 0) return;
+      isFlipped = !isFlipped;
+      document.getElementById('card-inner').classList.toggle('rotate-y-180', isFlipped);
+    }
+
+    function nextCard() {
+      if (filteredCards.length === 0) return;
+      currentIndex = (currentIndex + 1) % filteredCards.length;
+      isFlipped = false;
+      document.getElementById('card-inner').classList.remove('rotate-y-180');
+      renderCard();
+    }
+
+    function prevCard() {
+      if (filteredCards.length === 0) return;
+      currentIndex = (currentIndex - 1 + filteredCards.length) % filteredCards.length;
+      isFlipped = false;
+      document.getElementById('card-inner').classList.remove('rotate-y-180');
+      renderCard();
+    }
+
+    function renderCard() {
+      const emptyEl = document.getElementById('empty-state');
+      const cardEl = document.getElementById('card-container');
+      const navEl = document.getElementById('nav-controls');
+
+      if (filteredCards.length === 0) {
+        emptyEl.classList.remove('hidden');
+        cardEl.classList.add('hidden');
+        navEl.classList.add('hidden');
+        document.getElementById('card-counter').textContent = "0 / 0";
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      cardEl.classList.remove('hidden');
+      navEl.classList.remove('hidden');
+
+      const c = filteredCards[currentIndex];
+      const t = UI_TEXT[lang];
+
+      document.getElementById('card-counter').textContent = `${currentIndex + 1} / ${filteredCards.length}`;
+      document.getElementById('front-badge').textContent = t.cats[c.cat];
+      document.getElementById('front-question').textContent = lang === 'en' ? c.q_en : c.q_vi;
+      document.getElementById('back-answer').textContent = lang === 'en' ? c.a_en : c.a_vi;
+      document.getElementById('back-explain').textContent = lang === 'en' ? c.ex_en : c.ex_vi;
+      document.getElementById('back-paraphrase').textContent = lang === 'en' ? c.p_en : c.p_vi;
+
+      const imgWrap = document.getElementById('front-image-wrap');
+      const imgEl = document.getElementById('front-image');
+      if (c.img && IMAGES[c.img]) {
+        imgEl.src = IMAGES[c.img];
+        imgWrap.classList.remove('hidden');
+      } else {
+        imgWrap.classList.add('hidden');
+      }
+    }
+
+    function updateUIText() {
+      const t = UI_TEXT[lang];
+      document.getElementById('app-title').textContent = t.title;
+      document.getElementById('app-subtitle').textContent = t.subtitle;
+      document.getElementById('lang-label').textContent = t.langLabel;
+      document.getElementById('order-label').textContent = isRandom ? t.orderRand : t.orderSeq;
+      document.getElementById('order-icon').className = isRandom ? "fa-solid fa-shuffle" : "fa-solid fa-arrow-down-1-9";
+      document.getElementById('search-input').placeholder = t.searchPlaceholder;
+      document.getElementById('extra-toggle-label').textContent = showExtra ? t.extraHide : t.extraShow;
+      document.getElementById('tap-flip-front').textContent = t.tapFront;
+      document.getElementById('tap-flip-back').textContent = t.tapBack;
+      document.getElementById('back-badge').textContent = t.answerBadge;
+      document.getElementById('back-extra-btn').textContent = t.extraBtn;
+      document.getElementById('lbl-explain').textContent = t.lblExplain;
+      document.getElementById('lbl-paraphrase').textContent = t.lblParaphrase;
+      document.getElementById('btn-prev-lbl').textContent = t.prev;
+      document.getElementById('btn-flip-lbl').textContent = t.flip;
+      document.getElementById('btn-next-lbl').textContent = t.next;
+      document.getElementById('empty-text').textContent = t.empty;
+
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.textContent = t.cats[btn.dataset.cat];
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (document.activeElement.id === 'search-input') return;
+      if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+      else if (e.code === 'ArrowRight') nextCard();
+      else if (e.code === 'ArrowLeft') prevCard();
+    });
+
+    updateUIText();
+    renderCard();
+  </script>
+</body>
+</html>

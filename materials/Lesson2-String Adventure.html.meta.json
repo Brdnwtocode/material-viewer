@@ -1,0 +1,6 @@
+{
+  "category": "Python Module 1",
+  "tags": ["python", "strings", "game"],
+  "description": "Learn strings through an RPG-style game.",
+  "order": 2
+}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python Module 1 – Lesson 1: Variables and Math</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1c1a;--mut:#6b6a64;--line:#dedad0;--card:#fff;--acc:#0b5c8a;--ok:#1b7a3d;--bad:#b3261e;--code:#f1eee6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16160f;--fg:#ece9df;--mut:#a09d90;--line:#3a392f;--card:#1f1f17;--acc:#6cc0f0;--ok:#6fd18a;--bad:#ff8a80;--code:#262519}}
+:root[data-theme="dark"]{--bg:#16160f;--fg:#ece9df;--mut:#a09d90;--line:#3a392f;--card:#1f1f17;--acc:#6cc0f0;--ok:#6fd18a;--bad:#ff8a80;--code:#262519}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:2rem;line-height:1.2;margin:.2em 0}h2{font-size:1.4rem;margin:2.2em 0 .4em;border-top:1px solid var(--line);padding-top:1em}
+.k{font:600 .75rem/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+p.s{color:var(--mut)}
+pre,code{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto;font-size:.9rem;margin:.6em 0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.c b{color:var(--acc)}
+.box{border-left:3px solid var(--acc);padding:4px 14px;margin:1em 0;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.w{overflow-x:auto}
+input,select,button{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+input{width:110px}button{cursor:pointer;background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.q{margin:1em 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.r{font:600 .9rem system-ui,sans-serif;margin-left:8px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+details{margin:.5em 0}summary{cursor:pointer;color:var(--acc)}
+.tag{font:600 .7rem system-ui,sans-serif;background:var(--code);padding:2px 8px;border-radius:10px;margin-right:6px}
+.quest{border:2px solid #6b4f2a;border-radius:10px;padding:14px;background:linear-gradient(135deg,var(--card),#ead9b8)}
+.quest h3{margin-top:0;color:#6b4f2a}.quest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}.quest label{display:block;font-weight:bold}.quest input{width:100%}.quest button{margin-top:10px}.score{font-weight:bold;color:var(--ok)}
+</style>
+</head>
+<body>
+<main>
+<div class="k">Python Junior · Module 1 · Lesson 1</div>
+<h1>Variables are sticky notes, and doing math with Python</h1>
+<p class="s">Today you will learn how to teach a computer to “remember” something and to calculate really fast.</p>
+
+<h2>1. Specialized vocabulary</h2>
+<p class="s">Learn the 8 words below. Programmers all over the world use them.</p>
+<div class="g">
+<div class="c"><b>variable</b><br>a sticky note with a name on it</div>
+<div class="c"><b>value</b><br>what is written on the note</div>
+<div class="c"><b>assign</b><br>to stick a value onto a variable</div>
+<div class="c"><b>integer</b><br>a whole number: 3, 10, -5</div>
+<div class="c"><b>float</b><br>a decimal number: 3.14, 0.5</div>
+<div class="c"><b>string</b><br>text, written inside quotation marks</div>
+<div class="c"><b>print</b><br>tell the computer to show a result</div>
+<div class="c"><b>operator</b><br>a symbol for calculating: + − × ÷</div>
+</div>
+
+<h2>2. Variables are sticky notes</h2>
+<p>Imagine you have a yellow sticky note. You write the name <b>age</b> on it, write the number <b>10</b> on it, and stick it on your desk. Now, whenever someone asks “how old are you?”, you just look at the note. Next year, when you grow older, you cross out the old number and write the new one on <i>the same note</i>.</p>
+<p>In Python, that sticky note is called a <b>variable</b>:</p>
+<pre>age = 10           # stick the number 10 on the note named "age"
+name = "Minh"      # text must go inside quotation marks
+print(name)        # Minh
+print(age)         # 10
+
+age = 11           # next year: write a new number on the same note
+print(age)         # 11</pre>
+<div class="box"><b>Remember:</b> the <code>=</code> sign in Python does not mean “equal to”. It means “stick the value on the right onto the note named on the left”.</div>
+<p><b>Naming variables:</b> use only letters, digits and underscores <code>_</code>; do not start with a digit; no spaces. Correct: <code>candy_count</code>, <code>price1</code>. Wrong: <code>1price</code>, <code>candy count</code>.</p>
+
+<h3>Try it: your own sticky note</h3>
+<p>Type a variable name and a value, then press the button to see how Python understands it.</p>
+<input id="vn" value="age" aria-label="variable name"> = <input id="vv" value="10" aria-label="value">
+<button onclick="chk()">Run</button>
+<pre id="vo">(the result appears here)</pre>
+
+<h2>3. Doing math with Python</h2>
+<p>You go to buy bubble tea: one cup costs 25 thousand dong and you buy 3 cups. Everyone knows you multiply. Python can do that, and much harder calculations, in a blink.</p>
+<div class="w"><table>
+<tr><th>Operation</th><th>Operator</th><th>Example</th><th>Result</th></tr>
+<tr><td>Add</td><td><code>+</code></td><td><code>7 + 2</code></td><td>9</td></tr>
+<tr><td>Subtract</td><td><code>-</code></td><td><code>7 - 2</code></td><td>5</td></tr>
+<tr><td>Multiply</td><td><code>*</code></td><td><code>7 * 2</code></td><td>14</td></tr>
+<tr><td>Divide</td><td><code>/</code></td><td><code>7 / 2</code></td><td>3.5</td></tr>
+<tr><td>Divide, whole part only</td><td><code>//</code></td><td><code>7 // 2</code></td><td>3</td></tr>
+<tr><td>Divide, remainder only</td><td><code>%</code></td><td><code>7 % 2</code></td><td>1</td></tr>
+<tr><td>Power</td><td><code>**</code></td><td><code>7 ** 2</code></td><td>49</td></tr>
+</table></div>
+<p>Combined with variables, you get a real price calculator:</p>
+<pre>price = 25000
+cups = 3
+total = price * cups
+print(total)       # 75000</pre>
+<p><b>Real-life example:</b> share 17 candies among 5 friends. Each friend gets <code>17 // 5 = 3</code> candies, and <code>17 % 5 = 2</code> candies are left over.</p>
+
+<h3>Mini Python calculator</h3>
+<input id="a" type="number" value="17" aria-label="number a">
+<select id="op" aria-label="operator"><option>+</option><option>-</option><option>*</option><option>/</option><option>//</option><option>%</option><option>**</option></select>
+<input id="b" type="number" value="5" aria-label="number b">
+<button onclick="calc()">Calculate</button>
+<pre id="co">(the result appears here)</pre>
+<div class="box"><b>Order of operations:</b> Python calculates just like in math: brackets first, then <code>**</code>, then <code>*  /  //  %</code>, and finally <code>+  -</code>. Compare <code>2 + 3 * 4</code> (= 14) with <code>(2 + 3) * 4</code> (= 20).</div>
+
+<h2>4. Minecraft Math Quest</h2>
+<p>Steve found some blocks and wants to share them equally with his friends. Use Python’s <code>//</code> operator to find the blocks each friend gets, and <code>%</code> to find the leftover blocks.</p>
+<div class="quest">
+<h3>⛏️ Mine and Share</h3>
+<p id="questText">Press <b>New mission</b> to get a mining mission.</p>
+<div class="quest-grid">
+<label>Blocks for each friend
+<input id="eachAnswer" type="number" min="0" aria-label="blocks for each friend"></label>
+<label>Leftover blocks
+<input id="leftAnswer" type="number" min="0" aria-label="leftover blocks"></label>
+</div>
+<button onclick="newQuest()">New mission</button>
+<button onclick="checkQuest()">Check answer</button>
+<span id="questResult" class="r"></span>
+<p class="score">Score: <span id="questScore">0</span></p>
+<details><summary>Python variables used</summary><pre id="questCode">blocks = ?
+friends = ?
+each_friend = blocks // friends
+leftover = blocks % friends</pre></details>
+</div>
+
+<h2>5. Exercises</h2>
+<h3>Classwork</h3>
+<p><span class="tag">Easy</span>Quick questions. Type your answer, then press Check.</p>
+<div class="q" data-a="12">After running <code>x = 5</code> and then <code>y = 7</code>, what is the value of <code>x + y</code>? <input> <button onclick="ck(this)">Check</button><span class="r"></span></div>
+<div class="q" data-a="2">The class has 17 candies to share among 5 friends. The leftover is <code>17 % 5</code> = ? <input> <button onclick="ck(this)">Check</button><span class="r"></span></div>
+<div class="q" data-a="3.5">What is the result of <code>7 / 2</code>? <input> <button onclick="ck(this)">Check</button><span class="r"></span></div>
+<p><span class="tag">Medium</span>Predict the result, then check.</p>
+<div class="q" data-a="20">What is the result of <code>(2 + 3) * 4</code>? <input> <button onclick="ck(this)">Check</button><span class="r"></span></div>
+<div class="q" data-a="9">After <code>a = 4</code> and <code>a = a + 5</code>, what is the value of <code>a</code>? <input> <button onclick="ck(this)">Check</button><span class="r"></span></div>
+<p><span class="tag">Advanced</span>Write the code in IDLE or Thonny, then compare with the answer.</p>
+<div class="q">Given <code>seconds = 3725</code>, convert it to hours, minutes and seconds (use <code>//</code> and <code>%</code>).
+<details><summary>Hint</summary>Hours = 3725 // 3600. The rest = 3725 % 3600. From the rest, use // 60 for minutes and % 60 for seconds.</details>
+<details><summary>Answer</summary><pre>seconds = 3725
+hours = seconds // 3600
+rest = seconds % 3600
+minutes = rest // 60
+secs = rest % 60
+print(hours, minutes, secs)   # 1 2 5</pre></details></div>
+
+<h3>Homework</h3>
+<p><span class="tag">Standard</span><b>Bubble tea bill.</b> Bubble tea costs 28000 dong per cup, and tapioca pearls cost 5000 dong extra per cup. Your group buys 4 cups, each with pearls. Use variables to calculate the total, then split it evenly among 3 friends. How much does each friend pay, and how many dong are left over?
+<details><summary>Hint</summary>Create variables <code>cup_price</code>, <code>pearl_price</code>, <code>cups</code>. Total = (cup_price + pearl_price) * cups. Use <code>//</code> and <code>%</code> to split.</details></p>
+<p><span class="tag">Advanced</span><b>Circle calculator.</b> Given <code>radius = 7</code> and <code>pi = 3.14</code>, calculate the circle’s perimeter (2 × pi × r) and area (pi × r²), then print them. Next, change the radius to 10 and run again: how many lines did you have to edit?
+<details><summary>Hint</summary>Write r² as <code>radius ** 2</code>. If you wrote it correctly, you only edit exactly 1 line. That is the power of variables.</details></p>
+</main>
+<script>
+function chk(){var n=document.getElementById('vn').value.trim(),v=document.getElementById('vv').value.trim(),o=document.getElementById('vo');
+if(!/^[A-Za-z_][A-Za-z0-9_]*$/.test(n)){o.textContent='Error! A variable name may only contain letters, digits and _, and cannot start with a digit.';return}
+var isNum=/^-?\d+(\.\d+)?$/.test(v),t=/^-?\d+$/.test(v)?'integer':isNum?'float':'string';
+var shown=isNum?v:'"'+v+'"';o.textContent=n+' = '+shown+'\nprint('+n+')  →  '+v+'\nData type: '+t}
+function calc(){var a=parseFloat(document.getElementById('a').value),b=parseFloat(document.getElementById('b').value),op=document.getElementById('op').value,r,o=document.getElementById('co');
+if(isNaN(a)||isNaN(b)){o.textContent='Please enter two numbers.';return}
+if((op=='/'||op=='//'||op=='%')&&b===0){o.textContent='ZeroDivisionError: you cannot divide by zero!';return}
+r=op=='+'?a+b:op=='-'?a-b:op=='*'?a*b:op=='/'?a/b:op=='//'?Math.floor(a/b):op=='%'?a-b*Math.floor(a/b):Math.pow(a,b);
+o.textContent='print('+a+' '+op+' '+b+')  →  '+r}
+function ck(btn){var q=btn.parentNode,v=parseFloat(q.querySelector('input').value.replace(',','.')),r=q.querySelector('.r');
+if(v===parseFloat(q.dataset.a)){r.textContent='Correct!';r.className='r ok'}else{r.textContent='Not quite, try again.';r.className='r bad'}}
+var questBlocks=0,questFriends=0,questEach=0,questLeft=0,questPoints=0;
+function newQuest(){questBlocks=Math.floor(Math.random()*31)+20;questFriends=Math.floor(Math.random()*4)+2;questEach=Math.floor(questBlocks/questFriends);questLeft=questBlocks%questFriends;
+document.getElementById('questText').textContent='You mined '+questBlocks+' blocks. Share them equally with '+questFriends+' friends. How many blocks does each friend get, and how many are left over?';
+document.getElementById('eachAnswer').value='';document.getElementById('leftAnswer').value='';document.getElementById('questResult').textContent='';
+document.getElementById('questCode').textContent='blocks = '+questBlocks+'\nfriends = '+questFriends+'\neach_friend = blocks // friends\nleftover = blocks % friends'}
+function checkQuest(){var result=document.getElementById('questResult'),each=parseInt(document.getElementById('eachAnswer').value,10),left=parseInt(document.getElementById('leftAnswer').value,10);
+if(!questBlocks){result.textContent='Start a mission first!';result.className='r bad';return}
+if(each===questEach&&left===questLeft){questPoints++;document.getElementById('questScore').textContent=questPoints;result.textContent='Correct! Great mining math!';result.className='r ok'}
+else{result.textContent='Try again. Use // for each friend and % for leftovers.';result.className='r bad'}}
+newQuest();
+</script>
+</body>
+</html>

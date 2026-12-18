@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Materials</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script defer src="assets/js/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#" id="brand">Materials</a>
+    <span class="brand-count" id="brandCount"></span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="dashboard" class="dashboard">
+    <div class="tools">
+      <input id="search" class="search" type="search" placeholder="Search by title, topic or file name" autocomplete="off" spellcheck="false">
+      <div class="filter-row">
+        <div id="chips" class="chips"></div>
+        <div class="selects">
+          <select id="categoryFilter" class="select" aria-label="Filter by category"></select>
+          <select id="tagFilter" class="select" aria-label="Filter by tag"></select>
+        </div>
+      </div>
+    </div>
+
+    <section id="continue" class="continue" hidden>
+      <div class="continue-info">
+        <span class="continue-label">Continue where you left off</span>
+        <span class="continue-title" id="continueTitle"></span>
+        <span class="continue-desc" id="continueDesc"></span>
+      </div>
+      <button class="btn" id="continueBtn" type="button">Open</button>
+    </section>
+
+    <section id="recent" class="block" hidden>
+      <h2 class="block-title">Recently viewed</h2>
+      <div class="grid" id="recentGrid"></div>
+    </section>
+
+    <div id="groups"></div>
+    <p id="empty" class="empty" hidden>No materials match your search.</p>
+  </section>
+
+  <section id="viewer" class="viewer" hidden>
+    <div class="viewer-bar">
+      <button class="btn" id="backBtn" type="button">&larr; Back</button>
+      <span class="viewer-title" id="viewerTitle"></span>
+      <span class="badge" id="viewerBadge"></span>
+      <a class="btn btn-ghost" id="viewerOpen" target="_blank" rel="noopener">Open in new tab</a>
+    </div>
+    <div class="viewer-body" id="viewerBody"></div>
+  </section>
+
+</main>
+
+</body>
+</html>

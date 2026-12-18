@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKICO Scratch Theory Flashcards</title>
+<style>
+:root{
+  --bg:#f3f6fb; --surface:#ffffff; --ink:#1d2b4a; --muted:#5b6785; --line:#d5dcea;
+  --front:#4c97ff; --front-ink:#ffffff; --back:#ffab19; --back-ink:#2b1d00;
+  --ok:#0f9d6b; --bad:#d9475a; --chip:#e6ecf8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121a2e; --surface:#1b2540; --ink:#e8edf9; --muted:#9aa8c7; --line:#2d3a5e;
+    --front:#3d7fe0; --front-ink:#ffffff; --back:#e09a16; --back-ink:#201500;
+    --ok:#33c493; --bad:#ef6d7e; --chip:#26335a;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;
+  min-height:100vh; padding:20px 16px 48px;
+}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{
+  border:2px solid transparent;background:var(--chip);color:var(--ink);
+  padding:7px 13px;border-radius:999px;font:inherit;font-size:.88rem;cursor:pointer;
+}
+.chip[aria-pressed="true"]{background:var(--front);color:var(--front-ink)}
+.chip:focus-visible,.btn:focus-visible,.card:focus-visible{outline:3px solid var(--back);outline-offset:2px}
+.stats{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin:6px 2px 10px}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.progress div{height:100%;background:var(--ok);width:0;transition:width .25s}
+.scene{perspective:1200px}
+.card{
+  position:relative;width:100%;min-height:300px;cursor:pointer;border:0;padding:0;background:none;
+  transform-style:preserve-3d;transition:transform .45s;font:inherit;text-align:left;display:block;
+}
+.card.flipped{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:18px;padding:26px 26px 22px;display:flex;flex-direction:column;justify-content:center;
+  box-shadow:0 2px 0 var(--line);
+}
+.face.f{background:var(--front);color:var(--front-ink)}
+.face.b{background:var(--back);color:var(--back-ink);transform:rotateY(180deg)}
+.tag{font-size:.8rem;opacity:.85;margin-bottom:12px}
+.q{font-size:1.45rem;line-height:1.35;font-weight:700}
+.a{font-size:1.25rem;line-height:1.45}
+.note{margin-top:14px;font-size:.92rem;line-height:1.45;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.35)}
+.hint{position:absolute;bottom:10px;right:16px;font-size:.78rem;opacity:.8}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.btn{
+  font:inherit;font-size:.92rem;padding:11px 8px;border-radius:12px;border:2px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;
+}
+.btn.ok{border-color:var(--ok);color:var(--ok)}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.btn:hover{background:var(--chip)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.done{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:28px;text-align:center}
+.done h2{margin:0 0 8px}
+.hidden{display:none}
+svg.stage{width:100%;max-width:340px;margin:10px auto 0;display:block}
+@media (max-width:520px){
+  .q{font-size:1.2rem}.a{font-size:1.1rem}.actions{grid-template-columns:repeat(2,1fr)}
+  .card{min-height:340px}
+}
+@media (prefers-reduced-motion: reduce){.card,.progress div{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>HKICO Scratch theory</h1>
+  <p class="sub">Click the card (or press Space) to flip. Use ← → to move, K = know it, R = review again.</p>
+
+  <div class="bar" id="filters" role="group" aria-label="Filter by topic"></div>
+
+  <div class="stats"><span id="pos"></span><span id="score"></span></div>
+  <div class="progress"><div id="bar"></div></div>
+
+  <div id="study">
+    <div class="scene">
+      <button class="card" id="card" aria-live="polite">
+        <div class="face f"><div class="tag" id="ftag"></div><div class="q" id="front"></div><div class="hint">flip</div></div>
+        <div class="face b"><div class="tag" id="btag"></div><div class="a" id="back"></div><div id="extra"></div></div>
+      </button>
+    </div>
+    <div class="actions">
+      <button class="btn" id="prev">Previous</button>
+      <button class="btn bad" id="again">Review again</button>
+      <button class="btn ok" id="know">I know it</button>
+      <button class="btn" id="next">Next</button>
+    </div>
+    <div class="tools">
+      <button class="chip" id="shuffle">Shuffle</button>
+      <button class="chip" id="reverse" aria-pressed="false">Show answer first</button>
+      <button class="chip" id="reset">Reset progress</button>
+    </div>
+  </div>
+
+  <div class="done hidden" id="done">
+    <h2>Deck finished</h2>
+    <p id="doneText"></p>
+    <button class="chip" id="restart">Review missed cards</button>
+    <button class="chip" id="restartAll">Start over</button>
+  </div>
+</div>
+
+<script>
+/* Each card: [topic, question, answer, optional note]. Notes flag points where
+   the original list needed clarifying so the knowledge stays accurate. */
+const CARDS = [
+ // ---- Part 1: Fundamentals and history
+ ["History","What is Scratch?","A visual (block-based) programming language designed for learning programming."],
+ ["History","What can users create with Scratch?","Interactive stories, games and animations."],
+ ["History","How do you write code in Scratch?","By snapping together graphical blocks, so there is no traditional text syntax to type."],
+ ["History","Who developed Scratch?","The Lifelong Kindergarten Group at the MIT Media Lab.","Today the non-profit Scratch Foundation also supports Scratch, but the Scratch Team at MIT created and developed it."],
+ ["History","Why was Scratch created?","To help young people learn computational thinking, creative problem-solving and expressing ideas with code."],
+ ["History","When was Scratch 1.0 publicly launched?","2007."],
+ ["History","When was Scratch 2.0 released?","9 May 2013."],
+ ["History","When was Scratch 3.0 officially released?","2 January 2019."],
+ ["History","Was Scratch 3.0 announced before its official release?","Yes. It was announced and previewed in advance, then released on 2 January 2019."],
+ ["History","Which company collaborated with the Scratch Team on Scratch 3.0?","Google.","Scratch 3.0's block system (Scratch Blocks) is built on Google's Blockly library."],
+ ["History","Is Scratch free to use?","Yes."],
+ ["History","Who is Scratch designed mainly for?","Children and young learners (the main audience is about ages 8 to 16)."],
+ ["History","What can a Scratch project contain?","Sprites, scripts, costumes, backdrops and sounds."],
+ ["History","Can a Scratch project have more than one sprite?","Yes. A project can contain many sprites, each with its own scripts, costumes and sounds."],
+ ["History","How can Scratch projects be shared?","Through the Scratch website, where other users can view them."],
+ ["History","Who maintains and develops Scratch?","The Scratch Team at the MIT Media Lab's Lifelong Kindergarten Group.","The Scratch Foundation, a non-profit, supports the project too."],
+
+ // ---- Part 2: Environment
+ ["Environment","What is the Stage?","The area where sprites perform and interact. It is where the project runs."],
+ ["Environment","What kind of space is the Stage?","A two-dimensional coordinate plane (x and y)."],
+ ["Environment","How wide is the Stage?","480 units."],
+ ["Environment","How tall is the Stage?","360 units."],
+ ["Environment","What is the range of x on the Stage?","-240 to 240."],
+ ["Environment","What is the range of y on the Stage?","-180 to 180."],
+ ["Environment","What are the coordinates of the centre of the Stage?","(0, 0)."],
+ ["Environment","What are the corners of the Stage?","Top-left (-240, 180), top-right (240, 180), bottom-left (-240, -180), bottom-right (240, -180).","These are approximate: a sprite's centre can sit slightly past the edge, as Scratch keeps a small part of the sprite visible.","stage"],
+ ["Environment","What does the x-coordinate control?","Horizontal position (left and right)."],
+ ["Environment","What does the y-coordinate control?","Vertical position (up and down)."],
+ ["Environment","What does positive x do to a sprite's position?","Moves it to the right."],
+ ["Environment","What does negative x do?","Moves it to the left."],
+ ["Environment","What does positive y do?","Moves it upward."],
+ ["Environment","What does negative y do?","Moves it downward."],
+ ["Environment","What can the Stage contain?","Backdrops (and the sprites that appear on it)."],
+ ["Environment","What is a sprite?","An object that performs actions in a Scratch project."],
+ ["Environment","What does the Sprite Pane show?","The sprites in the project (and the Stage's backdrop selector)."],
+ ["Environment","What does the Block Palette contain?","All the available programming blocks, grouped by category."],
+ ["Environment","What is the Script Area (Code Area)?","The area where you drag and connect blocks to build scripts."],
+ ["Environment","What is the Costume Pane / Costumes tab used for?","Viewing, drawing and editing a sprite's costumes."],
+ ["Environment","What is the Sound Editor (Sounds tab) used for?","Recording and editing sounds."],
+ ["Environment","Which parts make up the default Scratch environment?","Block Palette, Script Area, Stage and Sprite Pane, plus the Costumes and Sounds tabs.","Costumes and Sounds are tabs next to Code, so you switch to them rather than see them all at once."]
+];
+
+const TOPICS = ["All", ...new Set(CARDS.map(c => c[0]))];
+const stageSvg = `<svg class="stage" viewBox="0 0 340 260" role="img" aria-label="Stage grid">
+<rect x="20" y="20" width="300" height="225" fill="rgba(255,255,255,.55)" stroke="currentColor" stroke-width="2"/>
+<line x1="170" y1="20" x2="170" y2="245" stroke="currentColor" stroke-dasharray="4 4"/>
+<line x1="20" y1="132.5" x2="320" y2="132.5" stroke="currentColor" stroke-dasharray="4 4"/>
+<g font-size="11" fill="currentColor" font-family="sans-serif">
+<text x="24" y="16">(-240, 180)</text><text x="258" y="16">(240, 180)</text>
+<text x="24" y="258">(-240, -180)</text><text x="252" y="258">(240, -180)</text>
+<text x="176" y="128">(0, 0)</text></g></svg>`;
+
+let state = {topic:"All", deck:[], i:0, known:new Set(), missed:new Set(), flipped:false, reverse:false, review:false};
+const $ = id => document.getElementById(id);
+
+function build(){
+  const base = CARDS.map((c,idx)=>({idx,c})).filter(o => state.topic==="All" || o.c[0]===state.topic);
+  state.deck = state.review ? base.filter(o=>state.missed.has(o.idx)) : base;
+  state.i = 0; state.flipped = false;
+  render();
+}
+function renderFilters(){
+  const f = $("filters"); f.innerHTML = "";
+  TOPICS.forEach(t=>{
+    const b = document.createElement("button");
+    b.className="chip"; b.textContent=t; b.setAttribute("aria-pressed", String(state.topic===t));
+    b.onclick=()=>{state.topic=t; state.review=false; renderFilters(); build();};
+    f.appendChild(b);
+  });
+}
+function render(){
+  const total = state.deck.length;
+  const finished = total===0 || state.i>=total;
+  $("study").classList.toggle("hidden", finished);
+  $("done").classList.toggle("hidden", !finished);
+  const knownInDeck = state.deck.filter(o=>state.known.has(o.idx)).length;
+  $("bar").style.width = total ? (knownInDeck/total*100)+"%" : "0%";
+  $("score").textContent = `Known: ${knownInDeck} / ${total}`;
+  if(finished){
+    const miss = state.deck.filter(o=>state.missed.has(o.idx)).length;
+    $("doneText").textContent = total===0 ? "No cards to show here." : `You know ${knownInDeck} of ${total} cards. ${miss} marked for review.`;
+    $("restart").style.display = miss ? "" : "none";
+    $("pos").textContent = "";
+    return;
+  }
+  const o = state.deck[state.i], [topic,q,a,note,extra] = o.c;
+  $("pos").textContent = `Card ${state.i+1} of ${total}`;
+  const first = state.reverse ? a : q, second = state.reverse ? q : a;
+  $("ftag").textContent = topic; $("btag").textContent = state.reverse ? "Question" : "Answer";
+  $("front").textContent = first; $("back").textContent = second;
+  let ex = "";
+  if(note) ex += `<div class="note">${note}</div>`;
+  if(extra==="stage") ex += stageSvg;
+  $("extra").innerHTML = ex;
+  $("card").classList.toggle("flipped", state.flipped);
+}
+function flip(){state.flipped=!state.flipped; $("card").classList.toggle("flipped",state.flipped);}
+function go(d){state.i=Math.max(0,Math.min(state.deck.length, state.i+d)); state.flipped=false; render();}
+function mark(known){
+  const o=state.deck[state.i]; if(!o) return;
+  if(known){state.known.add(o.idx); state.missed.delete(o.idx);} else {state.missed.add(o.idx); state.known.delete(o.idx);}
+  go(1);
+}
+$("card").onclick=flip;
+$("next").onclick=()=>go(1); $("prev").onclick=()=>go(-1);
+$("know").onclick=()=>mark(true); $("again").onclick=()=>mark(false);
+$("shuffle").onclick=()=>{
+  for(let k=state.deck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[state.deck[k],state.deck[j]]=[state.deck[j],state.deck[k]];}
+  state.i=0; state.flipped=false; render();
+};
+$("reverse").onclick=e=>{state.reverse=!state.reverse; e.currentTarget.setAttribute("aria-pressed",state.reverse); state.flipped=false; render();};
+$("reset").onclick=()=>{state.known.clear(); state.missed.clear(); state.review=false; build();};
+$("restart").onclick=()=>{state.review=true; build();};
+$("restartAll").onclick=()=>{state.known.clear(); state.missed.clear(); state.review=false; build();};
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight") go(1);
+  else if(e.key==="ArrowLeft") go(-1);
+  else if(e.key===" "){e.preventDefault(); flip();}
+  else if(e.key.toLowerCase()==="k") mark(true);
+  else if(e.key.toLowerCase()==="r") mark(false);
+});
+renderFilters(); build();
+</script>
+</body>
+</html>

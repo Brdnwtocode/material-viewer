@@ -1,0 +1,8 @@
+node_modules/
+_site/
+.DS_Store
+Thumbs.db
+
+# Actions workflow kept locally but not pushed (GitHub token lacks the
+# `workflow` scope). Pages is served from the main branch root instead.
+.github/

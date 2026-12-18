@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DigiUni Python English · Module 3 Lesson 3 · For Loops, range(), break, continue, counters and accumulators.">
+<title>For Loop · Python M3L3 · DigiUni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DIGIUNI · PYTHON ENGLISH · MODULE 3 LESSON 3
+   Tokens
+   ============================================================ */
+:root{
+  --ink:#0b1220;
+  --ink-2:#101c31;
+  --paper:#f5f8fc;
+  --card:#ffffff;
+  --teal:#0d9488;
+  --teal-dark:#0f766e;
+  --cyan:#0891b2;
+  --amber:#f59e0b;
+  --amber-soft:#fff7e6;
+  --violet:#7c3aed;
+  --pink:#db2777;
+  --red:#dc2626;
+  --green:#15803d;
+  --muted:#5b6b82;
+  --line:#e2e8f0;
+  --line-2:#cfd9e6;
+  --code-bg:#0f172a;
+  --radius:18px;
+  --shadow:0 24px 60px -32px rgba(15,23,42,.45);
+  --shadow-sm:0 8px 24px -16px rgba(15,23,42,.4);
+  --font-display:"Poppins","Segoe UI",system-ui,sans-serif;
+  --font-body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-code:"JetBrains Mono","Fira Code",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:
+    radial-gradient(900px 500px at 10% -10%,rgba(13,148,136,.10),transparent 60%),
+    radial-gradient(800px 500px at 95% 5%,rgba(124,58,237,.08),transparent 55%),
+    var(--paper);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.18;margin:0;letter-spacing:-.015em}
+p{margin:.55em 0}
+a{color:var(--teal-dark)}
+button{font:inherit;cursor:pointer}
+img,svg{max-width:100%}
+::selection{background:rgba(13,148,136,.22)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+code{font-family:var(--font-code);font-size:.92em;background:#eaf1f7;border:1px solid #dbe6f0;border-radius:6px;padding:.08em .38em;color:#0e4d64}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+.wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;z-index:999;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px}
+.skip:focus{left:16px}
+/* ============================================================
+   Reading progress + navigation
+   ============================================================ */
+.progress{position:fixed;inset:0 0 auto 0;height:4px;z-index:120;background:transparent;pointer-events:none}
+.progress span{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--cyan),var(--violet));transition:width .12s linear}
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,248,252,.82);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(207,217,230,.7);
+}
+.nav-in{display:flex;align-items:center;gap:18px;height:66px;width:min(1180px,calc(100% - 40px));margin-inline:auto}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:.98rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;font-family:var(--font-code);font-size:.82rem;box-shadow:0 6px 14px -6px rgba(13,148,136,.8)}
+.nav-links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  color:#3d4d63;text-decoration:none;font-size:.84rem;font-weight:600;
+  padding:8px 12px;border-radius:99px;white-space:nowrap;transition:.18s;
+}
+.nav-links a:hover,.nav-links a.active{background:#fff;color:var(--teal-dark);box-shadow:var(--shadow-sm)}
+.nav-badge{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-dark);background:#d9f5f0;border:1px solid #b7ebe2;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.menu-btn{display:none;margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:10px;width:42px;height:42px;font-size:1.15rem;color:var(--ink)}
+@media(max-width:980px){
+  .nav-badge{display:none}
+  .menu-btn{display:block}
+  .nav-links{
+    position:absolute;top:66px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;padding:12px 20px 18px;gap:2px;box-shadow:0 20px 30px -20px rgba(15,23,42,.4);
+    display:none;margin:0;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:10px 12px;border-radius:8px}
+}
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{
+  position:relative;overflow:hidden;color:#e6f4f1;
+  background:
+    radial-gradient(700px 420px at 88% 12%,rgba(6,182,212,.26),transparent 60%),
+    radial-gradient(600px 380px at 12% 90%,rgba(124,58,237,.22),transparent 65%),
+    linear-gradient(135deg,#071426 0%,#0b2233 58%,#102a3a 100%);
+  border-bottom:1px solid #0d3346;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(148,210,211,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(148,210,211,.07) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 92%);
+  pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;width:520px;height:520px;right:-180px;top:-220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(45,212,191,.22),transparent 65%);pointer-events:none;
+}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center;padding:66px 0 62px}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:20px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:7px 12px;border-radius:99px;border:1px solid rgba(153,246,228,.25);background:rgba(13,148,136,.16);color:#99f6e4}
+.pill.gold{background:rgba(245,158,11,.14);border-color:rgba(253,230,138,.3);color:#fde68a}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.35rem);font-weight:800;letter-spacing:-.045em;color:#fff;margin:0 0 8px}
+.hero h1 .accent{color:#5eead4}
+.hero .lede{font-size:1.08rem;color:#b7cfd9;max-width:56ch;margin:14px 0 24px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border:1px solid transparent;border-radius:12px;padding:13px 20px;
+  font-weight:700;font-size:.92rem;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,#14b8a6,#0891b2);color:#fff;box-shadow:0 14px 30px -14px rgba(20,184,166,.75)}
+.btn-primary:hover{box-shadow:0 18px 34px -14px rgba(20,184,166,.9)}
+.btn-ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#e6f4f1}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(183,207,217,.18)}
+.hero-meta div{font-size:.78rem;color:#8fb0bd}
+.hero-meta b{display:block;color:#e6f4f1;font-size:.9rem;font-family:var(--font-display);font-weight:600}
+/* Hero code card */
+.hero-card{position:relative}
+.hero-card .float{position:absolute;z-index:2;font-family:var(--font-code);font-size:.72rem;padding:5px 9px;border-radius:8px;background:#0b2233;border:1px solid #1e4a5e;color:#7dd3fc;box-shadow:0 10px 20px -12px #000}
+.hero-card .f1{top:-15px;right:34px;color:#fde68a;border-color:#5a451a;background:#241d0b}
+.hero-card .f2{bottom:-14px;left:-12px;color:#5eead4}
+.window{background:#0a1525;border:1px solid #1d3a4d;border-radius:16px;box-shadow:0 34px 70px -30px rgba(0,0,0,.8);overflow:hidden}
+.window-bar{display:flex;align-items:center;gap:8px;padding:12px 15px;background:#0c1b2c;border-bottom:1px solid #193447}
+.dot{width:10px;height:10px;border-radius:50%;background:#334155}
+.dot.r{background:#f87171}.dot.y{background:#fbbf24}.dot.g{background:#34d399}
+.window-bar span{margin-left:6px;font-family:var(--font-code);font-size:.72rem;color:#7f9aad}
+.hero-code{margin:0;padding:22px 22px 20px;font:14px/1.85 var(--font-code);color:#d7e6ee;overflow-x:auto}
+.hero-code .kw{color:#f472b6}
+.hero-code .fn{color:#67e8f9}
+.hero-code .num{color:#fcd34d}
+.hero-code .str{color:#86efac}
+.hero-code .cm{color:#6f8b9d}
+.hero-code .out{color:#5eead4}
+.hero-card .caption{display:flex;align-items:center;gap:8px;margin-top:14px;color:#8fb0bd;font-size:.78rem}
+.pulse{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+@media(max-width:980px){
+  .hero-in{grid-template-columns:1fr;gap:42px;padding:48px 0 52px}
+  .hero-card{max-width:600px}
+}
+/* ============================================================
+   Generic layout
+   ============================================================ */
+main{padding:8px 0 90px}
+.section{padding:54px 0 8px}
+.section-head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+.section-num{font-family:var(--font-code);font-size:.78rem;font-weight:700;color:var(--teal-dark);background:#d9f5f0;border:1px solid #b7ebe2;padding:6px 10px;border-radius:8px;letter-spacing:.08em}
+.section-head h2{font-size:clamp(1.55rem,3.2vw,2.15rem);font-weight:800}
+.section-head p{flex-basis:100%;max-width:78ch;color:var(--muted);margin:0}
+.section-head .kicker{font-size:.76rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--teal-dark);width:100%;margin-bottom:-8px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid-2>*,.grid-3>*,.grid-4>*{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);min-width:0}
+@media(max-width:900px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card .small{font-size:.86rem;color:var(--muted)}
+.muted{color:var(--muted)}
+.lead{font-size:1.03rem}
+.divider{height:1px;background:var(--line);margin:26px 0}
+/* Objectives */
+.objectives{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px}
+@media(max-width:1000px){.objectives{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.objectives{grid-template-columns:1fr}}
+.obj{background:rgba(255,255,255,.055);border:1px solid rgba(183,207,217,.16);border-radius:14px;padding:14px 14px 13px;backdrop-filter:blur(4px)}
+.obj .n{font-family:var(--font-code);font-size:.7rem;color:#5eead4;font-weight:700}
+.obj p{font-size:.82rem;color:#c7dbe3;margin:5px 0 0;line-height:1.45}
+/* Key terms */
+.terms{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.term{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line-2);border-radius:99px;padding:6px 12px 6px 9px;font-size:.79rem;font-weight:600;color:#334155;box-shadow:0 2px 0 #e9eff6}
+.term code{background:none;border:0;padding:0;color:var(--teal-dark);font-size:.86em}
+.term .ico{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e6fffa;font-size:.7rem}
+/* ============================================================
+   Callouts
+   ============================================================ */
+.callout{position:relative;border-radius:14px;padding:16px 18px 16px 50px;margin:18px 0;font-size:.92rem;border:1px solid}
+.callout::before{position:absolute;left:16px;top:15px;font-size:1.05rem;line-height:1}
+.callout b{font-family:var(--font-display)}
+.note{background:#eff6ff;border-color:#bfdbfe;color:#1e3a5f}.note::before{content:"💡"}
+.warn{background:#fff7ed;border-color:#fed7aa;color:#7c2d12}.warn::before{content:"⚠️"}
+.tip{background:#ecfdf5;border-color:#a7f3d0;color:#064e3b}.tip::before{content:"✅"}
+.challenge{background:#f5f3ff;border-color:#ddd6fe;color:#3b0764}.challenge::before{content:"🥷"}
+/* ============================================================
+   Code shell
+   ============================================================ */
+.code-shell{background:var(--code-bg);border:1px solid #1e293b;border-radius:14px;overflow:hidden;margin:16px 0;box-shadow:0 16px 34px -24px rgba(2,6,23,.85)}
+.code-head{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#0b1324;border-bottom:1px solid #1e293b}
+.code-head .lang{font-family:var(--font-code);font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;color:#7dd3fc;border:1px solid #1e3a5f;background:#10243a;padding:3px 7px;border-radius:5px}
+.code-head .file{font-family:var(--font-code);font-size:.7rem;color:#64748b}
+.copy-btn{margin-left:auto;background:#152238;border:1px solid #27364f;border-radius:6px;color:#93b4c9;font-size:.68rem;font-family:var(--font-code);padding:4px 9px;transition:.15s}
+.copy-btn:hover{background:#1c2d47;color:#e2e8f0}
+.copy-btn.ok{color:#6ee7b7;border-color:#065f46}
+pre.code{margin:0;padding:18px 20px;overflow-x:auto;font:14px/1.75 var(--font-code);color:#dbe7ef;tab-size:4}
+pre.code .kw{color:#f472b6;font-weight:500}
+pre.code .bi{color:#67e8f9}
+pre.code .num{color:#fcd34d}
+pre.code .str{color:#86efac}
+pre.code .cm{color:#6b8798;font-style:italic}
+pre.code .op{color:#f0abfc}
+pre.code .var{color:#e2e8f0}
+pre.code .out{color:#5eead4}
+pre.code .err{color:#fca5a5}
+.outbox{background:#08111f;border:1px solid #183247;border-radius:12px;padding:14px 16px;margin:14px 0;font:13px/1.7 var(--font-code);color:#5eead4;white-space:pre-wrap;position:relative}
+.outbox::before{content:"OUTPUT";position:absolute;top:-9px;left:12px;background:#08111f;padding:0 6px;font-size:.58rem;letter-spacing:.14em;color:#3f7d8c}
+.outbox .dim{color:#64748b}
+/* ============================================================
+   Anatomy / flow
+   ============================================================ */
+.anatomy{background:#0d1728;border-radius:16px;padding:26px 22px 20px;color:#dbe7ef;overflow-x:auto;border:1px solid #1c3346}
+.anatomy .line{font:15px/1.9 var(--font-code);white-space:nowrap}
+.anatomy .kw{color:#f472b6}.anatomy .var{color:#fcd34d}.anatomy .fn{color:#67e8f9}.anatomy .num{color:#fcd34d}.anatomy .cm{color:#6b8798}
+.markers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px;min-width:620px}
+.marker{border-top:2px solid #2dd4bf;padding-top:8px}
+.marker b{display:block;font-family:var(--font-display);font-size:.76rem;color:#5eead4}
+.marker span{font-size:.72rem;color:#93aebd;line-height:1.4;display:block;margin-top:2px}
+@media(max-width:700px){.markers{grid-template-columns:repeat(2,1fr);min-width:0}}
+.flow{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow-sm)}
+.flow svg{display:block;width:100%;height:auto}
+.flow .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.76rem;color:var(--muted);padding:6px 8px 2px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+/* ============================================================
+   Tabs
+   ============================================================ */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.tab-btn{
+  border:1px solid var(--line-2);background:#fff;color:#41536b;border-radius:10px;
+  padding:9px 14px;font-weight:700;font-size:.82rem;font-family:var(--font-code);transition:.16s;
+}
+.tab-btn[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 8px 18px -12px #0b1220}
+.tab-panels{background:#fff;border:1px solid var(--line);border-radius:0 14px 14px 14px;padding:22px;margin-top:-1px;box-shadow:var(--shadow-sm)}
+.tab-panel[hidden]{display:none}
+.numline{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.numline span{min-width:38px;height:38px;display:grid;place-items:center;border-radius:9px;background:#eef7f6;border:1px solid #c9ece5;font-family:var(--font-code);font-size:.82rem;color:#0f766e;font-weight:700}
+.numline span.stop{background:#fff1f2;border-color:#fecdd3;color:#be123c;text-decoration:line-through;opacity:.8}
+.numline span.muted-box{background:#f1f5f9;border-color:var(--line);color:#94a3b8}
+.tab-panel .label{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+/* ============================================================
+   Loop lab simulator
+   ============================================================ */
+.lab{background:linear-gradient(160deg,#0b1a2c,#0e2436);border:1px solid #1e4156;border-radius:18px;padding:24px;color:#dbe7ef;box-shadow:0 30px 60px -36px rgba(2,6,23,.9)}
+.lab-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.lab-head h3{font-size:1.05rem;color:#fff}
+.lab-head .live{font-size:.64rem;letter-spacing:.12em;font-weight:700;color:#5eead4;border:1px solid #155e63;background:#0b2d33;padding:4px 8px;border-radius:99px;margin-left:auto}
+.lab-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end}
+@media(max-width:720px){.lab-controls{grid-template-columns:1fr 1fr}}
+.lab-controls label{display:block;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:#8fb0bd;font-weight:700;margin-bottom:5px}
+.lab-controls input{width:100%;background:#071322;border:1px solid #24445a;border-radius:8px;color:#e2e8f0;padding:9px 10px;font-family:var(--font-code);font-size:.92rem}
+.lab-controls input:focus{border-color:#2dd4bf;outline:none}
+.lab-btns{display:flex;gap:8px;grid-column:1/-1;flex-wrap:wrap;margin-top:4px}
+.btn-sm{border-radius:8px;border:1px solid #2a4a60;background:#13293d;color:#cfe3ee;padding:8px 14px;font-size:.78rem;font-weight:700;transition:.15s}
+.btn-sm:hover{background:#1a3449}
+.btn-sm.primary{background:#14b8a6;border-color:#14b8a6;color:#04211d}
+.btn-sm.primary:hover{background:#2dd4bf}
+.lab-body{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:18px}
+@media(max-width:820px){.lab-body{grid-template-columns:1fr}}
+.trace{background:#071322;border:1px solid #1b3a4d;border-radius:10px;overflow:hidden}
+.trace table{width:100%;border-collapse:collapse;font-family:var(--font-code);font-size:.78rem}
+.trace th{background:#0c2030;color:#7dd3fc;text-align:left;padding:8px 10px;font-weight:500;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase}
+.trace td{padding:7px 10px;border-top:1px solid #10293a;color:#9db8c6}
+.trace tr.active td{background:#0d3a3a;color:#5eead4}
+.trace tr.active td:first-child{box-shadow:inset 3px 0 0 #2dd4bf}
+.trace tr.done td{color:#5f7d8c}
+.trace .empty{padding:18px;color:#5f7d8c;font-size:.8rem;font-family:var(--font-code)}
+.console{background:#040c16;border:1px solid #1b3a4d;border-radius:10px;padding:14px;font:13px/1.8 var(--font-code);min-height:190px;max-height:280px;overflow:auto;color:#86efac;white-space:pre-wrap}
+.console .prompt{color:#475569}
+.console .err{color:#fca5a5}
+.console .hint{color:#64748b;font-style:italic}
+.lab-note{font-size:.76rem;color:#7f9aad;margin-top:12px}
+/* ============================================================
+   Tables
+   ============================================================ */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow-sm);margin:16px 0}
+table.data{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px}
+table.data th{background:#f1f6fa;text-align:left;padding:11px 14px;font-family:var(--font-display);font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:#476078;border-bottom:1px solid var(--line)}
+table.data td{padding:11px 14px;border-bottom:1px solid #edf2f7;vertical-align:top}
+table.data tr:last-child td{border-bottom:0}
+table.data td code{white-space:nowrap}
+.tag-b{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:5px}
+.tag-b.break{background:#fee2e2;color:#b91c1c}
+.tag-b.cont{background:#dcfce7;color:#15803d}
+/* ============================================================
+   Quiz
+   ============================================================ */
+.quiz-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.score{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-family:var(--font-code);font-size:.82rem}
+.score b{color:#5eead4;font-size:1.05rem}
+.quiz-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:880px){.quiz-grid{grid-template-columns:1fr}}
+.q-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px}
+.q-card .qnum{font-size:.68rem;font-weight:800;letter-spacing:.1em;color:var(--teal-dark)}
+.q-card .qtext{font-weight:600;font-size:.95rem;line-height:1.5}
+.q-card pre.code{font-size:12.5px;padding:12px 14px;border-radius:9px;margin:0}
+.opts{display:grid;gap:7px}
+.opt{
+  text-align:left;background:#f8fafc;border:1px solid var(--line-2);border-radius:9px;
+  padding:9px 12px;font-family:var(--font-code);font-size:.8rem;color:#334155;transition:.15s;
+}
+.opt:hover{border-color:var(--teal);background:#f0fdfa}
+.opt.correct{background:#dcfce7;border-color:#4ade80;color:#14532d;font-weight:700}
+.opt.wrong{background:#fee2e2;border-color:#fca5a5;color:#7f1d1d}
+.opt:disabled{cursor:default}
+.q-actions{display:flex;gap:10px;align-items:center;margin-top:auto;flex-wrap:wrap}
+.reveal-btn{background:none;border:1px solid var(--line-2);border-radius:8px;padding:6px 11px;font-size:.73rem;font-weight:700;color:#476078}
+.reveal-btn:hover{background:#f1f5f9}
+.why{display:none;background:#f0fdfa;border:1px solid #99f6e4;border-radius:9px;padding:10px 12px;font-size:.8rem;color:#134e4a;line-height:1.5}
+.why.show{display:block;animation:pop .2s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* ============================================================
+   Fill in the blank
+   ============================================================ */
+.blank-code{background:var(--code-bg);border-radius:14px;padding:20px;font:14px/2 var(--font-code);color:#dbe7ef;overflow-x:auto;border:1px solid #1e293b}
+.blank-code .kw{color:#f472b6}.blank-code .fn{color:#67e8f9}.blank-code .num{color:#fcd34d}.blank-code .cm{color:#6b8798}.blank-code .str{color:#86efac}
+select.blank{background:#13283c;border:1.5px dashed #3b6b82;color:#fde68a;border-radius:6px;padding:3px 6px;font-family:var(--font-code);font-size:.82rem;margin:0 2px}
+select.blank.good{border-style:solid;border-color:#22c55e;background:#0d3324;color:#86efac}
+select.blank.bad{border-style:solid;border-color:#ef4444;background:#3a1218;color:#fca5a5}
+.blank-actions{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.check-btn{background:linear-gradient(135deg,#0d9488,#0891b2);border:0;color:#fff;border-radius:9px;padding:10px 18px;font-weight:700;font-size:.84rem;box-shadow:0 10px 22px -14px #0d9488}
+.check-btn:hover{filter:brightness(1.08)}
+.blank-msg{font-size:.82rem;font-weight:600;color:var(--muted)}
+/* ============================================================
+   Boss corner
+   ============================================================ */
+.boss-corner{background:
+  radial-gradient(600px 300px at 85% 0%,rgba(124,58,237,.5),transparent 60%),
+  linear-gradient(145deg,#160b2c,#1e1040 60%,#23124a);
+  border:1px solid #3b2468;border-radius:22px;padding:28px;color:#e9e3ff;box-shadow:0 30px 70px -40px #2e1065}
+.boss-corner .kicker{color:#c4b5fd;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.boss-corner h2{color:#fff;font-size:clamp(1.5rem,3vw,2rem);margin:4px 0 6px}
+.boss-corner .sub{color:#c4b5fd;font-size:.9rem;max-width:75ch}
+.boss-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+@media(max-width:900px){.boss-grid{grid-template-columns:1fr}}
+.boss-card{background:rgba(255,255,255,.055);border:1px solid rgba(196,181,253,.25);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.boss-card .stars{color:#fbbf24;font-size:.75rem;letter-spacing:.1em}
+.boss-card h3{font-size:.98rem;color:#fff}
+.boss-card p{font-size:.82rem;color:#cdc4e8;margin:0}
+.boss-card .ask{font-size:.76rem;color:#a78bfa;font-family:var(--font-code);line-height:1.5}
+.boss-card details{margin-top:auto;font-size:.78rem}
+.boss-card summary{cursor:pointer;color:#5eead4;font-weight:700;list-style:none;display:flex;align-items:center;gap:6px}
+.boss-card summary::-webkit-details-marker{display:none}
+.boss-card summary::before{content:"▸";transition:.15s}
+.boss-card details[open] summary::before{transform:rotate(90deg)}
+.boss-card .ans{background:#071322;border:1px solid #24445a;border-radius:8px;padding:10px;margin-top:8px;color:#86efac;font-family:var(--font-code);font-size:.7rem;white-space:pre-wrap;line-height:1.6}
+/* ============================================================
+   Timeline / exit
+   ============================================================ */
+.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+@media(max-width:900px){.timeline{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.timeline{grid-template-columns:1fr}}
+.tl-item{padding:16px 14px;border-right:1px solid var(--line);position:relative}
+.tl-item:last-child{border-right:0}
+.tl-item time{font-family:var(--font-code);font-size:.68rem;font-weight:700;color:var(--teal-dark)}
+.tl-item b{display:block;font-family:var(--font-display);font-size:.8rem;margin-top:4px;line-height:1.35}
+.tl-item span{font-size:.72rem;color:var(--muted);line-height:1.4;display:block;margin-top:3px}
+.exit{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.exit{grid-template-columns:1fr}}
+.exit-card{background:linear-gradient(135deg,#0f766e,#0b5f6b);color:#e6fffb;border-radius:16px;padding:24px;border:1px solid #0d9488}
+.exit-card h3{color:#fff;font-size:1.05rem}
+.exit-card ol{margin:10px 0 0;padding-left:20px;font-size:.86rem;color:#ccfbf1}
+.exit-card li{margin:6px 0}
+.next-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow-sm)}
+.next-card h3{font-size:1.05rem}
+footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;margin-top:20px}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;font-size:.8rem;color:var(--muted)}
+.foot b{color:var(--ink);font-family:var(--font-display)}
+/* Reveal */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .js .reveal{opacity:1;transform:none}
+}
+@media print{
+  .nav,.progress,.hero-actions,.copy-btn,.lab-controls,.quiz-top,.blank-actions,.menu-btn{display:none!important}
+  body{background:#fff}
+  .hero{background:#fff;color:#000;border:0}
+  .hero h1,.hero .lede,.hero-meta b{color:#000}
+  .card,.code-shell,.flow,.table-wrap{box-shadow:none}
+  .section{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lesson content</a>
+<div class="progress" aria-hidden="true"><span id="readbar"></span></div>
+<nav class="nav" aria-label="Lesson navigation">
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark">&gt;_</span>
+      DigiUni <span style="font-weight:500;color:#5b6b82">· Python</span>
+    </a>
+    <span class="nav-badge">M3 · Lesson 3</span>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#overview">Overview</a>
+      <a href="#basics">For loop</a>
+      <a href="#range">range()</a>
+      <a href="#variables">Counter &amp; Total</a>
+      <a href="#break">break</a>
+      <a href="#continue">continue</a>
+      <a href="#lab">Loop Lab</a>
+      <a href="#predict">Predict</a>
+      <a href="#practice">Practice</a>
+      <a href="#boss">Boss</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <div class="eyebrow">
+        <span class="pill">● Python English</span>
+        <span class="pill gold">Module 3 · Lesson 3</span>
+        <span class="pill">120 minutes</span>
+      </div>
+      <h1>Repeat smart.<br><span class="accent">Loop</span> once,<br>run a thousand times.</h1>
+      <p class="lede">Today you teach Python how to <b>repeat</b> work: count laps, add up scores, search for a secret value, and skip what you do not need. One small loop — a lot of power.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#basics">Start the lesson <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#predict">Jump to Predict &amp; Play</a>
+        <button class="btn btn-ghost" type="button" onclick="window.print()">Print / Save PDF</button>
+      </div>
+      <div class="hero-meta">
+        <div><b>Class</b>ZTHPYA26.16</div>
+        <div><b>Time</b>Saturday · 8:00–10:00 AM</div>
+        <div><b>Level</b>Ages 7–16 · Beginners+</div>
+        <div><b>Tool</b>VS Code + Python 3</div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <span class="float f1">i = 1 … 5</span>
+      <span class="float f2">total += n</span>
+      <div class="window">
+        <div class="window-bar">
+          <i class="dot r"></i><i class="dot y"></i><i class="dot g"></i>
+          <span>sum_1_to_5.py</span>
+        </div>
+        <pre class="hero-code"><span class="cm"># Add 1 + 2 + 3 + 4 + 5</span>
+<span class="var">total</span> = <span class="num">0</span>
+<span class="kw">for</span> n <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>):
+    total += n
+
+<span class="fn">print</span>(<span class="str">"Sum:"</span>, total)
+<span class="out">→ Sum: 15</span></pre>
+      </div>
+      <div class="caption"><span class="pulse"></span> A loop is a recipe that repeats itself.</div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <!-- OVERVIEW -->
+    <section class="section" id="overview">
+      <div class="section-head reveal">
+        <span class="section-num">00</span>
+        <div>
+          <div class="kicker">Mission briefing</div>
+          <h2>What you will be able to do</h2>
+        </div>
+        <p>By 10:00 AM you will read a loop, predict its output, and write one that solves a real problem. No copy-paste tricks — you will understand every line.</p>
+      </div>
+      <div class="objectives reveal">
+        <div class="obj"><span class="n">01</span><p>Write a <b>for</b> loop with the right colon, variable, and indentation.</p></div>
+        <div class="obj"><span class="n">02</span><p>Use <code>range()</code> with <b>1, 2, or 3</b> arguments — including counting down.</p></div>
+        <div class="obj"><span class="n">03</span><p>Track results with an <b>outside counter</b> and an <b>accumulator</b>.</p></div>
+        <div class="obj"><span class="n">04</span><p>Search data with <b>if + break</b>, and skip steps with <b>continue</b>.</p></div>
+        <div class="obj"><span class="n">05</span><p>Read code in your head and <b>predict</b> what Python will print.</p></div>
+      </div>
+      <div class="grid-2" style="margin-top:22px">
+        <div class="card reveal">
+          <h3>Key terms <span class="muted" style="font-weight:500;font-size:.8rem">· say them out loud</span></h3>
+          <div class="terms">
+            <span class="term"><span class="ico">🔁</span><code>iterate</code> repeat each item</span>
+            <span class="term"><span class="ico">📦</span><code>loop variable</code> holds one item</span>
+            <span class="term"><span class="ico">🛑</span><code>break</code> stop the loop</span>
+            <span class="term"><span class="ico">⏭️</span><code>continue</code> skip this turn</span>
+            <span class="term"><span class="ico">➕</span><code>accumulator</code> keeps a running total</span>
+            <span class="term"><span class="ico">🔢</span><code>range()</code> number machine</span>
+          </div>
+          <div class="callout note" style="margin-bottom:0">
+            <b>Say it in a sentence:</b> “I <i>iterate</i> over five numbers. My <i>loop variable</i> is <code>n</code>. I add each <code>n</code> to my <i>accumulator</i>.”
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3>Today’s 120-minute route</h3>
+          <div class="timeline" style="grid-template-columns:1fr 1fr;border:0;box-shadow:none">
+            <div class="tl-item"><time>8:00</time><b>Warm-up: Predict</b><span>What does a loop do?</span></div>
+            <div class="tl-item"><time>8:10</time><b>Core syntax</b><span>for · in · range · colon</span></div>
+            <div class="tl-item"><time>8:30</time><b>range() lab</b><span>1, 2, 3 arguments</span></div>
+            <div class="tl-item"><time>8:50</time><b>Counter &amp; total</b><span>Variables outside</span></div>
+            <div class="tl-item"><time>9:10</time><b>break &amp; continue</b><span>Search + skip</span></div>
+            <div class="tl-item"><time>9:35</time><b>Practice + Boss</b><span>for_loop_practice.py</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BASICS -->
+    <section class="section" id="basics">
+      <div class="section-head reveal">
+        <span class="section-num">01</span>
+        <div>
+          <div class="kicker">Concept 1</div>
+          <h2>The <span style="color:var(--teal-dark)">for</span> loop: a machine that repeats</h2>
+        </div>
+        <p>Imagine running 5 laps. You do not write “run a lap” five times on paper — you write it <b>once</b> and repeat it. A <code>for</code> loop does the same with code.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="reveal">
+          <div class="anatomy" aria-label="Anatomy of a for loop">
+            <div class="line"><span class="kw">for</span> <span class="var">number</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>)<span style="color:#f472b6">:</span></div>
+            <div class="line" style="padding-left:2ch"><span class="fn">print</span>(<span class="str">"Lap"</span>, <span class="var">number</span>)</div>
+            <div class="markers">
+              <div class="marker"><b>1 · for</b><span>The keyword. “Do this for every item…”</span></div>
+              <div class="marker"><b>2 · number</b><span>The loop variable. It changes on every turn.</span></div>
+              <div class="marker"><b>3 · range(1, 6)</b><span>The group of items: 1, 2, 3, 4, 5.</span></div>
+              <div class="marker"><b>4 · : and indent</b><span>The colon starts the body; 4 spaces keep it inside.</span></div>
+            </div>
+          </div>
+          <div class="callout note">
+            <b>Read it like English:</b> “For each <code>number</code> in <code>1, 2, 3, 4, 5</code>, print the word Lap and the number.”
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="code-shell">
+            <div class="code-head"><span class="lang">Python</span><span class="file">laps.py</span><button class="copy-btn" type="button">Copy</button></div>
+<pre class="code"><span class="kw">for</span> number <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>):
+    <span class="fn">print</span>(<span class="str">"Lap"</span>, number)</pre>
+          </div>
+          <div class="outbox">Lap 1
+Lap 2
+Lap 3
+Lap 4
+Lap 5</div>
+          <div class="callout warn">
+            <b>Two classic mistakes:</b> forgetting the colon <code>:</code>, or forgetting the 4-space indent. Python will answer with <code>IndentationError</code>.
+          </div>
+        </div>
+      </div>
+
+      <div class="flow reveal" style="margin-top:24px">
+        <svg viewBox="0 0 900 260" role="img" aria-label="Flowchart of a for loop: start, check for items, take next item, run body, then check again; stop when no items remain.">
+          <defs>
+            <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#64748b"/></marker>
+            <marker id="arrowTeal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#0d9488"/></marker>
+          </defs>
+          <rect x="20" y="98" width="120" height="56" rx="12" fill="#0b1220"/>
+          <text x="80" y="131" text-anchor="middle" fill="#fff" font-family="Poppins,sans-serif" font-size="15" font-weight="600">Start</text>
+          <rect x="200" y="88" width="170" height="76" rx="12" fill="#ecfdf5" stroke="#0d9488" stroke-width="2"/>
+          <text x="285" y="118" text-anchor="middle" fill="#0f766e" font-family="Poppins,sans-serif" font-size="14" font-weight="600">More items</text>
+          <text x="285" y="138" text-anchor="middle" fill="#0f766e" font-family="Inter,sans-serif" font-size="12">in range?</text>
+          <rect x="440" y="88" width="190" height="76" rx="12" fill="#fff7e6" stroke="#f59e0b" stroke-width="2"/>
+          <text x="535" y="117" text-anchor="middle" fill="#92400e" font-family="Poppins,sans-serif" font-size="14" font-weight="600">Take next item</text>
+          <text x="535" y="137" text-anchor="middle" fill="#92400e" font-family="Inter,sans-serif" font-size="12">number = next value</text>
+          <rect x="700" y="88" width="170" height="76" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+          <text x="785" y="117" text-anchor="middle" fill="#3730a3" font-family="Poppins,sans-serif" font-size="14" font-weight="600">Run the body</text>
+          <text x="785" y="137" text-anchor="middle" fill="#3730a3" font-family="Inter,sans-serif" font-size="12">indented lines</text>
+          <rect x="700" y="205" width="170" height="42" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <text x="785" y="231" text-anchor="middle" fill="#475569" font-family="Poppins,sans-serif" font-size="13" font-weight="600">End</text>
+          <line x1="140" y1="126" x2="192" y2="126" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+          <line x1="370" y1="126" x2="432" y2="126" stroke="#0d9488" stroke-width="2" marker-end="url(#arrowTeal)"/>
+          <text x="401" y="116" text-anchor="middle" fill="#0d9488" font-family="Inter,sans-serif" font-size="11" font-weight="600">YES</text>
+          <line x1="630" y1="126" x2="692" y2="126" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+          <path d="M785 164 L785 198" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+          <text x="797" y="185" fill="#64748b" font-family="Inter,sans-serif" font-size="11">finish</text>
+          <path d="M285 164 L285 180 L535 180 L535 170" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowTeal)"/>
+          <path d="M700 126 L660 126 L660 182" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)"/>
+          <text x="603" y="196" text-anchor="middle" fill="#6366f1" font-family="Inter,sans-serif" font-size="11">loop back</text>
+          <line x1="285" y1="88" x2="285" y2="58" stroke="#dc2626" stroke-width="2"/>
+          <text x="285" y="48" text-anchor="middle" fill="#dc2626" font-family="Poppins,sans-serif" font-size="12" font-weight="600">NO → stop looping</text>
+          <line x1="285" y1="58" x2="738" y2="58" stroke="#dc2626" stroke-width="2"/>
+          <line x1="738" y1="58" x2="738" y2="85" stroke="#dc2626" stroke-width="2"/>
+          <text x="520" y="50" text-anchor="middle" fill="#dc2626" font-family="Inter,sans-serif" font-size="11">jump to the first line after the loop</text>
+        </svg>
+        <div class="legend">
+          <span><i style="background:#0d9488"></i>Yes: another item exists</span>
+          <span><i style="background:#6366f1"></i>Body runs, then asks again</span>
+          <span><i style="background:#dc2626"></i>No: leave the loop</span>
+        </div>
+      </div>
+
+      <div class="callout tip reveal">
+        <b>Think–pair–share (30 seconds):</b> How many times does <code>for i in range(1, 6):</code> run? Count on your fingers: 1, 2, 3, 4, 5 — <b>five</b> times. The stop number <code>6</code> is the fence, not a house.
+      </div>
+    </section>
+
+    <!-- RANGE -->
+    <section class="section" id="range">
+      <div class="section-head reveal">
+        <span class="section-num">02</span>
+        <div>
+          <div class="kicker">Concept 2</div>
+          <h2><code style="font-size:.8em">range()</code> — the number machine</h2>
+        </div>
+        <p><code>range()</code> builds a sequence of numbers for the loop. It can count up, count with a step, or count down. The <b>stop</b> value is always excluded.</p>
+      </div>
+
+      <div class="reveal">
+        <div class="tabs" role="tablist" aria-label="range() argument patterns">
+          <button class="tab-btn" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">range(stop)</button>
+          <button class="tab-btn" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false">range(start, stop)</button>
+          <button class="tab-btn" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false">range(start, stop, step)</button>
+          <button class="tab-btn" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false">Countdown ⬇</button>
+        </div>
+        <div class="tab-panels">
+          <div class="tab-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+            <div class="grid-2">
+              <div>
+                <p class="label">One argument · starts at 0</p>
+                <div class="code-shell"><div class="code-head"><span class="lang">Python</span><span class="file">one_arg.py</span><button class="copy-btn" type="button">Copy</button></div>
+<pre class="code"><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):
+    <span class="fn">print</span>(i, end<span class="op">=</span><span class="str">" "</span>)</pre></div>
+                <div class="outbox">0 1 2 3 4</div>
+              </div>
+              <div>
+                <p><b>Starts at 0.</b> Stops <i>before</i> 5. That is five numbers.</p>
+                <div class="numline"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span class="stop">5</span></div>
+                <div class="callout note"><b>Memory trick:</b> <code>range(5)</code> gives you 5 numbers, starting from 0. Great for “do this 5 times”.</div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+            <div class="grid-2">
+              <div>
+                <p class="label">Two arguments · start here, stop before</p>
+                <div class="code-shell"><div class="code-head"><span class="lang">Python</span><span class="file">two_args.py</span><button class="copy-btn" type="button">Copy</button></div>
+<pre class="code"><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">2</span>, <span class="num">6</span>):
+    <span class="fn">print</span>(i, end<span class="op">=</span><span class="str">" "</span>)</pre></div>
+                <div class="outbox">2 3 4 5</div>
+              </div>
+              <div>
+                <p><b>Includes the start.</b> Excludes the stop.</p>
+                <div class="numline"><span class="muted-box">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span class="stop">6</span></div>
+                <div class="callout warn"><b>Off-by-one alert:</b> <code>range(1, 6)</code> prints 1–5, not 1–6. If you need 6, write <code>range(1, 7)</code>.</div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+            <div class="grid-2">
+              <div>
+                <p class="label">Three arguments · jump by step</p>
+                <div class="code-shell"><div class="code-head"><span class="lang">Python</span><span class="file">three_args.py</span><button class="copy-btn" type="button">Copy</button></div>
+<pre class="code"><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">10</span>, <span class="num">2</span>):
+    <span class="fn">print</span>(i, end<span class="op">=</span><span class="str">" "</span>)</pre></div>
+                <div class="outbox">1 3 5 7 9</div>
+              </div>
+              <div>
+                <p><b>Step = 2</b> means “skip one number each time”.</p>
+                <div class="numline"><span>1</span><span class="muted-box">2</span><span>3</span><span class="muted-box">4</span><span>5</span><span class="muted-box">6</span><span>7</span><span class="muted-box">8</span><span>9</span><span class="stop">10</span></div>
+                <div class="callout tip"><b>Try it:</b> <code>range(0, 21, 5)</code> → 0 5 10 15 20. Perfect for counting by fives.</div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+            <div class="grid-2">
+              <div>
+                <p class="label">Negative step · count down</p>
+                <div class="code-shell"><div class="code-head"><span class="lang">Python</span><span class="file">countdown.py</span><button class="copy-btn" type="button">Copy</button></div>
+<pre class="code"><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>, <span class="num">0</span>, <span class="op">-</span><span class="num">1</span>):
+    <span class="fn">print</span>(i, end<span class="op">=</span><span class="str">" "</span>)
+<span class="fn">print</span>(<span class="str">"Liftoff!"</span>)</pre></div>
+                <div class="outbox">5 4 3 2 1
+Liftoff!</div>
+              </div>
+              <div>
+                <p>Start <b>high</b>, stop <b>low</b>, step <b>negative</b>.</p>
+                <div class="numline"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span class="stop">0</span></div>
+                <div class="callout warn"><b>Empty range:</b> <code>range(5, 0)</code> with no negative step jumps the wrong way, so it produces <b>nothing</b>. The body never runs.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:24px">
+        <div class="card reveal">
+          <h3>range() cheat table</h3>
+          <div class="table-wrap" style="margin:10px 0 0;box-shadow:none">
+            <table class="data" style="min-width:0">
+              <thead><tr><th>Code</th><th>Numbers</th><th>How many?</th></tr></thead>
+              <tbody>
+                <tr><td><code>range(5)</code></td><td>0 1 2 3 4</td><td>5</td></tr>
+                <tr><td><code>range(1, 5)</code></td><td>1 2 3 4</td><td>4</td></tr>
+                <tr><td><code>range(2, 11, 3)</code></td><td>2 5 8</td><td>3</td></tr>
+                <tr><td><code>range(10, 0, -2)</code></td><td>10 8 6 4 2</td><td>5</td></tr>
+                <tr><td><code>range(5, 0)</code></td><td><span class="muted">(empty)</span></td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3>Predict before you run</h3>
+          <p class="small">Cover the right column with your hand. Say the answer out loud, then check.</p>
+          <div class="quiz-grid" style="grid-template-columns:1fr">
+            <div class="q-card" style="box-shadow:none;padding:14px">
+              <div class="qtext"><code>range(3, 8)</code> → ?</div>
+              <details><summary class="reveal-btn" style="display:inline-block">Reveal</summary><div class="why show" style="margin-top:8px">3 4 5 6 7</div></details>
+            </div>
+            <div class="q-card" style="box-shadow:none;padding:14px">
+              <div class="qtext"><code>range(2, 20, 4)</code> → ?</div>
+              <details><summary class="reveal-btn" style="display:inline-block">Reveal</summary><div class="why show" style="margin-top:8px">2 6 10 14 18</div></details>
+            </div>
+            <div class="q-card" style="box-shadow:none;padding:14px">
+              <div class="qtext">How many numbers in <code>range(1, 10, 3)</code>?</div>
+              <details><summary class="reveal-btn" style="display:inline-block">Reveal</summary><div class="why show" style="margin-top:8px">3 numbers: 1, 4, 7</div></details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VARIABLES -->
+    <section class="section" id="variables">
+      <div class="section-head reveal">
+        <span class="section-num">03</span>
+        <div>
+          <div class="kicker">Concept 3</div>
+          <h2>Variables outside the loop: keep the score</h2>
+        </div>
+        <p>A loop forgets each turn. If you want to remember something after it finishes, create a variable <b>before</b> the loop and update it <b>inside</b>.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal">
+          <h3><span style="color:var(--teal-dark)">A.</span> The counter — “how many?”</h3>
+          <p class="small">Count the even numbers from 1 to 20. Start at 0, add 1 whenever the condition is true.</p>
+          <div class="code-shell"><div class="code-head"><span class="lang">Python</span><span class="file">counter.py</span><button class="copy-btn" type="button">Copy</button></div>
+<pre class="code">count = <span class="num">0</span>                    <span class="cm"># 1. before</span>
+<span class="kw">for</span> n <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">21</span>):
+    <span class="kw">if</span> n <span class="op">%</span> <span class="num">2</span> <span class="op">==</span> <span class="num">0</span>:
+        count <span class="op">+=</span> <span class="num">1</span>         <span class="cm"># 2. inside</span>
+
+<span class="fn">print</span>(count)               <span class="cm"># 3. after → 10</span></pre></div>
+          <div class="outbox">10</div>
+          <div class="callout note" style="margin-bottom:0"><b>+=</b> means “take the old value, add, and store it back”. <code>count += 1</code> is <code>count = count + 1</code>.</div>
+        </div>
+        <div class="card reveal">
+          <h3><span style="color:var(--teal-dark)">B.</span> The accumulator — “what is the total?”</h3>
+          <p class="small">Add every number from 1 to 100. The variable <code>total</code> grows like a snowball.</p>
+          <div class="code-shell"><div class="code-head"><span class="lang">Python</span><span class="file">total.py</span><button class="copy-btn" type="button">Copy</button></div>
+<pre class="code">total = <span class="num">0</span>
+<span class="kw">for</span> n <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">101</span>):
+    total <span class="op">+=</span> n
+
+<span class="fn">print</span>(<span class="str">"Total:"</span>, total)
+<span class="cm"># Total: 5050</span></pre></div>
+          <div class="outbox">Total: 5050</div>
+          <div class="callout tip" style="margin-bottom:0"><b>Snowball check:</b> after the first turn <code>total = 1</code>; after the second <code>total = 3</code>; then 6, 10, 15… it keeps growing.</div>
+        </div>
+      </div>
+
+      <div class="card reveal" style="margin-top:22px">
+        <h3>Trace it: follow the values step by step</h3>
+        <p class="small">This is the same accumulator loop, but only 1 → 5. Read every row out loud.</p>
+        <div class="table-wrap" style="box-shadow:none;margin-bottom:0">
+          <table class="data" style="min-width:520px">
+            <thead><tr><th>Turn</th><th><code>n</code></th><th>Before: <code>total</code></th><th>Action</th><th>After: <code>total</code></th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>1</td><td>0</td><td>0 + 1</td><td><b>1</b></td></tr>
+              <tr><td>2</td><td>2</td><td>1</td><td>1 + 2</td><td><b>3</b></td></tr>
+              <tr><td>3</td><td>3</td><td>3</td><td>3 + 3</td><td><b>6</b></td></tr>
+              <tr><td>4</td><td>4</td><td>6</td><td>6 + 4</td><td><b>10</b></td></tr>
+              <tr><td>5</td><td>5</td><td>10</td><td>10 + 5</td><td><b>15</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn" style="margin-bottom:0"><b>Most common mistake:</b> writing <code>total = n</code> instead of <code>total += n</code>. That <i>replaces</i> the total every turn, so you finish with only the last number. Use <code>+=</code> to accumulate.</div>
+      </div>
+    </section>
+
+    <!-- BREAK -->
+    <section class="section" id="break">
+      <div class="section-head reveal">
+        <span class="section-num">04</span>
+        <div>
+          <div class="kicker">Concept 4</div>
+          <h2><code style="font-size:.82em">if</code> inside a loop + <code style="font-size:.82em">break</code></h2>
+        </div>
+        <p>Searching is a loop with a question inside. When the answer is found, <code>break</code> stops the whole loop immediately — no more turns.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="reveal">
+          <p class="lead"><b>Story:</b> five boxes are on a table. One box holds the golden key. A robot opens the boxes one by one. The moment it sees the key, it stops — why open the rest?</p>
+          <div class="code-shell"><div class="code-head"><span class="lang">Python</span><span class="file">search.py</span><button class="copy-btn" type="button">Copy</button></div>
+<pre class="code">scores = [<span class="num">55</span>, <span class="num">72</span>, <span class="num">91</span>, <span class="num">48</span>, <span class="num">100</span>]
+target = <span class="num">91</span>
+
+<span class="kw">for</span> score <span class="kw">in</span> scores:
+    <span class="fn">print</span>(<span class="str">"Checking"</span>, score)
+    <span class="kw">if</span> score <span class="op">==</span> target:
+        <span class="fn">print</span>(<span class="str">"Found it!"</span>)
+        <span class="kw">break</span>          <span class="cm"># stop searching</span>
+
+<span class="fn">print</span>(<span class="str">"Search finished."</span>)</pre></div>
+          <div class="outbox"><span class="dim">Checking 55</span>
+Checking 72
+Checking 91
+Found it!
+Search finished.</div>
+        </div>
+        <div class="reveal">
+          <div class="callout tip"><b>How it works, step by step:</b>
+            <ol style="margin:8px 0 0;padding-left:20px">
+              <li>Python takes <code>55</code> → is it 91? No. Continue.</li>
+              <li>Takes <code>72</code> → no. Continue.</li>
+              <li>Takes <code>91</code> → yes! Print “Found it!”.</li>
+              <li><code>break</code> fires → leaves the loop at once.</li>
+              <li>Only the first line <b>after</b> the loop runs: “Search finished.”</li>
+            </ol>
+          </div>
+          <div class="callout warn"><b>Without break</b>, Python would keep checking 48 and 100. That is wasteful — and worse, if “Found it!” were printed again, you would get duplicates.</div>
+          <div class="callout note" style="margin-bottom:0"><b>Where does it stop?</b> <code>break</code> jumps to the first line <b>after</b> the loop. It does not stop the whole program.</div>
+        </div>
+      </div>
+
+      <div class="flow reveal" style="margin-top:22px;padding:22px">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;font-family:var(--font-code);font-size:.82rem">
+          <span style="background:#eef7f6;border:1px solid #c9ece5;color:#0f766e;padding:8px 12px;border-radius:8px">55</span>
+          <span style="color:#94a3b8">→</span>
+          <span style="background:#eef7f6;border:1px solid #c9ece5;color:#0f766e;padding:8px 12px;border-radius:8px">72</span>
+          <span style="color:#94a3b8">→</span>
+          <span style="background:#fef3c7;border:3px solid #f59e0b;color:#92400e;padding:8px 12px;border-radius:8px;font-weight:700">91 🎯</span>
+          <span style="color:#dc2626;font-weight:700">✋ break</span>
+          <span style="color:#cbd5e1;text-decoration:line-through;padding:8px 12px;border:1px dashed #cbd5e1;border-radius:8px">48</span>
+          <span style="color:#cbd5e1;text-decoration:line-through;padding:8px 12px;border:1px dashed #cbd5e1;border-radius:8px">100</span>
+        </div>
+        <p class="muted" style="text-align:center;font-size:.8rem;margin-bottom:0">The loop exits at the target. The grey boxes are never checked.</p>
+      </div>
+
+      <div class="callout challenge reveal">
+        <b>Ninja question:</b> What if the target is <b>not</b> in the list? The loop checks everything and simply ends — no “Found it!”. How could you tell the user “Not found”? <span class="muted">(Hint: use a flag variable before the loop, then check it after.)</span>
+      </div>
+    </section>
+
+    <!-- CONTINUE -->
+    <section class="section" id="continue">
+      <div class="section-head reveal">
+        <span class="section-num">05</span>
+        <div>
+          <div class="kicker">Concept 5</div>
+          <h2><code style="font-size:.82em">continue</code> — skip this turn, keep going</h2>
+        </div>
+        <p><code>continue</code> does <b>not</b> stop the loop. It jumps to the next item and leaves the rest of the body for this turn unread.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="reveal">
+          <div class="code-shell"><div class="code-head"><span class="lang">Python</span><span class="file">skip_threes.py</span><button class="copy-btn" type="button">Copy</button></div>
+<pre class="code"><span class="kw">for</span> n <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">11</span>):
+    <span class="kw">if</span> n <span class="op">%</span> <span class="num">3</span> <span class="op">==</span> <span class="num">0</span>:
+        <span class="kw">continue</span>      <span class="cm"># skip 3, 6, 9</span>
+    <span class="fn">print</span>(n, end<span class="op">=</span><span class="str">" "</span>)</pre></div>
+          <div class="outbox">1 2 4 5 7 8 10</div>
+          <div class="callout tip" style="margin-bottom:0"><b>Read it as:</b> “If this number is a multiple of 3, skip to the next number. Otherwise, print it.”</div>
+        </div>
+        <div class="reveal">
+          <div class="card" style="box-shadow:none;background:#f8fafc">
+            <h3>What happens to each number?</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:8px">
+              <span class="term" style="background:#ecfdf5;border-color:#a7f3d0">1 ✓</span>
+              <span class="term" style="background:#ecfdf5;border-color:#a7f3d0">2 ✓</span>
+              <span class="term" style="background:#fff1f2;border-color:#fecdd3;color:#be123c">3 skip</span>
+              <span class="term" style="background:#ecfdf5;border-color:#a7f3d0">4 ✓</span>
+              <span class="term" style="background:#ecfdf5;border-color:#a7f3d0">5 ✓</span>
+              <span class="term" style="background:#fff1f2;border-color:#fecdd3;color:#be123c">6 skip</span>
+              <span class="term" style="background:#ecfdf5;border-color:#a7f3d0">7 ✓</span>
+              <span class="term" style="background:#ecfdf5;border-color:#a7f3d0">8 ✓</span>
+              <span class="term" style="background:#fff1f2;border-color:#fecdd3;color:#be123c">9 skip</span>
+              <span class="term" style="background:#ecfdf5;border-color:#a7f3d0">10 ✓</span>
+            </div>
+            <p class="small" style="margin-top:14px">The skipped numbers never reach <code>print</code> because <code>continue</code> jumps to the next turn immediately.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="reveal" style="margin:30px 0 4px;font-size:1.2rem">break vs continue — the big comparison</h3>
+      <p class="muted reveal" style="margin-top:0">Both change the flow. The difference is <b>how far</b> they jump.</p>
+      <div class="table-wrap reveal">
+        <table class="data">
+          <thead><tr><th style="width:20%">Question</th><th><span class="tag-b break">break</span></th><th><span class="tag-b cont">continue</span></th></tr></thead>
+          <tbody>
+            <tr><td><b>What does it do?</b></td><td>Exits the <b>entire loop</b> immediately.</td><td>Skips the <b>rest of this turn</b> only.</td></tr>
+            <tr><td><b>What runs next?</b></td><td>The first line after the loop.</td><td>The next item in the loop.</td></tr>
+            <tr><td><b>Use it when…</b></td><td>You found what you needed, or must stop.</td><td>This item is not interesting — skip it.</td></tr>
+            <tr><td><b>Tiny example</b></td><td><code>if x == 91: break</code></td><td><code>if x % 3 == 0: continue</code></td></tr>
+            <tr><td><b>Analogy</b></td><td>🏁 Stop the race.</td><td>⏭️ Skip one question on a test.</td></tr>
+            <tr><td><b>Which loop turns run?</b></td><td>Only the turns <i>before</i> the break.</td><td>All turns, but part of the body is skipped.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2 reveal">
+        <div class="callout warn" style="margin:0"><b>break:</b> 1 2 3 → stop at 4 → <b>1 2 3</b><br><span class="small muted">The loop is over. Nothing after it inside the loop runs.</span></div>
+        <div class="callout tip" style="margin:0"><b>continue:</b> 1 2 3 4 5 → skip 3 → <b>1 2 4 5</b><br><span class="small muted">The loop keeps going to 4 and 5.</span></div>
+      </div>
+    </section>
+
+    <!-- LOOP LAB -->
+    <section class="section" id="lab">
+      <div class="section-head reveal">
+        <span class="section-num">06</span>
+        <div>
+          <div class="kicker">Interactive simulator</div>
+          <h2>Loop Lab: watch every turn</h2>
+        </div>
+        <p>Change the three numbers, then press <b>Run</b>. The table shows exactly what the loop variable holds on each turn. Nothing is hidden.</p>
+      </div>
+
+      <div class="lab reveal">
+        <div class="lab-head">
+          <h3>▶ Live range simulator</h3>
+          <span class="live">● INTERACTIVE</span>
+        </div>
+        <div class="lab-controls">
+          <div><label for="labStart">start</label><input id="labStart" type="number" value="1" min="-50" max="50" step="1"></div>
+          <div><label for="labStop">stop</label><input id="labStop" type="number" value="6" min="-50" max="50" step="1"></div>
+          <div><label for="labStep">step</label><input id="labStep" type="number" value="1" min="-10" max="10" step="1"></div>
+          <div class="lab-btns">
+            <button class="btn-sm primary" id="labRun" type="button">▶ Run</button>
+            <button class="btn-sm" id="labNext" type="button">Step once</button>
+            <button class="btn-sm" id="labReset" type="button">↺ Reset</button>
+          </div>
+        </div>
+        <div class="lab-body">
+          <div class="trace">
+            <table>
+              <thead><tr><th>Turn</th><th>i</th><th>print(i)</th></tr></thead>
+              <tbody id="labRows"><tr><td colspan="3" class="empty">Press Run to build the trace table.</td></tr></tbody>
+            </table>
+          </div>
+          <div>
+            <div class="console" id="labConsole"><span class="hint"># terminal output appears here…</span></div>
+            <p class="lab-note" id="labMsg">Try <code>range(1, 6, 1)</code>. Then try step 2, and a countdown with start 5, stop 0, step -1.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3 reveal" style="margin-top:18px">
+        <div class="card" style="padding:18px"><h3 style="font-size:.95rem">🎯 Challenge A</h3><p class="small" style="margin:0">Make the loop print <b>10, 20, 30, 40, 50</b>. Which start, stop and step do you need?</p></div>
+        <div class="card" style="padding:18px"><h3 style="font-size:.95rem">🎯 Challenge B</h3><p class="small" style="margin:0">Make it print <b>9, 7, 5, 3, 1</b>. Can you do it with one step value?</p></div>
+        <div class="card" style="padding:18px"><h3 style="font-size:.95rem">🎯 Challenge C</h3><p class="small" style="margin:0">Make the loop run <b>zero</b> times without using step 0. What happens to the table?</p></div>
+      </div>
+    </section>
+
+    <!-- PREDICT -->
+    <section class="section" id="predict">
+      <div class="section-head reveal">
+        <span class="section-num">07</span>
+        <div>
+          <div class="kicker">Code Predictor</div>
+          <h2>Think first. Then tap.</h2>
+        </div>
+        <p>No prize for guessing fast — prize for reading carefully. Choose an answer, get instant feedback, and use <b>Reveal</b> if you want a hint. Every question is safe to try.</p>
+      </div>
+
+      <div class="quiz-top reveal">
+        <div class="score">SCORE <b id="quizScore">0</b> <span style="color:#94a3b8">/ 8</span></div>
+        <button class="btn-sm" id="quizReset" type="button" style="background:#fff;border-color:var(--line-2);color:#334155">↺ Try all again</button>
+        <span class="muted" style="font-size:.8rem">Tap an option to lock it in. The explanation appears below.</span>
+      </div>
+      <div class="quiz-grid reveal" id="quizGrid"><!-- quiz injected by JS --></div>
+
+      <div class="card reveal" style="margin-top:26px">
+        <h3>Fill in the blanks</h3>
+        <p class="small">Choose the missing piece. The program should add all even numbers from 1 to 10 and print <b>30</b>.</p>
+        <div class="blank-code">
+<span class="var">total</span> = <span class="num">0</span>
+<span class="kw">for</span> n <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <select class="blank" data-group="a" data-answer="11" aria-label="blank one"><option value="">?</option><option>10</option><option>11</option><option>12</option></select>):
+    <span class="kw">if</span> n % <span class="num">2</span> == <span class="num">0</span>:
+        <select class="blank" data-group="a" data-answer="total += n" aria-label="blank two"><option value="">?</option><option>total = n</option><option>total += n</option><option>total -= n</option></select>
+<span class="fn">print</span>(total)
+        </div>
+        <div class="blank-actions">
+          <button class="check-btn" id="blankCheck" type="button">Check my answer</button>
+          <span class="blank-msg" id="blankMsg" role="status" aria-live="polite">Pick one option in each box.</span>
+        </div>
+        <hr class="divider">
+        <h3>Bonus blank: stop the search</h3>
+        <p class="small">The loop should print the first number divisible by both 7 and 5, then stop. Fill the last box.</p>
+        <div class="blank-code">
+<span class="kw">for</span> n <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">100</span>):
+    <span class="kw">if</span> n % <span class="num">7</span> == <span class="num">0</span> <span class="kw">and</span> n % <span class="num">5</span> == <span class="num">0</span>:
+        <span class="fn">print</span>(n)
+        <select class="blank" data-group="b" data-answer="break" aria-label="blank three"><option value="">?</option><option>continue</option><option>break</option><option>pass</option></select>
+        </div>
+        <div class="blank-actions">
+          <button class="check-btn" id="blankCheck2" type="button">Check bonus</button>
+          <span class="blank-msg" id="blankMsg2" role="status" aria-live="polite">Which keyword leaves the loop completely?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE -->
+    <section class="section" id="practice">
+      <div class="section-head reveal">
+        <span class="section-num">08</span>
+        <div>
+          <div class="kicker">Hands on keyboard</div>
+          <h2>Your practice file</h2>
+        </div>
+        <p>Open <code>for_loop_practice.py</code> in VS Code. Work from Part 1 to Part 4. Each task has a goal, a <code>TODO</code>, and the expected output.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card reveal"><div class="section-num" style="display:inline-block">PART 1</div><h3 style="margin-top:10px">Warm up</h3><p class="small">Basic loops, range patterns, countdown, star staircase. 4 short tasks — build the muscle.</p></div>
+        <div class="card reveal"><div class="section-num" style="display:inline-block">PART 2</div><h3 style="margin-top:10px">Count &amp; sum</h3><p class="small">Counter and accumulator tasks. If you can explain the outside variable, you own the loop.</p></div>
+        <div class="card reveal"><div class="section-num" style="display:inline-block">PART 3</div><h3 style="margin-top:10px">Control flow</h3><p class="small">Search with <code>break</code>, skip with <code>continue</code>, decide with <code>if</code> inside the loop.</p></div>
+      </div>
+
+      <div class="callout tip reveal" style="margin-top:18px">
+        <b>Golden workflow:</b> read the goal → predict the output → type the code → run it → compare → fix one thing at a time. Errors are information, not failure.
+      </div>
+    </section>
+
+    <!-- BOSS -->
+    <section class="section" id="boss">
+      <div class="boss-corner reveal">
+        <div class="kicker">🥷 Ninja / Boss Challenge Corner</div>
+        <h2>For the problem hunters</h2>
+        <p class="sub">Three open challenges for Alexandre, Tuấn Nam, and anyone who wants a real puzzle. Read the question, try on paper first, then code. Hints and answers are hidden — no peeking until you have a plan.</p>
+        <div class="boss-grid">
+          <div class="boss-card">
+            <div class="stars">★★☆ · SEARCH + BREAK</div>
+            <h3>The Double Agent</h3>
+            <p>Find the <b>first</b> number from 1 to 200 that is divisible by both 7 and 5. Print it, then stop the loop. Do not print anything else.</p>
+            <div class="ask">Tools: for · range · if · and · break</div>
+            <details><summary>Hint</summary><div class="ans">A number divisible by 7 and 5 is divisible by 35. Start at 1 and check <code>n % 7 == 0 and n % 5 == 0</code>.</div></details>
+            <details><summary>Show solution</summary><div class="ans">for n in range(1, 201):
+    if n % 7 == 0 and n % 5 == 0:
+        print(n)
+        break
+# 35</div></details>
+          </div>
+          <div class="boss-card">
+            <div class="stars">★★★ · ACCUMULATE + BREAK</div>
+            <h3>The Doubling Vault</h3>
+            <p>A vault starts with 1 gold coin. Every turn it doubles. After which turn does it hold <b>more than 1,000</b> coins? Print the turn number and the amount, then stop.</p>
+            <div class="ask">Tools: for · if · break · *=</div>
+            <details><summary>Hint</summary><div class="ans">Set <code>vault = 1</code> before the loop. Inside: <code>vault *= 2</code>, then check <code>if vault &gt; 1000</code>.</div></details>
+            <details><summary>Show solution</summary><div class="ans">vault = 1
+for turn in range(1, 50):
+    vault *= 2
+    if vault &gt; 1000:
+        print("Turn", turn, "→", vault)
+        break
+# Turn 10 → 1024</div></details>
+          </div>
+          <div class="boss-card">
+            <div class="stars">★★★ · PATTERN + REPETITION</div>
+            <h3>The Star Pyramid</h3>
+            <p>Build this exact pyramid with <b>one</b> for loop. Hint: row 1 has 4 spaces and 1 star; row 2 has 3 spaces and 3 stars. What changes each row?</p>
+            <div class="ask">Expected:
+&nbsp;&nbsp;&nbsp;&nbsp;*
+&nbsp;&nbsp;&nbsp;***
+&nbsp;&nbsp;*****
+&nbsp;*******
+*********</div>
+            <details><summary>Hint</summary><div class="ans">For row in 1..5: spaces = 5 − row, stars = 2 × row − 1. Use <code>" " * spaces + "*" * stars</code>.</div></details>
+            <details><summary>Show solution</summary><div class="ans">for row in range(1, 6):
+    spaces = 5 - row
+    stars = 2 * row - 1
+    print(" " * spaces + "*" * stars)</div></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXIT -->
+    <section class="section" id="exit">
+      <div class="section-head reveal">
+        <span class="section-num">09</span>
+        <div>
+          <div class="kicker">Before you leave</div>
+          <h2>Exit ticket &amp; next stop</h2>
+        </div>
+      </div>
+      <div class="exit">
+        <div class="exit-card reveal">
+          <h3>🎟️ 60-second exit ticket</h3>
+          <p style="font-size:.84rem;color:#a7f3d0;margin:0">Answer out loud or in your notebook:</p>
+          <ol>
+            <li>What is the last number printed by <code style="background:#0b5f6b;border-color:#0d9488;color:#fff">range(1, 5)</code>?</li>
+            <li>Which keyword leaves the loop completely: <code style="background:#0b5f6b;border-color:#0d9488;color:#fff">break</code> or <code style="background:#0b5f6b;border-color:#0d9488;color:#fff">continue</code>?</li>
+            <li>Why must the accumulator be created <b>before</b> the loop?</li>
+          </ol>
+        </div>
+        <div class="next-card reveal">
+          <h3>🚀 Homework &amp; next lesson</h3>
+          <ul style="font-size:.88rem;padding-left:20px;color:#3d4d63">
+            <li>Finish <b>Part 1–3</b> of <code>for_loop_practice.py</code> if you did not finish in class.</li>
+            <li>Try <b>one</b> Boss challenge. Bring your plan, even if the code is not perfect.</li>
+            <li>Next lesson: <b>while loops</b> — repetition that depends on a condition, not a list.</li>
+          </ul>
+          <div class="callout note" style="margin-bottom:0"><b>Teacher check:</b> can you explain your loop to a partner in one sentence? “For each ___, I ___.” If yes, you are ready.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>DigiUni Academy</b> · Python English · Module 3 Lesson 3</div>
+    <div>For Loop · <span id="year">2026</span> · Built for curious minds.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Mobile navigation ---------- */
+  var menuBtn = document.getElementById("menuBtn");
+  var navLinks = document.getElementById("navLinks");
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener("click", function () {
+      var open = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.textContent = open ? "✕" : "☰";
+    });
+    navLinks.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+      }
+    });
+  }
+
+  /* ---------- Reading progress ---------- */
+  var bar = document.getElementById("readbar");
+  function updateProgress() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    if (bar) bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+  }
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress);
+  updateProgress();
+
+  /* ---------- Active nav link ---------- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main section[id]"));
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  if ("IntersectionObserver" in window && sections.length) {
+    var navObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (a) {
+          a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id);
+        });
+      });
+    }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+    sections.forEach(function (s) { navObs.observe(s); });
+  }
+
+  /* ---------- Copy code ---------- */
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var shell = btn.closest(".code-shell");
+      var pre = shell ? shell.querySelector("pre") : null;
+      if (!pre) return;
+      var text = pre.innerText;
+      function done() {
+        btn.textContent = "Copied!";
+        btn.classList.add("ok");
+        setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("ok"); }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch (err) { btn.textContent = "Select & copy"; }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* ---------- range() tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  function selectTab(btn) {
+    tabs.forEach(function (t) {
+      var on = t === btn;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !on;
+    });
+  }
+  tabs.forEach(function (btn, index) {
+    btn.tabIndex = btn.getAttribute("aria-selected") === "true" ? 0 : -1;
+    btn.addEventListener("click", function () { selectTab(btn); });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      var next = (index + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[next].focus();
+      selectTab(tabs[next]);
+    });
+  });
+
+  /* ---------- Loop Lab simulator ---------- */
+  var startEl = document.getElementById("labStart");
+  var stopEl = document.getElementById("labStop");
+  var stepEl = document.getElementById("labStep");
+  var rowsEl = document.getElementById("labRows");
+  var consoleEl = document.getElementById("labConsole");
+  var msgEl = document.getElementById("labMsg");
+  var runBtn = document.getElementById("labRun");
+  var nextBtn = document.getElementById("labNext");
+  var resetBtn = document.getElementById("labReset");
+  var labTimer = null;
+  var labSteps = [];
+  var labIndex = -1;
+  var labBuilt = false;
+
+  function clearLabTimer() {
+    if (labTimer) { clearInterval(labTimer); labTimer = null; }
+  }
+  function log(text, cls) {
+    var line = document.createElement("div");
+    if (cls) line.className = cls;
+    line.textContent = text;
+    consoleEl.appendChild(line);
+    consoleEl.scrollTop = consoleEl.scrollHeight;
+  }
+  function resetConsole() {
+    consoleEl.innerHTML = "";
+    var hint = document.createElement("span");
+    hint.className = "hint";
+    hint.textContent = "# terminal output appears here…";
+    consoleEl.appendChild(hint);
+  }
+  function labRead() {
+    var start = parseInt(startEl.value, 10);
+    var stop = parseInt(stopEl.value, 10);
+    var step = parseInt(stepEl.value, 10);
+    if (!isFinite(start)) start = 0;
+    if (!isFinite(stop)) stop = 5;
+    if (!isFinite(step)) step = 1;
+    return { start: start, stop: stop, step: step };
+  }
+  function buildLab(announce) {
+    clearLabTimer();
+    resetConsole();
+    rowsEl.innerHTML = "";
+    labIndex = -1;
+    labBuilt = true;
+    labSteps = [];
+    var v = labRead();
+    if (v.step === 0) {
+      rowsEl.innerHTML = '<tr><td colspan="3" class="empty">Step cannot be 0 — the loop would never move.</td></tr>';
+      msgEl.innerHTML = "⚠️ <b>step = 0</b> is not allowed. Python raises <code>ValueError</code>.";
+      return;
+    }
+    var MAX = 40;
+    if (v.step > 0) {
+      for (var i = v.start; i < v.stop && labSteps.length < MAX; i += v.step) labSteps.push(i);
+    } else {
+      for (var j = v.start; j > v.stop && labSteps.length < MAX; j += v.step) labSteps.push(j);
+    }
+    if (!labSteps.length) {
+      rowsEl.innerHTML = '<tr><td colspan="3" class="empty">This range is empty — the loop body never runs.</td></tr>';
+      msgEl.innerHTML = "This range produces <b>zero</b> items. Check the direction of <code>start</code>, <code>stop</code> and <code>step</code>.";
+      log("# no iterations", "hint");
+      return;
+    }
+    labSteps.forEach(function (value, index) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + (index + 1) + "</td><td>" + value + "</td><td>print(i) → " + value + "</td>";
+      rowsEl.appendChild(tr);
+    });
+    msgEl.innerHTML = "range(" + v.start + ", " + v.stop + ", " + v.step + ") → <b>" + labSteps.length + "</b> iteration" + (labSteps.length === 1 ? "" : "s") + ". Press <b>Step once</b> or <b>Run</b>.";
+    if (announce) log("# range(" + v.start + ", " + v.stop + ", " + v.step + ") built", "hint");
+  }
+  function doStep() {
+    if (!labBuilt) buildLab(false);
+    if (!labSteps.length) return false;
+    if (labIndex >= labSteps.length - 1) return false;
+    var rows = rowsEl.querySelectorAll("tr");
+    if (labIndex >= 0 && rows[labIndex]) {
+      rows[labIndex].classList.remove("active");
+      rows[labIndex].classList.add("done");
+    }
+    labIndex++;
+    if (rows[labIndex]) {
+      rows[labIndex].classList.add("active");
+      rows[labIndex].scrollIntoView({ block: "nearest" });
+    }
+    if (consoleEl.querySelector(".hint")) consoleEl.innerHTML = "";
+    log("> i = " + labSteps[labIndex] + "  →  print(" + labSteps[labIndex] + ")");
+    if (labIndex === labSteps.length - 1) {
+      log("# loop finished after " + labSteps.length + " turns", "hint");
+      msgEl.innerHTML = "✅ Finished. The loop ran <b>" + labSteps.length + "</b> time" + (labSteps.length === 1 ? "" : "s") + ". Now change a number and try again.";
+    }
+    return true;
+  }
+  if (runBtn) {
+    runBtn.addEventListener("click", function () {
+      clearLabTimer();
+      buildLab(false);
+      if (!labSteps.length) return;
+      resetConsole();
+      labTimer = setInterval(function () {
+        if (!doStep()) { clearLabTimer(); }
+      }, 620);
+    });
+    nextBtn.addEventListener("click", function () {
+      clearLabTimer();
+      if (!labBuilt || labIndex >= labSteps.length - 1) buildLab(false);
+      doStep();
+    });
+    resetBtn.addEventListener("click", function () {
+      clearLabTimer();
+      labBuilt = false;
+      labSteps = [];
+      labIndex = -1;
+      rowsEl.innerHTML = '<tr><td colspan="3" class="empty">Press Run to build the trace table.</td></tr>';
+      resetConsole();
+      msgEl.innerHTML = "Reset. Try <code>range(1, 6, 1)</code>, then step 2, then a countdown with start 5, stop 0, step −1.";
+    });
+  }
+
+  /* ---------- Quiz ---------- */
+  var quiz = [
+    {
+      q: "How many numbers does this loop print?",
+      code: "for i in range(3):\n    print(i)",
+      opts: ["2 numbers", "3 numbers", "4 numbers", "It prints nothing"],
+      answer: 1,
+      why: "<code>range(3)</code> gives 0, 1, 2 — <b>three</b> numbers. The stop value 3 is a fence, not a number in the list."
+    },
+    {
+      q: "How many numbers are in this range?",
+      code: "range(2, 8, 2)",
+      opts: ["2", "3", "4", "6"],
+      answer: 1,
+      why: "It produces 2, 4, 6 — three numbers. It stops before 8."
+    },
+    {
+      q: "What is the output?",
+      code: "for i in range(5, 0, -1):\n    print(i, end=\" \")",
+      opts: ["1 2 3 4 5", "5 4 3 2 1", "5 4 3 2 1 0", "0 1 2 3 4 5"],
+      answer: 1,
+      why: "Start at 5, step −1, stop before 0: 5, 4, 3, 2, 1."
+    },
+    {
+      q: "What is printed?",
+      code: "count = 0\nfor i in range(1, 6):\n    if i % 2 == 0:\n        count += 1\nprint(count)",
+      opts: ["2", "3", "5", "6"],
+      answer: 0,
+      why: "The even numbers from 1 to 5 are 2 and 4, so the counter becomes <b>2</b>."
+    },
+    {
+      q: "What does the loop print?",
+      code: "for i in range(1, 10):\n    if i == 4:\n        break\n    print(i, end=\" \")",
+      opts: ["1 2 3", "1 2 3 4", "1 2 4 5", "1 2 3 4 5 6 7 8 9"],
+      answer: 0,
+      why: "<code>break</code> stops everything when i is 4, so only <b>1 2 3</b> are printed."
+    },
+    {
+      q: "What does the loop print?",
+      code: "for i in range(1, 6):\n    if i == 3:\n        continue\n    print(i, end=\" \")",
+      opts: ["1 2", "1 2 3", "1 2 4 5", "1 2 3 4 5"],
+      answer: 2,
+      why: "<code>continue</code> skips only the print for 3. The loop still visits 4 and 5: <b>1 2 4 5</b>."
+    },
+    {
+      q: "What is the final total?",
+      code: "total = 0\nfor i in range(1, 4):\n    total += i\nprint(total)",
+      opts: ["3", "4", "6", "10"],
+      answer: 2,
+      why: "1 + 2 + 3 = <b>6</b>. <code>range(1, 4)</code> stops before 4."
+    },
+    {
+      q: "What happens here?",
+      code: "for i in range(5, 0):\n    print(i)",
+      opts: ["5 4 3 2 1", "0 1 2 3 4 5", "1 2 3 4 5", "Nothing is printed"],
+      answer: 3,
+      why: "To count down you need a negative step. <code>range(5, 0)</code> tries to count up and hits the stop at once, so the body <b>never runs</b>."
+    }
+  ];
+  var quizGrid = document.getElementById("quizGrid");
+  var scoreEl = document.getElementById("quizScore");
+  var score = 0;
+
+  function renderQuiz() {
+    if (!quizGrid) return;
+    quizGrid.innerHTML = "";
+    score = 0;
+    if (scoreEl) scoreEl.textContent = "0";
+    quiz.forEach(function (item, qi) {
+      var card = document.createElement("div");
+      card.className = "q-card";
+
+      var num = document.createElement("div");
+      num.className = "qnum";
+      num.textContent = "QUESTION " + (qi + 1);
+      card.appendChild(num);
+
+      var text = document.createElement("div");
+      text.className = "qtext";
+      text.textContent = item.q;
+      card.appendChild(text);
+
+      if (item.code) {
+        var pre = document.createElement("pre");
+        pre.className = "code";
+        pre.textContent = item.code;
+        card.appendChild(pre);
+      }
+
+      var opts = document.createElement("div");
+      opts.className = "opts";
+      var optionButtons = [];
+      item.opts.forEach(function (label, oi) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.textContent = label;
+        b.addEventListener("click", function () {
+          if (card.dataset.answered) return;
+          card.dataset.answered = "1";
+          optionButtons.forEach(function (other, k) {
+            other.disabled = true;
+            if (k === item.answer) other.classList.add("correct");
+          });
+          if (oi === item.answer) {
+            score++;
+            if (scoreEl) scoreEl.textContent = String(score);
+          } else {
+            b.classList.add("wrong");
+          }
+          why.classList.add("show");
+          why.innerHTML = (oi === item.answer ? "✅ <b>Correct.</b> " : "❌ <b>Not quite.</b> ") + item.why;
+        });
+        optionButtons.push(b);
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+
+      var actions = document.createElement("div");
+      actions.className = "q-actions";
+      var reveal = document.createElement("button");
+      reveal.type = "button";
+      reveal.className = "reveal-btn";
+      reveal.textContent = "Reveal answer";
+      actions.appendChild(reveal);
+      card.appendChild(actions);
+
+      var why = document.createElement("div");
+      why.className = "why";
+      why.innerHTML = item.why;
+      card.appendChild(why);
+
+      reveal.addEventListener("click", function () {
+        why.classList.add("show");
+        reveal.textContent = "Answer shown";
+      });
+
+      quizGrid.appendChild(card);
+    });
+  }
+  renderQuiz();
+  var resetQuizBtn = document.getElementById("quizReset");
+  if (resetQuizBtn) resetQuizBtn.addEventListener("click", renderQuiz);
+
+  /* ---------- Fill in the blanks ---------- */
+  function checkBlankGroup(groupId, messageEl) {
+    var selects = Array.prototype.slice.call(document.querySelectorAll('select.blank[data-group="' + groupId + '"]'));
+    var allGood = true;
+    var filled = 0;
+    selects.forEach(function (sel) {
+      var value = sel.value;
+      var correct = value === sel.getAttribute("data-answer");
+      sel.classList.remove("good", "bad");
+      if (value) filled++;
+      sel.classList.add(correct ? "good" : "bad");
+      if (!correct) allGood = false;
+    });
+    if (!messageEl) return;
+    if (filled < selects.length) {
+      messageEl.textContent = "Fill every box first — then check again.";
+      messageEl.style.color = "#b45309";
+    } else if (allGood) {
+      messageEl.textContent = "✅ Perfect! All boxes are correct. Can you explain why?";
+      messageEl.style.color = "#15803d";
+    } else {
+      messageEl.textContent = "Almost — the red boxes need another look. Try again!";
+      messageEl.style.color = "#b91c1c";
+    }
+  }
+  var check1 = document.getElementById("blankCheck");
+  if (check1) check1.addEventListener("click", function () { checkBlankGroup("a", document.getElementById("blankMsg")); });
+  var check2 = document.getElementById("blankCheck2");
+  if (check2) check2.addEventListener("click", function () { checkBlankGroup("b", document.getElementById("blankMsg2")); });
+
+  /* ---------- Footer year ---------- */
+  var year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python cho trẻ em: String, List, Dictionary</title>
+<style>
+:root{--bg:#faf8f4;--fg:#1a1a1a;--mut:#6b675f;--line:#ddd7cb;--acc:#0f7a69;--code:#f0ece3;--hi:#e6f2ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181a;--fg:#ece9e2;--mut:#a09b90;--line:#2e3436;--acc:#35d0b5;--code:#1d2326;--hi:#183029}}
+:root[data-theme="dark"]{--bg:#14181a;--fg:#ece9e2;--mut:#a09b90;--line:#2e3436;--acc:#35d0b5;--code:#1d2326;--hi:#183029}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 Georgia,"Times New Roman",serif}
+main{max-width:720px;margin:0 auto;padding:48px 22px 96px}
+h1,h2,h3,.k{font-family:"Helvetica Neue",Arial,sans-serif}
+h1{font-size:2.5rem;line-height:1.1;margin:.2em 0 .3em;letter-spacing:-.02em}
+h2{font-size:1.7rem;margin:0 0 .3em;letter-spacing:-.01em}
+h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--acc);margin:2em 0 .5em}
+.k{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:var(--mut)}
+.lead{font-size:1.2rem;color:var(--mut);margin:0 0 1.5em}
+section{border-top:1px solid var(--line);margin-top:56px;padding-top:28px}
+table{border-collapse:collapse;width:100%;font:.9rem "Helvetica Neue",Arial,sans-serif}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.wrap{overflow-x:auto}
+pre{background:var(--code);padding:14px 16px;border-radius:4px;overflow-x:auto;font:.88rem/1.55 ui-monospace,Menlo,Consolas,monospace;margin:.8em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--code);padding:1px 5px;border-radius:3px}
+pre code{background:none;padding:0}
+.story{border-left:3px solid var(--acc);padding:2px 0 2px 16px;margin:1em 0}
+.cells{display:flex;flex-wrap:wrap;gap:4px;margin:1em 0 .2em;font-family:ui-monospace,Menlo,monospace}
+.cells div{width:42px;text-align:center}
+.cells b{display:block;border:1.5px solid var(--fg);padding:6px 0;font-size:1.1rem}
+.cells i{display:block;font-size:.75rem;color:var(--acc);font-style:normal;margin-top:3px}
+.cap{font-size:.85rem;color:var(--mut);margin:0 0 1em}
+.ex{border:1px solid var(--line);padding:14px 18px;margin:14px 0;border-radius:4px}
+.ex p{margin:.2em 0 .6em}
+.tag{display:inline-block;font:700 .7rem "Helvetica Neue",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--hi);color:var(--acc);padding:2px 8px;border-radius:99px;margin-right:6px}
+.tag.adv{background:var(--acc);color:var(--bg)}
+details{margin:.4em 0;font-size:.95rem}
+summary{cursor:pointer;color:var(--acc);font-family:"Helvetica Neue",Arial,sans-serif;font-size:.85rem}
+.en{background:var(--hi);padding:10px 14px;font:.9rem "Helvetica Neue",Arial,sans-serif;border-radius:4px;margin:1em 0}
+.pt{font:700 .75rem "Helvetica Neue",Arial,sans-serif;color:var(--mut);float:right}
+</style>
+</head>
+<body>
+<main>
+
+<p class="k">DigiUni · Python cho trẻ em · Lớp 2 giờ · 7–16 tuổi</p>
+<h1>String, List &amp; Dictionary</h1>
+<p class="lead">Ba “chiếc hộp” để Python lưu chữ, danh sách và thông tin. Mỗi phần đều đi theo thứ tự: <b>nhìn ví dụ đời thực → hiểu ý tưởng → gõ code → thử thách</b>.</p>
+
+<div class="wrap"><table>
+<tr><th>Thời gian</th><th>Hoạt động</th></tr>
+<tr><td>0:00 – 0:10</td><td>Khởi động: “Đoán đồ vật trong túi” (xem bên dưới)</td></tr>
+<tr><td>0:10 – 0:45</td><td>Phần 1 · String (chuỗi ký tự)</td></tr>
+<tr><td>0:45 – 1:20</td><td>Phần 2 · List (danh sách)</td></tr>
+<tr><td>1:20 – 1:50</td><td>Phần 3 · Dictionary (từ điển)</td></tr>
+<tr><td>1:50 – 2:00</td><td>Tổng kết &amp; giao bài về nhà</td></tr>
+</table></div>
+
+<h3>Khởi động · 10 phút</h3>
+<p>Giáo viên bỏ 3 đồ vật vào túi. Học sinh hỏi “có/không” để đoán. Sau đó hỏi: <i>“Làm sao máy tính nhớ được tên, danh sách đồ vật, và thông tin của từng đồ vật?”</i> → đó là ba bài hôm nay.</p>
+<p class="cap">Cách chấm điểm lớp học: mỗi bài ⭐ cơ bản = 1 điểm, mỗi bài 🚀 nâng cao = 2 điểm. Bạn nào làm xong sớm thì thử bài nâng cao.</p>
+
+<!-- STRING -->
+<section id="string">
+<p class="k">Phần 1 · 35 phút</p>
+<h2>String — chuỗi ký tự</h2>
+
+<h3>Ví dụ đời thực</h3>
+<div class="story">Hãy nhìn <b>thẻ tên</b> trên áo bạn. Chữ <b>M-I-N-H</b> là các chữ cái xếp thành một hàng. Mỗi chữ nằm trong một ô, và mỗi ô có một <b>số thứ tự</b>. Điều bất ngờ: máy tính <b>đếm từ 0</b>, không phải từ 1.</div>
+<div class="cells"><div><b>M</b><i>0</i></div><div><b>I</b><i>1</i></div><div><b>N</b><i>2</i></div><div><b>H</b><i>3</i></div></div>
+<p class="cap">Số màu xanh gọi là index (chỉ số). Ô cuối cùng còn có thể gọi là −1.</p>
+
+<h3>Ý tưởng</h3>
+<p><b>String</b> là một dãy ký tự đặt trong dấu nháy <code>" "</code> hoặc <code>' '</code>. Có thể là tên, câu nói, hay một tin nhắn.</p>
+<div class="en"><b>English corner:</b> string · index · slice (cắt lát) · concatenate (nối) · format (định dạng) · upper / lower (viết hoa / thường)</div>
+
+<h3>Code mẫu</h3>
+<pre><code>ten = "Minh"
+tuoi = 10
+
+# 1. String Formatting: nhét biến vào câu (nhớ chữ f)
+print(f"Xin chào, mình là {ten}, {tuoi} tuổi")
+
+# 2. Access by index
+print(ten[0])      # M
+print(ten[-1])     # H (ô cuối)
+
+# 3. Slicing: lấy từ ô 1 đến TRƯỚC ô 3
+print(ten[1:3])    # IN
+
+# 4. Modify: string không sửa tại chỗ, nó tạo chuỗi mới
+print(ten.upper())             # MINH
+print(ten.lower())             # minh
+print(ten.replace("M", "B"))   # Binh
+print("  hi  ".strip())        # hi
+
+# 5. Concatenation: nối chuỗi
+print("Xin " + "chào")
+print("ha" * 3)                # hahaha</code></pre>
+
+<h3>Thử thách</h3>
+<div class="ex"><span class="pt">+1</span><p><span class="tag">⭐ Cơ bản</span><b>Thẻ giới thiệu.</b> Tạo 2 biến <code>ten</code> và <code>lop</code>, rồi in ra: <code>Mình là ..., học lớp ...</code> bằng f-string.</p>
+<details><summary>Đáp án</summary><pre><code>ten = "An"
+lop = 5
+print(f"Mình là {ten}, học lớp {lop}")</code></pre></details></div>
+
+<div class="ex"><span class="pt">+1</span><p><span class="tag">⭐ Cơ bản</span><b>Chữ đầu, chữ cuối.</b> Với <code>tu = "Python"</code>, in chữ đầu tiên và chữ cuối cùng.</p>
+<details><summary>Gợi ý</summary>Chữ đầu là index 0. Chữ cuối là index −1.</details>
+<details><summary>Đáp án</summary><pre><code>print(tu[0], tu[-1])   # P n</code></pre></details></div>
+
+<div class="ex"><span class="pt">+1</span><p><span class="tag">⭐ Cơ bản</span><b>Cắt lát.</b> Từ <code>"Chocolate"</code>, dùng slicing để lấy ra <code>"Choco"</code> và <code>"late"</code>.</p>
+<details><summary>Gợi ý</summary>Slice <code>[a:b]</code> lấy từ ô a đến trước ô b. <code>[:4]</code> nghĩa là từ đầu.</details>
+<details><summary>Đáp án</summary><pre><code>s = "Chocolate"
+print(s[:5], s[5:])</code></pre></details></div>
+
+<div class="ex"><span class="pt">+2</span><p><span class="tag adv">🚀 Nâng cao</span><b>Biệt danh bí mật.</b> Hỏi tên người dùng bằng <code>input()</code>. Tạo biệt danh = 2 chữ đầu viết hoa + <code>"-"</code> + chữ cuối viết thường, rồi in lời chào dùng f-string.</p>
+<details><summary>Gợi ý</summary>Ví dụ “Phuong” → “PH-g”. Dùng <code>ten[:2].upper()</code> và <code>ten[-1].lower()</code>.</details>
+<details><summary>Đáp án</summary><pre><code>ten = input("Tên bạn là gì? ")
+bd = ten[:2].upper() + "-" + ten[-1].lower()
+print(f"Biệt danh của {ten} là {bd}")</code></pre></details></div>
+
+<div class="ex"><span class="pt">+2</span><p><span class="tag adv">🚀 Nâng cao</span><b>Đảo ngược.</b> In một từ viết ngược. Ví dụ <code>"robot"</code> → <code>"tobor"</code>. (Slice còn có bước nhảy: <code>[a:b:c]</code>.)</p>
+<details><summary>Gợi ý</summary>Thử bước nhảy là −1 và để trống a, b.</details>
+<details><summary>Đáp án</summary><pre><code>print("robot"[::-1])</code></pre></details></div>
+</section>
+
+<!-- LIST -->
+<section id="list">
+<p class="k">Phần 2 · 35 phút</p>
+<h2>List — danh sách</h2>
+
+<h3>Ví dụ đời thực</h3>
+<div class="story">Mẹ đưa bạn <b>danh sách đi chợ</b>: táo, sữa, bánh mì. Bạn có thể xem món đầu tiên, đổi “sữa” thành “nước cam”, thêm “trứng” vào cuối, hoặc gạch bỏ món đã mua. Danh sách khác chữ ở chỗ: mỗi ô chứa cả một món, và món nào cũng sửa được.</div>
+<div class="cells"><div style="width:72px"><b>táo</b><i>0</i></div><div style="width:72px"><b>sữa</b><i>1</i></div><div style="width:72px"><b>bánh mì</b><i>2</i></div></div>
+<p class="cap">Cũng đếm từ 0, giống string.</p>
+
+<h3>Ý tưởng</h3>
+<p><b>List</b> là một dãy các phần tử đặt trong ngoặc vuông <code>[ ]</code>, ngăn cách bằng dấu phẩy. Khác với string, bạn <b>sửa trực tiếp</b> được từng phần tử.</p>
+<div class="en"><b>English corner:</b> list · item · append (thêm vào cuối) · insert (chèn) · remove (xóa) · extend (nối thêm) · length (độ dài)</div>
+
+<h3>Code mẫu</h3>
+<pre><code>cho = ["táo", "sữa", "bánh mì"]
+
+# 1. Access by index
+print(cho[0])        # táo
+print(cho[-1])       # bánh mì
+
+# 2. Slicing
+print(cho[0:2])      # ['táo', 'sữa']
+
+# 3. Change item value
+cho[1] = "nước cam"
+
+# 4. Add items
+cho.append("trứng")          # thêm vào cuối
+cho.insert(0, "kẹo")         # chèn vào vị trí 0
+
+# 5. Combine lists
+rau = ["cà rốt", "bắp cải"]
+tat_ca = cho + rau           # hoặc cho.extend(rau)
+
+# 6. Remove items
+tat_ca.remove("kẹo")         # xóa theo tên
+tat_ca.pop()                 # xóa phần tử cuối
+del tat_ca[0]                # xóa theo index
+
+print(len(tat_ca))           # đếm số phần tử</code></pre>
+
+<h3>Thử thách</h3>
+<div class="ex"><span class="pt">+1</span><p><span class="tag">⭐ Cơ bản</span><b>Đội bóng.</b> Tạo list 3 tên bạn thân. In người đầu tiên và người cuối cùng.</p>
+<details><summary>Đáp án</summary><pre><code>ban = ["An", "Binh", "Chi"]
+print(ban[0], ban[-1])</code></pre></details></div>
+
+<div class="ex"><span class="pt">+1</span><p><span class="tag">⭐ Cơ bản</span><b>Đổi và thêm.</b> Từ list ở trên, đổi người thứ 2 thành tên khác, rồi thêm một bạn mới vào cuối. In kết quả.</p>
+<details><summary>Gợi ý</summary>Đổi: <code>ban[1] = ...</code>. Thêm: <code>.append()</code>.</details>
+<details><summary>Đáp án</summary><pre><code>ban[1] = "Dung"
+ban.append("Em")
+print(ban)</code></pre></details></div>
+
+<div class="ex"><span class="pt">+1</span><p><span class="tag">⭐ Cơ bản</span><b>Gộp lớp.</b> Gộp list của lớp A và lớp B thành một list, rồi xóa một bạn đã chuyển trường.</p>
+<details><summary>Đáp án</summary><pre><code>a = ["An", "Binh"]
+b = ["Chi", "Dung"]
+lop = a + b
+lop.remove("Binh")
+print(lop)</code></pre></details></div>
+
+<div class="ex"><span class="pt">+2</span><p><span class="tag adv">🚀 Nâng cao</span><b>Bảng xếp hạng điểm.</b> Cho <code>diem = [7, 9, 5, 10, 8]</code>. In điểm cao nhất, điểm thấp nhất, và điểm trung bình.</p>
+<details><summary>Gợi ý</summary>Python có sẵn <code>max()</code>, <code>min()</code>, <code>sum()</code> và <code>len()</code>.</details>
+<details><summary>Đáp án</summary><pre><code>print(max(diem), min(diem), sum(diem) / len(diem))</code></pre></details></div>
+
+<div class="ex"><span class="pt">+2</span><p><span class="tag adv">🚀 Nâng cao</span><b>Hàng đợi căng tin.</b> Cho <code>hang = ["An","Binh","Chi","Dung"]</code>. Viết code để người đầu tiên mua xong rời hàng (in tên bạn đó), rồi “Em” đến xếp cuối hàng. In hàng mới.</p>
+<details><summary>Gợi ý</summary><code>pop(0)</code> xóa và trả về phần tử đầu tiên.</details>
+<details><summary>Đáp án</summary><pre><code>ra = hang.pop(0)
+print(ra, "đã mua xong")
+hang.append("Em")
+print(hang)</code></pre></details></div>
+</section>
+
+<!-- DICT -->
+<section id="dict">
+<p class="k">Phần 3 · 30 phút</p>
+<h2>Dictionary — từ điển</h2>
+
+<h3>Ví dụ đời thực</h3>
+<div class="story">Mở <b>danh bạ điện thoại</b>: bạn không nhớ “người thứ 7 là ai”, mà tìm theo <b>tên</b> để ra <b>số điện thoại</b>. Hoặc <b>thẻ học sinh</b>: “Họ tên” → An, “Lớp” → 5A, “Tuổi” → 10. Mỗi thông tin có một <b>nhãn</b> và một <b>giá trị</b>.</div>
+<div class="cells"><div style="width:90px"><b>"ten"</b><i>key</i></div><div style="width:30px"><b>→</b></div><div style="width:90px"><b>"An"</b><i>value</i></div></div>
+
+<h3>Ý tưởng</h3>
+<p><b>Dictionary</b> lưu thông tin theo cặp <code>key: value</code> trong ngoặc nhọn <code>{ }</code>. Tìm bằng <b>key</b> (nhãn), không phải bằng số thứ tự.</p>
+<div class="en"><b>English corner:</b> dictionary · key · value · pair (cặp) · update (cập nhật) · merge (gộp) · items</div>
+
+<h3>Code mẫu</h3>
+<pre><code>the = {"ten": "An", "lop": "5A", "tuoi": 10}
+
+# 1. Access items
+print(the["ten"])               # An
+print(the.get("diem", 0))       # key không có thì trả về 0
+
+# 2. Add or update
+the["sdt"] = "0901234567"       # key mới: thêm
+the["tuoi"] = 11                # key cũ: cập nhật
+
+# 3. Merge two dictionaries
+them = {"mon_thich": "Toán", "tuoi": 12}
+the.update(them)                # key trùng thì lấy giá trị mới
+
+# 4. Remove items
+the.pop("sdt")
+del the["lop"]
+
+# 5. Get all keys, values, pairs
+print(the.keys())
+print(the.values())
+for k, v in the.items():
+    print(k, "→", v)</code></pre>
+
+<h3>Thử thách</h3>
+<div class="ex"><span class="pt">+1</span><p><span class="tag">⭐ Cơ bản</span><b>Thẻ nhân vật game.</b> Tạo dictionary cho một nhân vật với <code>ten</code>, <code>mau</code> (máu), <code>sat_thuong</code>. In tên và máu.</p>
+<details><summary>Đáp án</summary><pre><code>hero = {"ten": "Rồng", "mau": 100, "sat_thuong": 15}
+print(hero["ten"], hero["mau"])</code></pre></details></div>
+
+<div class="ex"><span class="pt">+1</span><p><span class="tag">⭐ Cơ bản</span><b>Lên cấp.</b> Nhân vật bị đánh: giảm máu còn 80. Nhặt kho báu: thêm key <code>"vang"</code> = 50.</p>
+<details><summary>Gợi ý</summary>Gán vào key cũ là sửa, gán vào key mới là thêm.</details>
+<details><summary>Đáp án</summary><pre><code>hero["mau"] = 80
+hero["vang"] = 50</code></pre></details></div>
+
+<div class="ex"><span class="pt">+1</span><p><span class="tag">⭐ Cơ bản</span><b>In hồ sơ.</b> Dùng vòng lặp <code>for k, v in hero.items()</code> để in từng dòng <code>key: value</code>.</p>
+<details><summary>Đáp án</summary><pre><code>for k, v in hero.items():
+    print(f"{k}: {v}")</code></pre></details></div>
+
+<div class="ex"><span class="pt">+2</span><p><span class="tag adv">🚀 Nâng cao</span><b>Gộp trang bị.</b> Cho <code>hero</code> và <code>do = {"kiem": "Lửa", "sat_thuong": 40}</code>. Gộp <code>do</code> vào <code>hero</code>, rồi xóa key <code>"vang"</code>. In danh sách tất cả các key còn lại.</p>
+<details><summary>Gợi ý</summary>Dùng <code>update()</code>, <code>pop()</code>, rồi <code>list(hero.keys())</code>.</details>
+<details><summary>Đáp án</summary><pre><code>hero.update(do)
+hero.pop("vang")
+print(list(hero.keys()))</code></pre></details></div>
+
+<div class="ex"><span class="pt">+2</span><p><span class="tag adv">🚀 Nâng cao</span><b>Đếm chữ cái.</b> Đếm mỗi chữ xuất hiện bao nhiêu lần trong <code>"banana"</code> và lưu vào dictionary. Kết quả: <code>{'b': 1, 'a': 3, 'n': 2}</code>.</p>
+<details><summary>Gợi ý</summary>Duyệt từng chữ. Dùng <code>.get(chu, 0) + 1</code> để cộng dồn.</details>
+<details><summary>Đáp án</summary><pre><code>dem = {}
+for chu in "banana":
+    dem[chu] = dem.get(chu, 0) + 1
+print(dem)</code></pre></details></div>
+</section>
+
+<section>
+<p class="k">Tổng kết · 10 phút</p>
+<h2>Nhớ nhanh</h2>
+<div class="wrap"><table>
+<tr><th></th><th>String</th><th>List</th><th>Dictionary</th></tr>
+<tr><td>Ví dụ</td><td>thẻ tên</td><td>danh sách đi chợ</td><td>danh bạ, thẻ học sinh</td></tr>
+<tr><td>Ký hiệu</td><td><code>" "</code></td><td><code>[ ]</code></td><td><code>{ }</code></td></tr>
+<tr><td>Tìm bằng</td><td>index</td><td>index</td><td>key</td></tr>
+<tr><td>Sửa được?</td><td>không (tạo mới)</td><td>có</td><td>có</td></tr>
+</table></div>
+<p>Hỏi cả lớp: <i>“Nếu lưu điểm 5 môn của một bạn, bạn chọn List hay Dictionary? Vì sao?”</i> (Cả hai đều đúng, tùy bạn muốn nhớ “môn nào” hay chỉ “thứ tự”.)</p>
+</section>
+
+<!-- HOMEWORK -->
+<section id="homework">
+<p class="k">Bài tập về nhà · Dự án lớn</p>
+<h1 style="font-size:2rem">Quán Trà Sữa DigiUni</h1>
+<p class="lead">Bạn là chủ một quán trà sữa. Dùng cả String, List và Dictionary để làm chương trình bán hàng: menu, đơn hàng và hóa đơn. Làm từng bước, bước nào chạy được rồi mới sang bước tiếp theo.</p>
+
+<h3>Bước 1 · Menu (Dictionary)</h3>
+<p><b>Yêu cầu:</b> Tạo dictionary <code>menu</code> có ít nhất 4 món. Key là tên món, value là giá. In menu ra đẹp mắt, mỗi món một dòng.</p>
+<details><summary>Gợi ý</summary>Dùng <code>for mon, gia in menu.items():</code> và f-string. Thử <code>mon.upper()</code> cho tên món.</details>
+<details><summary>Mẫu</summary><pre><code>menu = {"Trà đào": 30000, "Trà sữa": 35000, "Matcha": 40000, "Sữa chua": 25000}
+for mon, gia in menu.items():
+    print(f"{mon.upper()} ... {gia} đồng")</code></pre></details>
+
+<h3>Bước 2 · Đơn hàng (List)</h3>
+<p><b>Yêu cầu:</b> Tạo list <code>don</code> chứa tên các món khách gọi. Thêm 1 món, đổi 1 món khác, và xóa 1 món (khách đổi ý). In số món trong đơn.</p>
+<details><summary>Gợi ý</summary><code>append</code>, gán theo index, <code>remove</code>, <code>len</code>.</details>
+
+<h3>Bước 3 · Tính tiền (List + Dictionary)</h3>
+<p><b>Yêu cầu:</b> Dùng vòng lặp đi qua từng món trong <code>don</code>, tra giá trong <code>menu</code> và cộng vào <code>tong</code>.</p>
+<details><summary>Gợi ý</summary>Giá món là <code>menu[mon]</code>. Nhớ gán <code>tong = 0</code> trước vòng lặp.</details>
+<details><summary>Mẫu</summary><pre><code>tong = 0
+for mon in don:
+    tong = tong + menu[mon]</code></pre></details>
+
+<h3>Bước 4 · Hóa đơn (String)</h3>
+<p><b>Yêu cầu:</b> Hỏi tên khách bằng <code>input()</code>. In hóa đơn gồm: lời chào có tên khách (viết hoa chữ cái đầu bằng <code>.title()</code>), một đường kẻ <code>"-" * 20</code>, từng món kèm giá, và tổng tiền.</p>
+<details><summary>Gợi ý</summary>Đường kẻ dùng phép nhân chuỗi. Dùng f-string cho từng dòng.</details>
+
+<h3>Bước 5 · Nâng cấp 🚀</h3>
+<p>Chọn ít nhất 2 trong 4 nâng cấp (mỗi nâng cấp thêm sao cho bài):</p>
+<ul>
+<li><b>Mã giảm giá.</b> Tạo dictionary <code>ma = {"HELLO": 10, "VIP": 20}</code> (phần trăm giảm). Hỏi khách mã, nếu có thì giảm giá, nếu không thì giữ nguyên.</li>
+<li><b>Số lượng.</b> Đổi <code>don</code> thành dictionary <code>{"Trà đào": 2, "Matcha": 1}</code> và tính tổng theo số lượng.</li>
+<li><b>Món bán chạy.</b> Có list nhiều đơn hàng trong ngày, đếm món nào được gọi nhiều nhất (nhớ bài đếm chữ cái).</li>
+<li><b>Thêm món mới.</b> Cho chủ quán nhập tên và giá để thêm vào <code>menu</code>, và xóa món hết hàng.</li>
+</ul>
+<details><summary>Gợi ý cho mã giảm giá</summary><pre><code>code = input("Mã giảm giá: ").upper()
+if code in ma:
+    tong = tong * (100 - ma[code]) / 100</code></pre></details>
+
+<h3>Tiêu chí tự chấm</h3>
+<ul>
+<li>Chương trình chạy không lỗi, đủ 4 bước đầu</li>
+<li>Dùng đúng cả 3 kiểu: string, list, dictionary</li>
+<li>Tên biến dễ hiểu, có chú thích <code>#</code> ở các chỗ khó</li>
+<li>Có ít nhất 2 nâng cấp (bonus nếu bạn tự nghĩ thêm tính năng riêng)</li>
+</ul>
+<p class="cap">Mẹo: nếu kẹt, đọc dòng cuối của thông báo lỗi trước. Nó thường nói rõ lỗi ở đâu. Rồi hãy thử gợi ý.</p>
+</section>
+
+</main>
+</body>
+</html>

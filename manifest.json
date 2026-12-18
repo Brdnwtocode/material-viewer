@@ -1,0 +1,331 @@
+{
+  "generatedAt": "2026-12-18T07:47:41.742Z",
+  "total": 17,
+  "materials": [
+    {
+      "id": "materials/hkico_blockly_parts4_6_flashcards.html",
+      "path": "materials/hkico_blockly_parts4_6_flashcards.html",
+      "type": "html",
+      "title": "HKICO Blockly Flashcards — Parts 4–6 (Text, Lists, Colour)",
+      "filename": "hkico_blockly_parts4_6_flashcards.html",
+      "folder": "",
+      "description": "Flashcards for Blockly parts 4–6: text, lists and colour.",
+      "category": "HKICO Blockly",
+      "tags": [
+        "blockly",
+        "colour",
+        "flashcards",
+        "lists",
+        "text"
+      ],
+      "order": 1,
+      "hidden": false,
+      "size": 229180,
+      "modified": "2026-12-07T11:35:29.943Z"
+    },
+    {
+      "id": "materials/hkico_blockly_parts7_8_flashcards.html",
+      "path": "materials/hkico_blockly_parts7_8_flashcards.html",
+      "type": "html",
+      "title": "HKICO Blockly Flashcards — Parts 7–8 (Variables, Functions)",
+      "filename": "hkico_blockly_parts7_8_flashcards.html",
+      "folder": "",
+      "description": "Flashcards for Blockly parts 7–8: variables and functions.",
+      "category": "HKICO Blockly",
+      "tags": [
+        "blockly",
+        "flashcards",
+        "functions",
+        "variables"
+      ],
+      "order": 2,
+      "hidden": false,
+      "size": 60494,
+      "modified": "2026-12-14T11:21:41.008Z"
+    },
+    {
+      "id": "materials/DigiUni HKICO Blockly Theory Master Revision List.md",
+      "path": "materials/DigiUni HKICO Blockly Theory Master Revision List.md",
+      "type": "markdown",
+      "title": "HKICO BLOCKLY Theory – Master Revision List",
+      "filename": "DigiUni HKICO Blockly Theory Master Revision List.md",
+      "folder": "",
+      "description": "Master revision list of Blockly theory facts.",
+      "category": "HKICO Blockly",
+      "tags": [
+        "blockly",
+        "revision",
+        "theory"
+      ],
+      "order": 3,
+      "hidden": false,
+      "size": 469353,
+      "modified": "2026-11-30T08:56:20.030Z"
+    },
+    {
+      "id": "materials/hkico-scratch-flashcards.html",
+      "path": "materials/hkico-scratch-flashcards.html",
+      "type": "html",
+      "title": "HKICO Scratch Theory Flashcards",
+      "filename": "hkico-scratch-flashcards.html",
+      "folder": "",
+      "description": "Flashcards for Scratch theory.",
+      "category": "HKICO Scratch",
+      "tags": [
+        "flashcards",
+        "scratch"
+      ],
+      "order": 1,
+      "hidden": false,
+      "size": 13978,
+      "modified": "2026-12-05T10:27:28.416Z"
+    },
+    {
+      "id": "materials/hkico-scratch-part3-flashcards.html",
+      "path": "materials/hkico-scratch-part3-flashcards.html",
+      "type": "html",
+      "title": "HKICO Scratch — Part 3: Sprites & Costumes Flashcards",
+      "filename": "hkico-scratch-part3-flashcards.html",
+      "folder": "",
+      "description": "Flashcards for Scratch part 3: sprites and costumes.",
+      "category": "HKICO Scratch",
+      "tags": [
+        "costumes",
+        "flashcards",
+        "scratch",
+        "sprites"
+      ],
+      "order": 3,
+      "hidden": false,
+      "size": 13213,
+      "modified": "2026-12-12T09:01:37.353Z"
+    },
+    {
+      "id": "materials/Python Fundamentals · Flashcards.html",
+      "path": "materials/Python Fundamentals · Flashcards.html",
+      "type": "html",
+      "title": "Python Fundamentals · Flashcards",
+      "filename": "Python Fundamentals · Flashcards.html",
+      "folder": "",
+      "description": "Flashcards on Python fundamentals.",
+      "category": "Python Basics",
+      "tags": [
+        "flashcards",
+        "python"
+      ],
+      "order": 1,
+      "hidden": false,
+      "size": 22873,
+      "modified": "2026-11-27T10:40:48.164Z"
+    },
+    {
+      "id": "materials/02 Python Terminology · Flashcards.html",
+      "path": "materials/02 Python Terminology · Flashcards.html",
+      "type": "html",
+      "title": "Python Terminology · Flashcards",
+      "filename": "02 Python Terminology · Flashcards.html",
+      "folder": "",
+      "description": "Flashcards covering core Python terminology.",
+      "category": "Python Basics",
+      "tags": [
+        "flashcards",
+        "python",
+        "terminology"
+      ],
+      "order": 2,
+      "hidden": false,
+      "size": 43630,
+      "modified": "2026-12-04T02:50:02.096Z"
+    },
+    {
+      "id": "materials/Python Module 1 – Lesson 1_ Variables and Math (English).html",
+      "path": "materials/Python Module 1 – Lesson 1_ Variables and Math (English).html",
+      "type": "html",
+      "title": "Python Module 1 – Lesson 1: Variables and Math",
+      "filename": "Python Module 1 – Lesson 1_ Variables and Math (English).html",
+      "folder": "",
+      "description": "Variables and math basics.",
+      "category": "Python Module 1",
+      "tags": [
+        "math",
+        "python",
+        "variables"
+      ],
+      "order": 1,
+      "hidden": false,
+      "size": 13726,
+      "modified": "2026-11-14T04:03:37.905Z"
+    },
+    {
+      "id": "materials/Lesson2-String Adventure.html",
+      "path": "materials/Lesson2-String Adventure.html",
+      "type": "html",
+      "title": "String Quest 🎮 · Python M1L2 · DigiUni",
+      "filename": "Lesson2-String Adventure.html",
+      "folder": "",
+      "description": "Learn strings through an RPG-style game.",
+      "category": "Python Module 1",
+      "tags": [
+        "game",
+        "python",
+        "strings"
+      ],
+      "order": 2,
+      "hidden": false,
+      "size": 85033,
+      "modified": "2026-11-20T16:03:42.381Z"
+    },
+    {
+      "id": "materials/Python-M3L1-Class-String, List, Dictionary.html",
+      "path": "materials/Python-M3L1-Class-String, List, Dictionary.html",
+      "type": "html",
+      "title": "Python cho trẻ em: String, List, Dictionary",
+      "filename": "Python-M3L1-Class-String, List, Dictionary.html",
+      "folder": "",
+      "description": "Lesson on strings, lists and dictionaries.",
+      "category": "Python Module 3",
+      "tags": [
+        "dictionaries",
+        "lists",
+        "python",
+        "strings"
+      ],
+      "order": 1,
+      "hidden": false,
+      "size": 21360,
+      "modified": "2026-11-13T10:07:47.750Z"
+    },
+    {
+      "id": "materials/Py-M3L2-CLass-IF_Conditional.html",
+      "path": "materials/Py-M3L2-CLass-IF_Conditional.html",
+      "type": "html",
+      "title": "Python M3 L2 - Lesson",
+      "filename": "Py-M3L2-CLass-IF_Conditional.html",
+      "folder": "",
+      "description": "Lesson on conditionals and classes.",
+      "category": "Python Module 3",
+      "tags": [
+        "classes",
+        "conditionals",
+        "python"
+      ],
+      "order": 2,
+      "hidden": false,
+      "size": 16638,
+      "modified": "2026-11-14T01:02:19.611Z"
+    },
+    {
+      "id": "materials/Lesson3-For Loop.html",
+      "path": "materials/Lesson3-For Loop.html",
+      "type": "html",
+      "title": "For Loop · Python M3L3 · DigiUni",
+      "filename": "Lesson3-For Loop.html",
+      "folder": "",
+      "description": "For loops lesson.",
+      "category": "Python Module 3",
+      "tags": [
+        "for",
+        "loops",
+        "python"
+      ],
+      "order": 3,
+      "hidden": false,
+      "size": 91535,
+      "modified": "2026-11-20T16:03:42.419Z"
+    },
+    {
+      "id": "materials/lesson4_while_loop.html",
+      "path": "materials/lesson4_while_loop.html",
+      "type": "html",
+      "title": "Module 3, Lesson 4: While Loop",
+      "filename": "lesson4_while_loop.html",
+      "folder": "",
+      "description": "While loops lesson.",
+      "category": "Python Module 3",
+      "tags": [
+        "loops",
+        "python",
+        "while"
+      ],
+      "order": 4,
+      "hidden": false,
+      "size": 9738,
+      "modified": "2026-11-27T06:56:39.844Z"
+    },
+    {
+      "id": "materials/mutation-reassignment.html",
+      "path": "materials/mutation-reassignment.html",
+      "type": "html",
+      "title": "Mutation vs Reassignment",
+      "filename": "mutation-reassignment.html",
+      "folder": "",
+      "description": "Mutation vs reassignment.",
+      "category": "Python Module 3",
+      "tags": [
+        "lists",
+        "python",
+        "references"
+      ],
+      "order": 5,
+      "hidden": false,
+      "size": 75958,
+      "modified": "2026-12-04T05:22:38.112Z"
+    },
+    {
+      "id": "materials/Module 3 Review_ Decisions, Loops, Functions, Classes.html",
+      "path": "materials/Module 3 Review_ Decisions, Loops, Functions, Classes.html",
+      "type": "html",
+      "title": "Module 3 Review: Decisions, Loops, Functions, Classes",
+      "filename": "Module 3 Review_ Decisions, Loops, Functions, Classes.html",
+      "folder": "",
+      "description": "Review of decisions, loops, functions and classes.",
+      "category": "Python Module 3",
+      "tags": [
+        "python",
+        "review"
+      ],
+      "order": 9,
+      "hidden": false,
+      "size": 13319,
+      "modified": "2026-12-09T16:15:52.406Z"
+    },
+    {
+      "id": "materials/Lesson7-Python Turtle.html",
+      "path": "materials/Lesson7-Python Turtle.html",
+      "type": "html",
+      "title": "Lập trình vẽ với Python Turtle",
+      "filename": "Lesson7-Python Turtle.html",
+      "folder": "",
+      "description": "Drawing with Python Turtle.",
+      "category": "Python Turtle",
+      "tags": [
+        "graphics",
+        "python",
+        "turtle"
+      ],
+      "order": 1,
+      "hidden": false,
+      "size": 45667,
+      "modified": "2026-11-14T09:00:15.944Z"
+    },
+    {
+      "id": "materials/turtle-quest-bai-giang.html",
+      "path": "materials/turtle-quest-bai-giang.html",
+      "type": "html",
+      "title": "Bài giảng Turtle Quest: cú pháp và tư duy làm game",
+      "filename": "turtle-quest-bai-giang.html",
+      "folder": "",
+      "description": "Turtle Quest lecture: syntax and game thinking.",
+      "category": "Python Turtle",
+      "tags": [
+        "game",
+        "python",
+        "turtle"
+      ],
+      "order": 2,
+      "hidden": false,
+      "size": 28921,
+      "modified": "2026-11-21T10:06:31.116Z"
+    }
+  ]
+}

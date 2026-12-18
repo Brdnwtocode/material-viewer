@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DigiUni · Python Game-based · Module 1 Lesson 2 · String Adventure: học chuỗi qua trò chơi RPG.">
+<title>String Quest 🎮 · Python M1L2 · DigiUni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   STRING QUEST · PIXEL ARCADE DESIGN SYSTEM
+   ============================================================ */
+:root{
+  --bg:#0a0618;
+  --bg-2:#120a2b;
+  --panel:#1b1040;
+  --panel-2:#241650;
+  --panel-3:#2d1b61;
+  --line:#4a2f8f;
+  --line-soft:#38236f;
+  --text:#f8f3ff;
+  --muted:#b9a9dd;
+  --pink:#ff3d9a;
+  --pink-dark:#b3125f;
+  --cyan:#22d3ee;
+  --cyan-dark:#0e7490;
+  --yellow:#ffd93d;
+  --yellow-dark:#b8860b;
+  --lime:#7cff6b;
+  --purple:#a78bfa;
+  --orange:#ff9f43;
+  --red:#ff5d5d;
+  --pixel:"Press Start 2P", "Courier New", monospace;
+  --display:"Baloo 2", "Segoe UI", system-ui, sans-serif;
+  --body:"Nunito", "Segoe UI", system-ui, sans-serif;
+  --code:"JetBrains Mono", Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--body);
+  font-size:17px;line-height:1.65;overflow-x:hidden;
+  background-image:
+    radial-gradient(900px 520px at 8% -8%,rgba(255,61,154,.16),transparent 62%),
+    radial-gradient(900px 600px at 98% 4%,rgba(34,211,238,.13),transparent 60%),
+    radial-gradient(800px 600px at 50% 110%,rgba(167,139,250,.12),transparent 65%);
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 90px 80px,#9ae6ff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 160px 40px,#ffd6ef 50%,transparent 51%),
+    radial-gradient(2px 2px at 230px 120px,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 300px 60px,#c4b5fd 50%,transparent 51%);
+  background-size:340px 180px;
+  opacity:.5;
+  animation:drift 38s linear infinite;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:60;pointer-events:none;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);
+  mix-blend-mode:overlay;opacity:.45;
+}
+@keyframes drift{from{background-position:0 0}to{background-position:340px 180px}}
+h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.15;font-weight:800}
+p{margin:.5em 0}
+a{color:var(--cyan)}
+button{font:inherit;cursor:pointer}
+code{font-family:var(--code);font-size:.9em;background:#2a1758;border:1px solid var(--line);border-radius:6px;padding:.08em .38em;color:#ffe66d}
+pre code{background:none;border:0;padding:0;color:inherit}
+::selection{background:var(--pink);color:#fff}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{width:min(1180px,calc(100% - 36px));margin-inline:auto;position:relative;z-index:1}
+.skip{position:absolute;left:-999px;top:8px;z-index:999;background:var(--yellow);color:#120a2b;padding:10px 16px;border-radius:6px;font-weight:800}
+.skip:focus{left:16px}
+.pixel{font-family:var(--pixel);letter-spacing:.02em;line-height:1.7}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+/* ============================================================
+   HUD
+   ============================================================ */
+.hud{
+  position:fixed;top:0;left:0;right:0;z-index:80;height:64px;
+  background:rgba(10,6,24,.9);backdrop-filter:blur(12px);
+  border-bottom:3px solid var(--line-soft);
+}
+.hud-in{width:min(1180px,calc(100% - 28px));margin-inline:auto;height:100%;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);white-space:nowrap}
+.logo .coin{
+  width:34px;height:34px;display:grid;place-items:center;background:var(--yellow);
+  color:#2b1a00;border:3px solid #000;box-shadow:3px 3px 0 #000;font-family:var(--pixel);font-size:12px;
+}
+.logo b{font-family:var(--pixel);font-size:11px;color:var(--yellow);letter-spacing:.04em;text-shadow:2px 2px 0 #000}
+.hud-xp{display:flex;align-items:center;gap:9px;margin-left:auto;min-width:0}
+.hud-xp .lvl{font-family:var(--pixel);font-size:9px;color:var(--cyan);white-space:nowrap}
+.xp-track{width:130px;height:14px;background:#2a1758;border:2px solid #000;box-shadow:2px 2px 0 #000;position:relative;overflow:hidden}
+.xp-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--lime),var(--cyan));transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.xp-text{font-family:var(--code);font-size:11px;color:var(--muted);white-space:nowrap}
+.sound-btn{background:var(--panel-2);border:2px solid #000;box-shadow:3px 3px 0 #000;color:var(--text);width:40px;height:36px;font-size:16px;line-height:1}
+.sound-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+@media(max-width:720px){
+  .hud{height:56px}
+  .logo b{display:none}
+  .xp-track{width:90px}
+  .hud-xp .lvl{display:none}
+}
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-arcade{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--pixel);font-size:10px;line-height:1.6;text-decoration:none;
+  color:#221500;background:var(--yellow);border:3px solid #000;
+  box-shadow:0 6px 0 #000;padding:14px 18px;transition:transform .08s,box-shadow .08s;
+  text-transform:uppercase;
+}
+.btn-arcade:hover{filter:brightness(1.06)}
+.btn-arcade:active{transform:translateY(5px);box-shadow:0 1px 0 #000}
+.btn-arcade.pink{background:var(--pink);color:#fff}
+.btn-arcade.cyan{background:var(--cyan);color:#00232b}
+.btn-arcade.ghost{background:transparent;color:var(--text);border-color:var(--line);box-shadow:0 6px 0 #120a2b}
+.btn-arcade.small{font-size:8px;padding:10px 12px;box-shadow:0 4px 0 #000}
+.btn-arcade:disabled{filter:grayscale(.7) brightness(.8);cursor:not-allowed;transform:none}
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;padding:118px 0 64px;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(600px 300px at 50% 10%,rgba(255,61,154,.18),transparent 65%),
+    linear-gradient(180deg,transparent 60%,var(--bg) 100%);
+}
+.hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative;z-index:1}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-family:var(--pixel);font-size:8px;letter-spacing:.02em;padding:7px 9px;
+  border:2px solid var(--line);background:var(--panel);color:var(--cyan);
+  box-shadow:3px 3px 0 #000;line-height:1.6;
+}
+.badge.pink{color:#ffd1e6;border-color:var(--pink-dark);background:#3a0e2b}
+.badge.yellow{color:#ffe66d;border-color:#6b5200;background:#332700}
+.hero h1{
+  font-family:var(--pixel);font-size:clamp(2rem,5.2vw,3.7rem);line-height:1.45;
+  color:var(--yellow);text-shadow:4px 4px 0 var(--pink-dark),8px 8px 0 #000;
+  margin:0 0 18px;letter-spacing:.01em;
+}
+.hero h1 .line2{color:#fff;text-shadow:4px 4px 0 #0e7490,8px 8px 0 #000}
+.hero .sub{
+  font-family:var(--display);font-size:clamp(1.25rem,2.4vw,1.65rem);font-weight:700;
+  color:#fff;max-width:36ch;margin:0 0 10px;
+}
+.hero .sub em{color:var(--cyan);font-style:normal}
+.hero .desc{color:var(--muted);max-width:52ch;margin:10px 0 24px;font-size:1rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-stats{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px;padding-top:20px;border-top:2px dashed var(--line-soft)}
+.hero-stats div{font-size:.78rem;color:var(--muted)}
+.hero-stats b{display:block;font-family:var(--pixel);font-size:9px;color:var(--text);margin-top:5px;line-height:1.6}
+/* Hero character */
+.hero-char{position:relative;display:grid;place-items:center;min-height:360px}
+.char-card{
+  width:min(360px,100%);background:var(--panel);border:4px solid #000;
+  box-shadow:10px 10px 0 #000,0 0 60px rgba(255,61,154,.25);
+  padding:18px;position:relative;transform:rotate(2deg);
+}
+.char-card::before{
+  content:"PLAYER 1";position:absolute;top:-14px;left:18px;background:var(--cyan);color:#00232b;
+  font-family:var(--pixel);font-size:8px;padding:5px 8px;border:3px solid #000;
+}
+.char-screen{
+  background:#070412;border:3px solid var(--line);padding:20px 16px 16px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.char-screen::after{
+  content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px);pointer-events:none;
+}
+.wizard{font-size:5.2rem;line-height:1;display:inline-block;animation:float 3.4s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(34,211,238,.45))}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.char-name{font-family:var(--pixel);font-size:9px;color:var(--yellow);margin-top:10px;line-height:1.8}
+.char-tag{font-family:var(--code);font-size:11px;color:var(--lime);margin-top:4px}
+.char-bars{margin-top:14px;text-align:left;font-family:var(--code);font-size:10px;color:var(--muted)}
+.char-bars div{display:flex;gap:6px;align-items:center;margin:4px 0}
+.char-bars i{display:block;height:8px;background:var(--pink);border:1px solid #000;flex:1;max-width:140px}
+.char-bars i.mana{background:var(--cyan)}
+.char-bars i.xpbar{background:var(--lime)}
+.speech{
+  position:absolute;right:-18px;top:8px;max-width:190px;background:#fff;color:#1a1030;
+  border:3px solid #000;box-shadow:5px 5px 0 #000;padding:10px 12px;font-family:var(--code);
+  font-size:11px;line-height:1.5;transform:rotate(-2deg);
+}
+.speech::after{content:"";position:absolute;left:-10px;bottom:14px;border:8px solid transparent;border-right-color:#000}
+.speech b{color:var(--pink-dark)}
+@media(max-width:980px){
+  .hero-in{grid-template-columns:1fr;gap:34px}
+  .hero-char{min-height:auto;order:2}
+  .speech{right:0}
+}
+/* ============================================================
+   SECTION SHELL
+   ============================================================ */
+.section{padding:60px 0 8px;position:relative;z-index:1}
+.sec-head{margin-bottom:26px;max-width:850px}
+.sec-kicker{
+  display:inline-block;font-family:var(--pixel);font-size:8px;letter-spacing:.06em;
+  color:var(--cyan);border:2px solid var(--line);background:var(--panel);
+  padding:7px 10px;box-shadow:3px 3px 0 #000;margin-bottom:14px;line-height:1.7;
+}
+.sec-head h2{font-size:clamp(1.6rem,3.4vw,2.35rem);color:#fff;margin-bottom:8px}
+.sec-head h2 span{color:var(--yellow)}
+.sec-head p{color:var(--muted);margin:0;max-width:72ch}
+/* ============================================================
+   MISSION BRIEFING
+   ============================================================ */
+.brief{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.brief-card{
+  background:var(--panel);border:3px solid #000;box-shadow:6px 6px 0 #000;
+  padding:20px;position:relative;
+}
+.brief-card .step{font-family:var(--pixel);font-size:9px;color:var(--yellow);line-height:1.7}
+.brief-card h3{font-size:1.08rem;margin:9px 0 5px;color:#fff}
+.brief-card p{margin:0;color:var(--muted);font-size:.9rem}
+.brief-card .big{font-size:1.9rem;position:absolute;right:16px;top:14px;opacity:.9}
+@media(max-width:820px){.brief{grid-template-columns:1fr}}
+/* Quest map */
+.qmap{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 10px;scrollbar-width:thin}
+.qmap a{
+  flex:0 0 auto;text-decoration:none;font-family:var(--pixel);font-size:7px;line-height:1.7;
+  color:var(--muted);background:var(--panel);border:2px solid var(--line-soft);
+  padding:9px 11px;box-shadow:3px 3px 0 #000;transition:.15s;
+}
+.qmap a:hover{color:var(--yellow);border-color:var(--yellow);transform:translateY(-2px)}
+.qmap a.boss{color:#ffd1e6;border-color:var(--pink-dark)}
+/* ============================================================
+   CHEAT SHEET
+   ============================================================ */
+.cheat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:1000px){.cheat-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.cheat-grid{grid-template-columns:1fr 1fr}}
+.flip{perspective:900px;height:190px;border:0;background:none;padding:0;text-align:left}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip[aria-pressed="true"] .flip-in{transform:rotateY(180deg)}
+.flip-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--panel);border:3px solid #000;box-shadow:5px 5px 0 #000;padding:16px 13px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.flip-face .emoji{font-size:1.9rem;line-height:1}
+.flip-face .word{font-family:var(--pixel);font-size:8px;color:var(--yellow);line-height:1.8}
+.flip-face .vi{font-size:.82rem;color:var(--muted);line-height:1.45}
+.flip-face .tap{font-family:var(--code);font-size:9px;color:var(--cyan);margin-top:auto}
+.flip-back{transform:rotateY(180deg);background:var(--panel-2);border-color:var(--yellow)}
+.flip-back .word{color:var(--cyan)}
+.flip-back .ex{font-family:var(--code);font-size:11px;color:var(--lime);background:#070412;border:2px solid var(--line);padding:6px 8px;margin-top:4px;word-break:break-word}
+/* ============================================================
+   QUEST CARD
+   ============================================================ */
+.quest{
+  background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  border:4px solid #000;box-shadow:10px 10px 0 #000;
+  margin:34px 0;position:relative;scroll-margin-top:90px;
+}
+.quest.done{border-color:var(--lime);box-shadow:10px 10px 0 #0b3a12}
+.quest.done::after{
+  content:"✔ CLEARED";position:absolute;right:-10px;top:-16px;background:var(--lime);color:#06310b;
+  border:3px solid #000;font-family:var(--pixel);font-size:8px;padding:6px 8px;transform:rotate(4deg);box-shadow:3px 3px 0 #000;
+}
+.quest-head{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:18px 22px;border-bottom:3px solid var(--line-soft);
+  background:var(--panel-3);
+}
+.qnum{
+  font-family:var(--pixel);font-size:9px;line-height:1.6;background:var(--pink);color:#fff;
+  border:3px solid #000;box-shadow:3px 3px 0 #000;padding:8px 9px;transform:rotate(-2deg);
+}
+.quest-head h3{font-size:clamp(1.15rem,2.3vw,1.5rem);color:#fff;flex:1;min-width:200px}
+.quest-head .tag{font-family:var(--pixel);font-size:7px;color:var(--yellow);border:2px solid #6b5200;background:#332700;padding:6px 7px;line-height:1.7;white-space:nowrap}
+.quest-body{display:grid;grid-template-columns:1.02fr .98fr;gap:20px;padding:22px}
+.quest-body>*{min-width:0}
+.code-box,.mini-game,.hp-lab,.terminal,.letter-paper,.free-card,.brief-card,.bug-card{min-width:0;max-width:100%}
+pre.code,.terminal,.letter-paper{overflow-wrap:anywhere}
+pre.code{max-width:100%}
+@media(max-width:900px){.quest-body{grid-template-columns:1fr}}
+.quest .mission{color:var(--muted);font-size:.92rem;margin-top:0}
+.quest .mission b{color:var(--text)}
+.wordbank{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.wordbank span{font-family:var(--code);font-size:10px;color:var(--cyan);background:#0b1f2a;border:1px solid var(--cyan-dark);padding:3px 7px}
+/* Code block */
+.code-box{background:#070412;border:3px solid var(--line);margin:12px 0;overflow:hidden}
+.code-top{display:flex;align-items:center;gap:6px;padding:7px 10px;background:#110a25;border-bottom:2px solid var(--line)}
+.code-top i{width:8px;height:8px;background:var(--pink);border:1px solid #000}
+.code-top i:nth-child(2){background:var(--yellow)}
+.code-top i:nth-child(3){background:var(--lime)}
+.code-top span{margin-left:6px;font-family:var(--code);font-size:10px;color:var(--muted)}
+pre.code{
+  margin:0;padding:15px 16px;overflow-x:auto;font:13px/1.8 var(--code);color:#d9d0f2;
+  tab-size:4;
+}
+pre.code .k{color:#ff86c8}
+pre.code .s{color:#a8ff9e}
+pre.code .n{color:#ffe66d}
+pre.code .f{color:#7ee7ff}
+pre.code .c{color:#8477a5}
+pre.code .v{color:#f2ecff}
+/* Run + terminal */
+.run-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.run-row .hintline{font-family:var(--code);font-size:10px;color:var(--muted)}
+.terminal{
+  background:#04010c;border:3px solid var(--cyan-dark);box-shadow:0 0 0 2px #000,inset 0 0 30px rgba(34,211,238,.08);
+  padding:16px;font:13px/1.75 var(--code);color:#8bffb0;white-space:pre-wrap;word-break:break-word;
+  position:relative;overflow:hidden;margin:0;
+}
+.terminal::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.04) 0 1px,transparent 1px 4px);pointer-events:none}
+.terminal .dim{color:#6d8f7a}
+.terminal .hl{color:#ffe66d}
+.terminal .pink{color:#ff9bd0}
+.terminal[hidden]{display:none}
+.terminal.pop{animation:termPop .35s ease}
+@keyframes termPop{from{transform:scale(.98);opacity:0}to{transform:none;opacity:1}}
+/* Quest actions */
+.quest-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:2px dashed var(--line-soft)}
+.quest-actions .note{font-family:var(--code);font-size:10px;color:var(--muted)}
+/* ============================================================
+   MINI GAME: HERO FORGE / NAME MAKER
+   ============================================================ */
+.mini-game{background:#0e0724;border:3px solid var(--line);padding:16px;margin-top:14px}
+.mini-game .mg-title{font-family:var(--pixel);font-size:8px;color:var(--cyan);line-height:1.8;margin-bottom:10px}
+.field{margin:10px 0}
+.field label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:5px;font-weight:700}
+.field input[type="text"]{
+  width:100%;background:#070412;border:2px solid var(--line);color:var(--text);
+  padding:9px 11px;font-family:var(--code);font-size:13px;
+}
+.field input[type="text"]:focus{border-color:var(--yellow);outline:none}
+.chip-row{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  background:var(--panel-2);border:2px solid var(--line);color:var(--text);
+  padding:6px 10px;font-family:var(--code);font-size:11px;transition:.15s;
+}
+.chip:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.chip.active{background:var(--yellow);border-color:#000;color:#231700;font-weight:700;box-shadow:3px 3px 0 #000}
+.preview{
+  margin-top:12px;background:#04010c;border:2px dashed var(--cyan-dark);padding:12px;
+  font-family:var(--code);font-size:12px;color:var(--lime);white-space:pre-wrap;word-break:break-word;
+}
+.preview .lab{color:var(--muted)}
+/* ============================================================
+   HP / REPETITION LAB
+   ============================================================ */
+.hp-lab{background:#0e0724;border:3px solid var(--line);padding:16px;margin-top:14px}
+.hp-bar{font-family:var(--code);font-size:14px;color:var(--lime);letter-spacing:.5px;margin:8px 0;word-break:break-all}
+.hp-bar .empty{color:#5b4a7a}
+input[type="range"]{width:100%;accent-color:var(--pink);height:26px;cursor:pointer}
+.fire{color:var(--orange);letter-spacing:2px;font-family:var(--code);font-size:13px;word-break:break-all}
+/* ============================================================
+   BUG DOCTOR
+   ============================================================ */
+.bug-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:900px){.bug-grid{grid-template-columns:1fr}}
+.bug-card{background:#0e0724;border:3px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px}
+.bug-card .bug-title{font-family:var(--pixel);font-size:7px;color:var(--red);line-height:1.7}
+.bug-card pre{margin:0;background:#04010c;border:2px solid var(--line-soft);padding:10px;font:12px/1.7 var(--code);color:#ffd6d6;overflow-x:auto}
+.bug-card .opts{display:grid;gap:6px;margin-top:auto}
+.bug-opt{text-align:left;background:var(--panel-2);border:2px solid var(--line);color:var(--text);padding:7px 9px;font-family:var(--code);font-size:11px;transition:.12s}
+.bug-opt:hover{border-color:var(--cyan)}
+.bug-opt.good{background:#0b3a12;border-color:var(--lime);color:#c8ffc0}
+.bug-opt.bad{background:#3a0f18;border-color:var(--red);color:#ffc9c9}
+.bug-opt:disabled{cursor:default}
+.bug-msg{font-size:.78rem;color:var(--muted);min-height:2.6em;line-height:1.4}
+/* ============================================================
+   ESCAPE TABLE / LETTER
+   ============================================================ */
+.escape-table{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+@media(max-width:600px){.escape-table{grid-template-columns:1fr}}
+.esc{display:flex;align-items:center;gap:9px;background:#0e0724;border:2px solid var(--line);padding:8px 10px;font-size:.82rem}
+.esc code{font-size:12px;color:var(--yellow);background:#000}
+.esc span{color:var(--muted)}
+.letter-paper{
+  background:#fff7e0;color:#2a1a05;border:3px solid #000;box-shadow:6px 6px 0 #000;
+  padding:18px;font-family:var(--code);font-size:12.5px;line-height:1.7;white-space:pre-wrap;
+  transform:rotate(-.6deg);margin-top:12px;
+}
+.letter-paper b{font-family:var(--display);font-size:1rem}
+/* ============================================================
+   BOSS
+   ============================================================ */
+.boss-wrap{
+  margin:40px 0 10px;background:
+    radial-gradient(500px 240px at 50% 0%,rgba(255,61,154,.2),transparent 70%),
+    linear-gradient(180deg,#1d0b36,#120722);
+  border:4px solid var(--pink-dark);box-shadow:10px 10px 0 #000;padding:24px;position:relative;overflow:hidden;
+}
+.boss-wrap::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,61,154,.04) 0 10px,transparent 10px 20px);pointer-events:none}
+.boss-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:relative;z-index:1}
+.boss-avatar{font-size:3rem;line-height:1;filter:drop-shadow(0 0 18px rgba(255,61,154,.5));animation:float 3s ease-in-out infinite}
+.boss-top h2{font-size:clamp(1.5rem,3vw,2.1rem);color:#fff}
+.boss-top p{margin:0;color:var(--muted);font-size:.88rem}
+.boss-hp{margin:16px 0 6px;position:relative;z-index:1}
+.boss-hp .labels{display:flex;justify-content:space-between;font-family:var(--pixel);font-size:8px;color:#ffd1e6;margin-bottom:6px;line-height:1.7}
+.boss-track{height:24px;background:#2a0a1a;border:3px solid #000;box-shadow:3px 3px 0 #000;overflow:hidden}
+.boss-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--pink),var(--red));transition:width .4s ease}
+.boss-fill.low{background:linear-gradient(90deg,#ffb703,#ff5d5d)}
+.boss-q{background:var(--panel);border:3px solid #000;padding:18px;margin-top:18px;position:relative;z-index:1}
+.boss-q .qtext{font-family:var(--display);font-size:1.12rem;font-weight:700;color:#fff;margin-bottom:10px}
+.boss-q pre{background:#04010c;border:2px solid var(--line);padding:12px;margin:0 0 12px;font:12.5px/1.7 var(--code);color:#d9d0f2;overflow-x:auto}
+.boss-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:600px){.boss-opts{grid-template-columns:1fr}}
+.boss-opt{background:var(--panel-2);border:2px solid var(--line);color:var(--text);padding:10px;font-family:var(--code);font-size:12px;text-align:left;transition:.12s}
+.boss-opt:hover{border-color:var(--pink);transform:translateY(-1px)}
+.boss-opt.correct{background:#0b3a12;border-color:var(--lime);color:#c8ffc0}
+.boss-opt.wrong{background:#3a0f18;border-color:var(--red);color:#ffc9c9}
+.boss-opt:disabled{cursor:default}
+.boss-msg{min-height:1.6em;font-size:.84rem;color:var(--muted);margin-top:10px}
+.victory{display:none;margin-top:18px;position:relative;z-index:1}
+.victory.show{display:block;animation:termPop .4s ease}
+.victory-banner{
+  background:#04010c;border:3px solid var(--yellow);padding:18px;text-align:center;
+  font-family:var(--code);color:var(--lime);white-space:pre-wrap;font-size:12px;line-height:1.5;overflow-x:auto;
+}
+/* ============================================================
+   FREE PLAY / FOOTER
+   ============================================================ */
+.free{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:22px}
+@media(max-width:820px){.free{grid-template-columns:1fr}}
+.free-card{background:var(--panel);border:3px solid #000;box-shadow:6px 6px 0 #000;padding:20px}
+.free-card h3{color:var(--yellow);font-size:1.15rem}
+.free-card ul{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:.9rem}
+.free-card li{margin:6px 0}
+.free-card code{font-size:11px}
+/* ============================================================
+   DRAG & DROP SPELL BUILDER
+   ============================================================ */
+.drag-game{margin-top:12px}
+.drop-line{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  background:#04010c;border:2px dashed var(--cyan-dark);padding:12px;min-height:60px;
+}
+.drop-slot{
+  min-width:64px;min-height:38px;padding:4px 8px;
+  border:2px dashed #3b2a63;display:flex;align-items:center;justify-content:center;
+  font-family:var(--code);font-size:12px;color:var(--muted);transition:.15s;
+}
+.drop-slot.over{border-color:var(--yellow);background:#1b0f38}
+.drop-slot.filled{border-style:solid;border-color:var(--cyan);background:#12082b;color:var(--text)}
+.drop-slot.good{border-color:var(--lime);box-shadow:0 0 0 2px #7cff6b33}
+.drop-slot.bad{border-color:var(--red)}
+.drag-chip{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.drag-chip.dragging{opacity:.4}
+.drag-chip.used{opacity:.3;pointer-events:none}
+.drop-slot .drag-chip{box-shadow:none;margin:0;padding:2px 6px}
+footer{border-top:3px solid var(--line-soft);margin-top:50px;padding:26px 0;position:relative;z-index:1}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.foot b{color:var(--yellow);font-family:var(--pixel);font-size:8px;line-height:1.8}
+/* ============================================================
+   TOAST + CONFETTI
+   ============================================================ */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
+.toast{
+  position:fixed;right:18px;bottom:18px;z-index:100;background:var(--panel);
+  border:3px solid var(--yellow);box-shadow:6px 6px 0 #000;padding:12px 16px;
+  font-family:var(--code);font-size:12px;color:var(--yellow);opacity:0;transform:translateY(20px);
+  transition:.25s;max-width:calc(100% - 36px);
+}
+.toast.show{opacity:1;transform:none}
+.toast b{color:var(--lime)}
+/* reduced motion */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .wizard,.boss-avatar{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#quests">Tới danh sách nhiệm vụ</a>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<header class="hud">
+  <div class="hud-in">
+    <a class="logo" href="#top" aria-label="String Quest - về đầu trang">
+      <span class="coin">★</span>
+      <b>STRING QUEST</b>
+    </a>
+    <div class="hud-xp" aria-label="Điểm kinh nghiệm">
+      <span class="lvl" id="lvlLabel">LV.1</span>
+      <div class="xp-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="XP"><div class="xp-fill" id="xpFill"></div></div>
+      <span class="xp-text" id="xpText">0 XP</span>
+      <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true" title="Bật / tắt âm thanh">🔊</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <div class="badge-row">
+        <span class="badge pink">🎮 GAME-BASED PYTHON</span>
+        <span class="badge">MODULE 1 · QUEST 2</span>
+        <span class="badge yellow">STRING</span>
+      </div>
+      <h1>STRING<br><span class="line2">QUEST</span></h1>
+      <p class="sub">Hôm nay con không “học bài”.<br>Con <em>tạo nhân vật</em>, mở <em>rương báu</em> và đánh <em>trùm</em> bằng code!</p>
+      <p class="desc">Mỗi nhiệm vụ chỉ cần <b>1–2 dòng code</b>. Gõ xong là thấy kết quả đẹp ngay trên màn hình. Không lý thuyết dài, không gõ nhiều — chỉ chơi và thắng.</p>
+      <div class="hero-actions">
+        <a class="btn-arcade" href="#quests">▶ PRESS START</a>
+        <a class="btn-arcade ghost" href="#cheat">📜 BẢNG BÍ KÍP</a>
+      </div>
+      <div class="hero-stats">
+        <div>THỜI LƯỢNG<b>120 PHÚT</b></div>
+        <div>NHÂN VẬT<b>KHẢI NGUYÊN</b></div>
+        <div>NHIỆM VỤ<b>6 QUEST + BOSS</b></div>
+        <div>PHẦN THƯỞNG<b>XP + HUY HIỆU</b></div>
+      </div>
+    </div>
+    <div class="hero-char">
+      <div class="char-card" aria-label="Thẻ nhân vật người chơi">
+        <div class="char-screen">
+          <div class="wizard" role="img" aria-label="Pháp sư nhí">🧙‍♂️</div>
+          <div class="char-name">PLAYER: KHAI NGUYEN</div>
+          <div class="char-tag">class: StringMage</div>
+          <div class="char-bars">
+            <div>HP <i></i></div>
+            <div>MP <i class="mana"></i></div>
+            <div>XP <i class="xpbar"></i></div>
+          </div>
+        </div>
+        <div class="speech">print(<b>"Hello!"</b>)<br>→ Hello!<br><span style="color:#6b5a90">Dễ chưa? Thử nào!</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+
+    <!-- BRIEFING -->
+    <section class="section" id="brief" style="padding-top:10px">
+      <div class="sec-head">
+        <span class="sec-kicker">📖 CÁCH CHƠI</span>
+        <h2>Ba bước. Không hơn. <span>Không kịp chán.</span></h2>
+        <p>Mỗi nhiệm vụ được thiết kế để con thắng thật nhanh: đọc một câu, gõ một hai dòng, nhìn kết quả nổ ra trên màn hình.</p>
+      </div>
+      <div class="brief">
+        <div class="brief-card"><span class="big">👀</span><div class="step">STEP 01</div><h3>Nhìn mẫu</h3><p>Mỗi quest có một đoạn code ngắn. Con chỉ cần đọc phần <b>màu xanh</b> — đó là “chữ” trong game.</p></div>
+        <div class="brief-card"><span class="big">⌨️</span><div class="step">STEP 02</div><h3>Gõ 1–2 dòng</h3><p>Mở file <code>string_game_quest.py</code>. Điền tên, con số hoặc một từ khóa. Không phải gõ cả bài.</p></div>
+        <div class="brief-card"><span class="big">🎁</span><div class="step">STEP 03</div><h3>Nhận thưởng</h3><p>Chạy code → thấy HP, rương báu, banner chiến thắng. Bấm “CHẠY THỬ” ở đây để xem trước kết quả.</p></div>
+      </div>
+      <nav class="qmap" aria-label="Bản đồ nhiệm vụ">
+        <a href="#q1">01 · ANH HÙNG</a>
+        <a href="#q2">02 · RƯƠNG BÁU</a>
+        <a href="#q3">03 · BÁC SĨ BUG</a>
+        <a href="#q4">04 · PHÉP THUẬT</a>
+        <a href="#q5">05 · LÁ THƯ</a>
+        <a href="#q6">06 · LÒ RÈN</a>
+        <a class="boss" href="#boss">☠ BOSS FIGHT</a>
+      </nav>
+    </section>
+
+    <!-- CHEAT SHEET -->
+    <section class="section" id="cheat">
+      <div class="sec-head">
+        <span class="sec-kicker">📜 INSTANT STRING CHEAT-SHEET</span>
+        <h2>Bảng bí kíp <span>5 từ khóa</span></h2>
+        <p>Bấm vào thẻ để lật. Mặt sau có ví dụ siêu ngắn — đúng thứ con cần khi quên.</p>
+      </div>
+      <div class="cheat-grid">
+        <button class="flip" type="button" aria-pressed="false" aria-label="String - lật thẻ">
+          <div class="flip-in">
+            <div class="flip-face"><span class="emoji">📜</span><span class="word">STRING</span><span class="vi">Một dòng chữ. Trong Python, chữ luôn nằm trong dấu nháy.</span><span class="tap">👆 bấm để lật</span></div>
+            <div class="flip-face flip-back"><span class="emoji">📜</span><span class="word">VÍ DỤ</span><div class="ex">"Hello"<br>'Xin chào'</div><span class="vi">Cả hai đều là string.</span></div>
+          </div>
+        </button>
+        <button class="flip" type="button" aria-pressed="false" aria-label="Quote - lật thẻ">
+          <div class="flip-in">
+            <div class="flip-face"><span class="emoji">🗨️</span><span class="word">QUOTE</span><span class="vi">Dấu nháy. Mở bằng nháy nào thì đóng bằng đúng nháy đó.</span><span class="tap">👆 bấm để lật</span></div>
+            <div class="flip-face flip-back"><span class="emoji">🗨️</span><span class="word">VÍ DỤ</span><div class="ex">"Hello" ✔<br>'Hello' ✔<br>"Hello' ✘</div><span class="vi">Lẫn nháy = lỗi ngay!</span></div>
+          </div>
+        </button>
+        <button class="flip" type="button" aria-pressed="false" aria-label="Escape character - lật thẻ">
+          <div class="flip-in">
+            <div class="flip-face"><span class="emoji">🪄</span><span class="word">ESCAPE</span><span class="vi">Phép thuật đổi ý nghĩa ký tự: <b>\n</b> xuống dòng, <b>\t</b> thụt lề.</span><span class="tap">👆 bấm để lật</span></div>
+            <div class="flip-face flip-back"><span class="emoji">🪄</span><span class="word">VÍ DỤ</span><div class="ex">"A\nB"<br>→ A<br>→ B</div><span class="vi">\n = new line.</span></div>
+          </div>
+        </button>
+        <button class="flip" type="button" aria-pressed="false" aria-label="Concatenate - lật thẻ">
+          <div class="flip-in">
+            <div class="flip-face"><span class="emoji">🔗</span><span class="word">CONCATENATE</span><span class="vi">Ghép hai chuỗi lại với nhau bằng dấu <b>+</b>.</span><span class="tap">👆 bấm để lật</span></div>
+            <div class="flip-face flip-back"><span class="emoji">🔗</span><span class="word">VÍ DỤ</span><div class="ex">"Fire" + "Sword"<br>→ FireSword</div><span class="vi">Tự thêm dấu cách nhé!</span></div>
+          </div>
+        </button>
+        <button class="flip" type="button" aria-pressed="false" aria-label="Repetition - lật thẻ">
+          <div class="flip-in">
+            <div class="flip-face"><span class="emoji">🔁</span><span class="word">REPETITION</span><span class="vi">Nhân chuỗi với một số để lặp lại nó.</span><span class="tap">👆 bấm để lật</span></div>
+            <div class="flip-face flip-back"><span class="emoji">🔁</span><span class="word">VÍ DỤ</span><div class="ex">"ha" * 3<br>→ hahaha</div><span class="vi">"#" * 10 = thanh máu!</span></div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- QUESTS -->
+    <div id="quests">
+
+      <!-- QUEST 1 -->
+      <article class="quest" id="q1" data-quest-card="q1">
+        <div class="quest-head">
+          <span class="qnum">QUEST 01</span>
+          <h3>Tạo anh hùng &amp; biệt danh</h3>
+          <span class="tag">+20 XP</span>
+        </div>
+        <div class="quest-body">
+          <div>
+            <p class="mission"><b>Nhiệm vụ:</b> đặt tên cho hiệp sĩ của con. Tên là <b>string</b> (chuỗi), nên phải nằm trong dấu nháy. Dùng nháy kép <code>"..."</code> hoặc nháy đơn <code>'...'</code> đều được — miễn là <b>mở và đóng cùng loại</b>.</p>
+            <div class="code-box">
+              <div class="code-top"><i></i><i></i><i></i><span>hero.py</span></div>
+<pre class="code"><span class="v">hero_name</span> = <span class="s">"Khai Nguyen"</span>
+<span class="v">hero_class</span> = <span class="s">'Dragon Knight'</span>
+
+<span class="f">print</span>(<span class="s">"Hero :"</span>, hero_name)
+<span class="f">print</span>(<span class="s">'Class:'</span>, hero_class)</pre>
+            </div>
+            <p class="small muted">👆 Thử đổi tên và class trong file Python. Chỉ 2 dòng thôi!</p>
+            <div class="run-row">
+              <button class="btn-arcade pink small run-btn" type="button" data-target="out1">▶ CHẠY THỬ</button>
+              <span class="hintline">bấm để xem kết quả</span>
+            </div>
+<pre class="terminal" id="out1" hidden>Hero : Khai Nguyen
+Class: Dragon Knight</pre>
+            <div class="quest-actions">
+              <button class="btn-arcade small complete-btn" type="button" data-quest="q1">✔ XONG NHIỆM VỤ</button>
+              <span class="note">Đổi tên của con trước khi bấm nhé!</span>
+            </div>
+          </div>
+          <div>
+            <div class="mini-game">
+              <div class="mg-title">🛠 MÁY TẠO ANH HÙNG</div>
+              <div class="field">
+                <label for="heroName">Tên anh hùng (gõ tên con)</label>
+                <input id="heroName" type="text" value="Khai Nguyen" maxlength="24" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="field">
+                <label>Chọn class</label>
+                <div class="chip-row" id="classChips" role="group" aria-label="Chọn class">
+                  <button class="chip active" type="button" data-class="Dragon Knight">🐉 Dragon Knight</button>
+                  <button class="chip" type="button" data-class="String Mage">🪄 String Mage</button>
+                  <button class="chip" type="button" data-class="Code Ninja">🥷 Code Ninja</button>
+                </div>
+              </div>
+              <div class="preview" id="heroPreview"><span class="lab"># kết quả sẽ hiện ở đây</span>
+Hero : Khai Nguyen
+Class: Dragon Knight</div>
+            </div>
+            <div class="escape-table" style="margin-top:12px">
+              <div class="esc"><code>"..."</code><span>nháy kép</span></div>
+              <div class="esc"><code>'...'</code><span>nháy đơn</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- QUEST 2 -->
+      <article class="quest" id="q2" data-quest-card="q2">
+        <div class="quest-head">
+          <span class="qnum">QUEST 02</span>
+          <h3>Rương báu ASCII Art bí ẩn</h3>
+          <span class="tag">+20 XP</span>
+        </div>
+        <div class="quest-body">
+          <div>
+            <p class="mission"><b>Nhiệm vụ:</b> vẽ một rương kho báu bằng chữ. Dùng <b>ba dấu nháy</b> <code>"""..."""</code> để tạo một chuỗi nhiều dòng — Python sẽ giữ nguyên mọi dấu cách và xuống dòng.</p>
+            <div class="code-box">
+              <div class="code-top"><i></i><i></i><i></i><span>treasure.py</span></div>
+<pre class="code"><span class="v">treasure</span> = <span class="s">"""
++==============================+
+|  __________________________  |
+| /                          \ |
+||      1000 GOLD COINS       ||
+| \__________________________/ |
++==============================+
+"""</span>
+<span class="f">print</span>(treasure)</pre>
+            </div>
+            <div class="run-row">
+              <button class="btn-arcade pink small run-btn" type="button" data-target="out2">▶ MỞ RƯƠNG</button>
+              <span class="hintline">coi chừng vàng rơi ra!</span>
+            </div>
+<pre class="terminal" id="out2" hidden>+==============================+
+|  __________________________  |
+| /                          \ |
+||      1000 GOLD COINS       ||
+| \__________________________/ |
++==============================+</pre>
+            <div class="quest-actions">
+              <button class="btn-arcade small complete-btn" type="button" data-quest="q2">✔ XONG NHIỆM VỤ</button>
+              <span class="note">Thử đổi “1000 GOLD COINS” thành tên con.</span>
+            </div>
+          </div>
+          <div>
+            <div class="mini-game">
+              <div class="mg-title">⚔ BONUS: THANH KIẾM THẦN</div>
+<pre class="code" style="border:2px solid var(--line);background:#04010c">        /\
+       /  \
+      /    \
+     /      \
+    |  SWORD |
+     \      /
+      \    /
+       \  /
+        \/
+   ~ THE EXCALIBUR ~</pre>
+              <p class="small muted" style="margin-bottom:0">Ba dấu nháy giữ nguyên <b>mọi thứ</b> bên trong: dấu cách, dấu gạch chéo, cả hình vẽ. Đây là cách game xưa vẽ đồ họa bằng chữ!</p>
+            </div>
+            <div class="escape-table" style="margin-top:12px">
+              <div class="esc"><code>"""</code><span>mở nhiều dòng</span></div>
+              <div class="esc"><code>"""</code><span>đóng nhiều dòng</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- QUEST 3 -->
+      <article class="quest" id="q3" data-quest-card="q3">
+        <div class="quest-head">
+          <span class="qnum">QUEST 03</span>
+          <h3>Bác sĩ chuỗi: chữa lỗi dấu nháy</h3>
+          <span class="tag">+20 XP</span>
+        </div>
+        <div class="quest-body">
+          <div>
+            <p class="mission"><b>Nhiệm vụ:</b> ba con bug đang phá code. Chọn cách sửa đúng cho mỗi con. Khi sai, đừng lo — thử lại miễn phí. Đây là lỗi <b>phổ biến nhất</b> của người mới học string.</p>
+            <div class="escape-table">
+              <div class="esc"><code>SyntaxError</code><span>code sai ngữ pháp</span></div>
+              <div class="esc"><code>unterminated</code><span>chưa đóng chuỗi</span></div>
+            </div>
+            <div class="run-row">
+              <button class="btn-arcade cyan small" type="button" data-scroll="#q4">TIẾP TỤC ➜</button>
+            </div>
+            <div class="quest-actions">
+              <button class="btn-arcade small complete-btn" type="button" data-quest="q3">✔ XONG NHIỆM VỤ</button>
+              <span class="note">Sửa đúng cả 3 bug để nhận thêm XP.</span>
+            </div>
+          </div>
+          <div>
+            <div class="mini-game">
+              <div class="mg-title">🩺 PHÒNG KHÁM CODE</div>
+              <div class="bug-grid" style="grid-template-columns:1fr">
+                <div class="bug-card" data-bug="a">
+                  <div class="bug-title">BUG #1 · THIẾU NHÁY ĐÓNG</div>
+<pre>print("Hello)</pre>
+                  <div class="opts">
+                    <button class="bug-opt" type="button" data-correct="1">A. print("Hello")</button>
+                    <button class="bug-opt" type="button" data-correct="0">B. print(Hello)</button>
+                    <button class="bug-opt" type="button" data-correct="0">C. print("Hello" * 2)</button>
+                  </div>
+                  <div class="bug-msg" aria-live="polite"></div>
+                </div>
+                <div class="bug-card" data-bug="b">
+                  <div class="bug-title">BUG #2 · LẪN DẤU NHÁY</div>
+<pre>print('It's magic')</pre>
+                  <div class="opts">
+                    <button class="bug-opt" type="button" data-correct="1">A. print("It's magic")</button>
+                    <button class="bug-opt" type="button" data-correct="0">B. print('Its magic')</button>
+                    <button class="bug-opt" type="button" data-correct="0">C. print(It's magic)</button>
+                  </div>
+                  <div class="bug-msg" aria-live="polite"></div>
+                </div>
+                <div class="bug-card" data-bug="c">
+                  <div class="bug-title">BUG #3 · DÒNG NÀO ĐÚNG?</div>
+<pre>Chọn dòng KHÔNG lỗi:</pre>
+                  <div class="opts">
+                    <button class="bug-opt" type="button" data-correct="0">A. print("Hello')</button>
+                    <button class="bug-opt" type="button" data-correct="0">B. print('Hello")</button>
+                    <button class="bug-opt" type="button" data-correct="1">C. print("Hello")</button>
+                  </div>
+                  <div class="bug-msg" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- QUEST 4 -->
+      <article class="quest" id="q4" data-quest-card="q4">
+        <div class="quest-head">
+          <span class="qnum">QUEST 04</span>
+          <h3>Máy tạo hiệu ứng phép thuật</h3>
+          <span class="tag">+20 XP</span>
+        </div>
+        <div class="quest-body">
+          <div>
+            <p class="mission"><b>Nhiệm vụ:</b> dùng phép nhân chuỗi <code>*</code> để vẽ thanh máu và viền lửa. <code>"#" * 7</code> nghĩa là lặp ký tự <code>#</code> bảy lần. Đây là cách game thật vẽ HP bar!</p>
+            <div class="code-box">
+              <div class="code-top"><i></i><i></i><i></i><span>spell.py</span></div>
+<pre class="code"><span class="v">hp</span> = <span class="n">7</span>
+<span class="v">max_hp</span> = <span class="n">10</span>
+
+<span class="v">bar</span> = <span class="s">"#"</span> * hp + <span class="s">"-"</span> * (max_hp - hp)
+<span class="f">print</span>(<span class="s">"HP: ["</span> + bar + <span class="s">"] "</span> + <span class="f">str</span>(hp) + <span class="s">"/"</span> + <span class="f">str</span>(max_hp))
+<span class="f">print</span>(<span class="s">"~"</span> * <span class="n">26</span>)
+<span class="f">print</span>(<span class="s">"FIREBALL"</span> + <span class="s">"!"</span> * <span class="n">5</span>)</pre>
+            </div>
+            <div class="run-row">
+              <button class="btn-arcade pink small run-btn" type="button" data-target="out4">▶ NIỆM PHÉP</button>
+              <span class="hintline">chỉnh HP bên phải rồi bấm lại</span>
+            </div>
+<pre class="terminal" id="out4" hidden>HP: [#######---] 7/10
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+FIREBALL!!!!!</pre>
+            <div class="quest-actions">
+              <button class="btn-arcade small complete-btn" type="button" data-quest="q4">✔ XONG NHIỆM VỤ</button>
+              <span class="note">Thử đổi 7 thành 3, rồi 10.</span>
+            </div>
+          </div>
+          <div>
+            <div class="hp-lab">
+              <div class="mg-title">❤️ MÁY TẠO THANH MÁU</div>
+              <label for="hpRange" style="font-size:.82rem;color:var(--muted)">Kéo để đổi HP: <b id="hpValue" style="color:var(--yellow)">7</b> / 10</label>
+              <input id="hpRange" type="range" min="0" max="10" value="7" step="1">
+              <div class="hp-bar" id="hpBar"><span class="hl">HP: [</span>#######<span class="dim">---</span><span class="hl">] 7/10</span></div>
+              <div class="fire" id="fireLine">~~~~~~~~~~~~~~~~~~~~~~~~~~</div>
+              <p class="small muted" style="margin-bottom:0">Mẹo: <code>"#" * 0</code> là chuỗi rỗng — HP về 0 thì thanh máu biến mất!</p>
+            </div>
+            <div class="escape-table" style="margin-top:12px">
+              <div class="esc"><code>"ha" * 3</code><span>hahaha</span></div>
+              <div class="esc"><code>3 * "ha"</code><span>hahaha (đảo cũng được)</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- QUEST 5 -->
+      <article class="quest" id="q5" data-quest-card="q5">
+        <div class="quest-head">
+          <span class="qnum">QUEST 05</span>
+          <h3>Thư gửi từ Vương Quốc</h3>
+          <span class="tag">+20 XP</span>
+        </div>
+        <div class="quest-body">
+          <div>
+            <p class="mission"><b>Nhiệm vụ:</b> viết một lá thư nhiều dòng bằng <b>escape character</b>. <code>\n</code> = xuống dòng, <code>\t</code> = thụt vào một tab. Chỉ một chuỗi thôi mà in ra cả lá thư!</p>
+            <div class="code-box">
+              <div class="code-top"><i></i><i></i><i></i><span>letter.py</span></div>
+<pre class="code"><span class="v">letter</span> = <span class="s">"Dear Hero,\n\tThe dragon is near!\n\tPlease come fast.\n\n\t-- The King"</span>
+<span class="f">print</span>(letter)</pre>
+            </div>
+            <div class="run-row">
+              <button class="btn-arcade pink small run-btn" type="button" data-target="out5">▶ MỞ LÁ THƯ</button>
+              <span class="hintline">nhìn dấu \n hoạt động</span>
+            </div>
+<pre class="terminal" id="out5" hidden>Dear Hero,
+	The dragon is near!
+	Please come fast.
+
+	-- The King</pre>
+            <div class="quest-actions">
+              <button class="btn-arcade small complete-btn" type="button" data-quest="q5">✔ XONG NHIỆM VỤ</button>
+              <span class="note">Đổi “The King” thành tên con.</span>
+            </div>
+          </div>
+          <div>
+            <div class="letter-paper" aria-label="Lá thư đã được định dạng">        <b>📜 A LETTER FROM THE KINGDOM</b>
+
+Dear Hero,
+	The dragon is near!
+	Please come fast.
+
+	-- The King</div>
+            <div class="escape-table">
+              <div class="esc"><code>\n</code><span>xuống dòng (new line)</span></div>
+              <div class="esc"><code>\t</code><span>thụt lề (tab)</span></div>
+              <div class="esc"><code>\"</code><span>in ra dấu “ ” bên trong “ ”</span></div>
+              <div class="esc"><code>\'</code><span>in ra dấu ‘ ’ bên trong ‘ ’</span></div>
+            </div>
+            <div class="mini-game" style="margin-top:12px">
+              <div class="mg-title">🪄 GIẢI MÃ PHÉP THUẬT</div>
+              <div class="preview">"A\tB\nC"&nbsp; → &nbsp;A&nbsp;&nbsp;&nbsp;&nbsp;B
+C</div>
+              <p class="small muted" style="margin:8px 0 0">Tab tạo khoảng trống. New line đẩy chữ xuống dòng. Kết hợp cả hai để căn lá thư đẹp như game!</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- QUEST 6 -->
+      <article class="quest" id="q6" data-quest-card="q6">
+        <div class="quest-head">
+          <span class="qnum">QUEST 06</span>
+          <h3>Lò rèn vũ khí: ghép chuỗi</h3>
+          <span class="tag">+20 XP</span>
+        </div>
+        <div class="quest-body">
+          <div>
+            <p class="mission"><b>Nhiệm vụ:</b> ghép tên vũ khí bằng <b>concatenation</b> — dấu <code>+</code> nối các chuỗi. Nhớ tự thêm dấu cách <code>" "</code>, vì Python không tự thêm đâu!</p>
+            <div class="code-box">
+              <div class="code-top"><i></i><i></i><i></i><span>forge.py</span></div>
+<pre class="code"><span class="v">power</span> = <span class="s">"Flame"</span>
+<span class="v">weapon</span> = <span class="s">"Sword"</span>
+<span class="v">title</span> = <span class="s">"the Brave"</span>
+
+<span class="v">full_name</span> = power + <span class="s">" "</span> + weapon + <span class="s">" of "</span> + title
+<span class="f">print</span>(<span class="s">"⚔ "</span> + full_name + <span class="s">" ⚔"</span>)</pre>
+            </div>
+            <div class="run-row">
+              <button class="btn-arcade pink small run-btn" type="button" data-target="out6">▶ RÈN VŨ KHÍ</button>
+              <span class="hintline">chọn nguyên liệu bên phải</span>
+            </div>
+<pre class="terminal" id="out6" hidden>⚔ Flame Sword of the Brave ⚔</pre>
+            <div class="quest-actions">
+              <button class="btn-arcade small complete-btn" type="button" data-quest="q6">✔ XONG NHIỆM VỤ</button>
+              <span class="note">Thử ghép tên của con vào title.</span>
+            </div>
+          </div>
+          <div>
+            <div class="mini-game">
+              <div class="mg-title">🔥 LÒ RÈN: CHỌN NGUYÊN LIỆU</div>
+              <div class="field">
+                <label>Power</label>
+                <div class="chip-row" id="powerChips" role="group" aria-label="Chọn sức mạnh">
+                  <button class="chip active" type="button" data-val="Flame">🔥 Flame</button>
+                  <button class="chip" type="button" data-val="Ice">❄️ Ice</button>
+                  <button class="chip" type="button" data-val="Thunder">⚡ Thunder</button>
+                  <button class="chip" type="button" data-val="Shadow">🌑 Shadow</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>Weapon</label>
+                <div class="chip-row" id="weaponChips" role="group" aria-label="Chọn vũ khí">
+                  <button class="chip active" type="button" data-val="Sword">⚔️ Sword</button>
+                  <button class="chip" type="button" data-val="Axe">🪓 Axe</button>
+                  <button class="chip" type="button" data-val="Bow">🏹 Bow</button>
+                  <button class="chip" type="button" data-val="Staff">🪄 Staff</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>Title</label>
+                <div class="chip-row" id="titleChips" role="group" aria-label="Chọn danh hiệu">
+                  <button class="chip active" type="button" data-val="the Brave">the Brave</button>
+                  <button class="chip" type="button" data-val="the Swift">the Swift</button>
+                  <button class="chip" type="button" data-val="the Wise">the Wise</button>
+                  <button class="chip" type="button" data-val="the Unstoppable">the Unstoppable</button>
+                </div>
+              </div>
+              <div class="preview" id="forgePreview"><span class="lab"># kết quả:</span>
+⚔ Flame Sword of the Brave ⚔</div>
+              <button class="btn-arcade cyan small" id="forgeRandom" type="button" style="margin-top:10px">🎲 NGẪU NHIÊN</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BOSS -->
+      <section class="boss-wrap" id="boss">
+        <div class="boss-top">
+          <div class="boss-avatar" role="img" aria-label="Trùm rồng lỗi cú pháp">🐉</div>
+          <div>
+            <span class="sec-kicker" style="margin-bottom:6px">☠ FINAL BOSS</span>
+            <h2>NULL DRAGON · Kẻ Nuốt Dấu Nháy</h2>
+            <p>Nó đã nuốt mất các dấu nháy trong vương quốc. Trả lời đúng 4 câu để tung 4 đòn, hạ gục nó!</p>
+          </div>
+        </div>
+        <div class="boss-hp">
+          <div class="labels"><span>BOSS HP</span><span id="bossHpText">100 / 100</span></div>
+          <div class="boss-track"><div class="boss-fill" id="bossFill"></div></div>
+        </div>
+        <div class="boss-q" id="bossQ">
+          <div class="qtext" id="bossQuestion">Đang tải câu hỏi…</div>
+          <pre id="bossCode" hidden></pre>
+          <div class="boss-opts" id="bossOpts"></div>
+          <div class="boss-msg" id="bossMsg" role="status" aria-live="polite"></div>
+        </div>
+        <div class="victory" id="victory">
+          <div class="victory-banner" id="victoryBanner"></div>
+          <div style="text-align:center;margin-top:14px">
+            <button class="btn-arcade small" id="bossReset" type="button">↺ ĐÁNH LẠI</button>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /quests -->
+
+    <!-- FREE PLAY -->
+    <section class="section" id="free">
+      <div class="sec-head">
+        <span class="sec-kicker">🏆 FREE PLAY</span>
+        <h2>Con đã là <span>String Mage</span>!</h2>
+        <p>Đây là những thử thách tự do để chơi tiếp ở nhà. Không có đáp án đúng duy nhất — cứ sáng tạo.</p>
+      </div>
+      <div class="free">
+        <div class="free-card">
+          <h3>🎨 Thử sức thêm</h3>
+          <ul>
+            <li>Tạo <b>banner chiến thắng</b> của riêng con bằng <code>"=" * 40</code>.</li>
+            <li>Vẽ một <b>con rồng</b> hoặc <b>ly nước</b> bằng ASCII art trong <code>"""</code>.</li>
+            <li>Làm <b>thẻ nhân vật</b> có tên, class, HP và MP.</li>
+            <li>Viết <b>thiệp mời sinh nhật</b> dùng <code>\n</code> và <code>\t</code>.</li>
+          </ul>
+        </div>
+        <div class="free-card">
+          <h3>📌 Nhớ 4 điều này</h3>
+          <ul>
+            <li>String luôn nằm trong dấu nháy.</li>
+            <li>Mở và đóng phải <b>cùng loại</b> nháy.</li>
+            <li><code>+</code> để ghép, <code>*</code> để lặp.</li>
+            <li>Ba dấu nháy <code>"""</code> cho nhiều dòng.</li>
+          </ul>
+          <p class="small muted" style="margin-top:12px">Mở file <code>string_game_quest.py</code> và chơi lại 5 level bất cứ lúc nào.</p>
+        </div>
+        <div class="free-card" style="grid-column:1/-1">
+          <h3>🧩 BONUS: Xếp câu thần chú (kéo hoặc bấm)</h3>
+          <p class="small muted">Kéo các mảnh vào ô trống — hoặc bấm vào mảnh — để tạo lệnh in ra <b>Hello Hero</b>. Bấm vào mảnh đã đặt để lấy lại.</p>
+          <div class="drag-game">
+            <div class="drop-line" id="dropLine" aria-label="Ô ghép lệnh Python"></div>
+            <div class="chip-row" id="dragPool" style="margin-top:12px"></div>
+            <div class="run-row" style="margin-top:12px">
+              <button class="btn-arcade pink small" id="checkSpell" type="button">✔ KIỂM TRA</button>
+              <button class="btn-arcade cyan small" id="resetSpell" type="button">↺ RESET</button>
+              <span class="hintline" id="spellHint">7 mảnh · 1 lệnh đúng</span>
+            </div>
+            <div class="preview" id="spellPreview"><span class="lab"># kết quả sẽ hiện ở đây</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>DIGIUNI ACADEMY</b> · Python Game-based · Module 1 Lesson 2</div>
+    <div>String Quest · Làm bằng ❤️ cho Khải Nguyên và cả lớp ZTHPYA26.37.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ==========================================================
+     SOUND (Web Audio API) - tiny arcade blips
+     ========================================================== */
+  var soundOn = true;
+  var actx = null;
+  var soundBtn = document.getElementById("soundBtn");
+
+  function initAudio() {
+    if (!soundOn) return;
+    try {
+      if (!actx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        actx = new AC();
+      }
+      if (actx.state === "suspended") actx.resume();
+    } catch (e) { actx = null; }
+  }
+
+  function blip(freq, dur, type, vol) {
+    if (!soundOn) return;
+    initAudio();
+    if (!actx) return;
+    try {
+      var osc = actx.createOscillator();
+      var gain = actx.createGain();
+      osc.type = type || "square";
+      osc.frequency.value = freq || 620;
+      gain.gain.setValueAtTime(vol || 0.05, actx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + (dur || 0.07));
+      osc.connect(gain);
+      gain.connect(actx.destination);
+      osc.start();
+      osc.stop(actx.currentTime + (dur || 0.07));
+    } catch (e) { /* audio is a bonus, never a blocker */ }
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("button") : null;
+    if (btn && btn !== soundBtn) blip(680, 0.05, "square", 0.04);
+  }, true);
+
+  if (soundBtn) {
+    soundBtn.addEventListener("click", function () {
+      soundOn = !soundOn;
+      soundBtn.textContent = soundOn ? "🔊" : "🔇";
+      soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+      if (soundOn) blip(880, 0.08, "square", 0.05);
+    });
+  }
+
+  /* ==========================================================
+     XP, LEVELS & TOASTS
+     ========================================================== */
+  var xp = 0;
+  var xpFill = document.getElementById("xpFill");
+  var xpText = document.getElementById("xpText");
+  var lvlLabel = document.getElementById("lvlLabel");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+
+  function showToast(html) {
+    if (!toastEl) return;
+    toastEl.innerHTML = html;
+    toastEl.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2600);
+  }
+
+  function updateXPBar() {
+    var level = 1 + Math.floor(xp / 100);
+    var inLevel = xp % 100;
+    if (xpFill) {
+      xpFill.style.width = inLevel + "%";
+      var track = xpFill.parentElement;
+      if (track) track.setAttribute("aria-valuenow", String(inLevel));
+    }
+    if (xpText) xpText.textContent = xp + " XP";
+    if (lvlLabel) lvlLabel.textContent = "LV." + level;
+  }
+
+  function levelUp(level) {
+    showToast("⭐ <b>LEVEL UP!</b> Bạn đạt LV." + level + " — quá đỉnh!");
+    blip(660, 0.08, "square", 0.06);
+    setTimeout(function () { blip(880, 0.09, "square", 0.06); }, 110);
+    setTimeout(function () { blip(1180, 0.12, "square", 0.06); }, 230);
+    burst(90);
+  }
+
+  function addXP(amount, label) {
+    var before = 1 + Math.floor(xp / 100);
+    xp += amount;
+    updateXPBar();
+    showToast("+" + amount + " XP <b>" + (label || "") + "</b>");
+    var after = 1 + Math.floor(xp / 100);
+    if (after > before) levelUp(after);
+  }
+
+  /* ==========================================================
+     CONFETTI
+     ========================================================== */
+  var canvas = document.getElementById("confetti");
+  var ctx = canvas ? canvas.getContext("2d") : null;
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  var particles = [];
+  var rafId = null;
+  var COLORS = ["#ff3d9a", "#ffd93d", "#22d3ee", "#7cff6b", "#a78bfa", "#ff9f43"];
+
+  function sizeCanvas() {
+    if (!canvas) return;
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
+    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function burst(count) {
+    if (!canvas || !ctx) return;
+    var n = count || 70;
+    for (var i = 0; i < n; i++) {
+      particles.push({
+        x: window.innerWidth / 2 + (Math.random() - 0.5) * 160,
+        y: window.innerHeight * 0.32,
+        vx: (Math.random() - 0.5) * 11,
+        vy: Math.random() * -11 - 2,
+        size: 5 + Math.random() * 7,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.3,
+        life: 80 + Math.random() * 50
+      });
+    }
+    if (!rafId) rafId = requestAnimationFrame(frame);
+  }
+
+  function frame() {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (var i = particles.length - 1; i >= 0; i--) {
+      var p = particles[i];
+      p.vy += 0.22;
+      p.vx *= 0.995;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      p.life--;
+      if (p.life <= 0 || p.y > window.innerHeight + 60) {
+        particles.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.62);
+      ctx.restore();
+    }
+    if (particles.length) {
+      rafId = requestAnimationFrame(frame);
+    } else {
+      rafId = null;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    }
+  }
+
+  window.addEventListener("resize", sizeCanvas);
+  sizeCanvas();
+  updateXPBar();
+
+  /* ==========================================================
+     FLIP CHEAT-SHEET
+     ========================================================== */
+  document.querySelectorAll(".flip").forEach(function (card) {
+    card.addEventListener("click", function () {
+      var on = card.getAttribute("aria-pressed") === "true";
+      card.setAttribute("aria-pressed", on ? "false" : "true");
+      blip(on ? 420 : 760, 0.06, "square", 0.04);
+    });
+  });
+
+  /* ==========================================================
+     "RUN" BUTTONS - reveal terminal output
+     ========================================================== */
+  document.querySelectorAll(".run-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = document.getElementById(btn.getAttribute("data-target"));
+      if (!target) return;
+      target.hidden = false;
+      target.classList.remove("pop");
+      void target.offsetWidth;
+      target.classList.add("pop");
+      blip(920, 0.09, "square", 0.055);
+      if (!btn.dataset.rewarded) {
+        btn.dataset.rewarded = "1";
+        addXP(5, "Xem kết quả!");
+      }
+    });
+  });
+
+  /* ==========================================================
+     QUEST COMPLETION
+     ========================================================== */
+  var completed = {};
+  var totalQuests = 6;
+
+  document.querySelectorAll(".complete-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-quest");
+      if (!id || completed[id]) return;
+      completed[id] = true;
+      var card = document.querySelector('[data-quest-card="' + id + '"]');
+      if (card) card.classList.add("done");
+      btn.disabled = true;
+      btn.textContent = "✔ ĐÃ HOÀN THÀNH";
+      addXP(20, "Nhiệm vụ hoàn thành!");
+      burst(60);
+      if (Object.keys(completed).length === totalQuests) {
+        setTimeout(function () {
+          addXP(30, "HOÀN THÀNH TẤT CẢ QUEST!");
+          burst(140);
+          showToast("🏆 <b>ALL QUESTS CLEAR!</b> Bạn là String Mage thật sự!");
+        }, 700);
+      }
+    });
+  });
+
+  /* ==========================================================
+     QUEST 1 - HERO MAKER
+     ========================================================== */
+  var heroName = document.getElementById("heroName");
+  var heroPreview = document.getElementById("heroPreview");
+  var classChips = document.getElementById("classChips");
+  var heroClass = "Dragon Knight";
+
+  function renderHero() {
+    if (!heroPreview) return;
+    var name = heroName && heroName.value.trim() ? heroName.value.trim() : "???";
+    heroPreview.textContent = "Hero : " + name + "\nClass: " + heroClass;
+  }
+
+  if (heroName) heroName.addEventListener("input", renderHero);
+  if (classChips) {
+    classChips.addEventListener("click", function (e) {
+      var chip = e.target.closest(".chip");
+      if (!chip) return;
+      classChips.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("active"); });
+      chip.classList.add("active");
+      heroClass = chip.getAttribute("data-class");
+      renderHero();
+      blip(760, 0.06, "square", 0.045);
+    });
+  }
+  renderHero();
+
+  /* ==========================================================
+     QUEST 3 - BUG DOCTOR
+     ========================================================== */
+  var bugExplanations = {
+    a: "Thiếu dấu nháy đóng! Python báo: SyntaxError: unterminated string literal. Chỉ cần thêm \" vào cuối.",
+    b: "Dấu nháy đơn bên trong đã đóng chuỗi sớm. Dùng nháy kép bên ngoài: \"It's magic\".",
+    c: "Hai dấu nháy phải CÙNG LOẠI. \"Hello\" hợp lệ; \"Hello' và 'Hello\" đều lỗi."
+  };
+  var solvedBugs = 0;
+
+  document.querySelectorAll(".bug-card").forEach(function (card) {
+    var key = card.getAttribute("data-bug");
+    var msg = card.querySelector(".bug-msg");
+    var opts = Array.prototype.slice.call(card.querySelectorAll(".bug-opt"));
+    opts.forEach(function (opt) {
+      opt.addEventListener("click", function () {
+        if (card.dataset.solved) return;
+        if (opt.getAttribute("data-correct") === "1") {
+          card.dataset.solved = "1";
+          opt.classList.add("good");
+          opts.forEach(function (o) { o.disabled = true; });
+          if (msg) msg.textContent = "✅ " + bugExplanations[key];
+          addXP(10, "Bug đã được chữa!");
+          solvedBugs++;
+          if (solvedBugs === 3) {
+            setTimeout(function () {
+              addXP(10, "Bác sĩ chuỗi giỏi!");
+              burst(80);
+            }, 500);
+          }
+        } else {
+          opt.classList.add("bad");
+          opt.disabled = true;
+          if (msg) msg.textContent = "❌ Chưa đúng — bug vẫn còn. Thử đáp án khác!";
+          blip(180, 0.11, "sawtooth", 0.05);
+        }
+      });
+    });
+  });
+
+  /* ==========================================================
+     QUEST 4 - HP BAR LAB
+     ========================================================== */
+  var hpRange = document.getElementById("hpRange");
+  var hpValue = document.getElementById("hpValue");
+  var hpBar = document.getElementById("hpBar");
+  var fireLine = document.getElementById("fireLine");
+
+  function renderHP() {
+    if (!hpRange || !hpBar) return;
+    var hp = parseInt(hpRange.value, 10) || 0;
+    var maxHp = 10;
+    if (hpValue) hpValue.textContent = String(hp);
+    var filled = "#".repeat(Math.max(0, hp));
+    var empty = "-".repeat(Math.max(0, maxHp - hp));
+    hpBar.innerHTML = '<span class="hl">HP: [</span>' + filled +
+      '<span class="empty">' + empty + '</span>' +
+      '<span class="hl">] ' + hp + "/" + maxHp + '</span>';
+    if (fireLine) fireLine.textContent = "~".repeat(26) + (hp === 0 ? "  (KO)" : "");
+  }
+  if (hpRange) {
+    hpRange.addEventListener("input", function () {
+      renderHP();
+      blip(520 + parseInt(hpRange.value, 10) * 30, 0.04, "square", 0.03);
+    });
+  }
+  renderHP();
+
+  /* ==========================================================
+     QUEST 6 - WEAPON FORGE
+     ========================================================== */
+  var forge = { power: "Flame", weapon: "Sword", title: "the Brave" };
+  var forgePreview = document.getElementById("forgePreview");
+
+  function renderForge() {
+    if (!forgePreview) return;
+    forgePreview.textContent = "⚔ " + forge.power + " " + forge.weapon + " of " + forge.title + " ⚔";
+  }
+
+  function bindChips(containerId, key) {
+    var box = document.getElementById(containerId);
+    if (!box) return;
+    box.addEventListener("click", function (e) {
+      var chip = e.target.closest(".chip");
+      if (!chip) return;
+      box.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("active"); });
+      chip.classList.add("active");
+      forge[key] = chip.getAttribute("data-val");
+      renderForge();
+      blip(700, 0.06, "square", 0.045);
+    });
+  }
+  bindChips("powerChips", "power");
+  bindChips("weaponChips", "weapon");
+  bindChips("titleChips", "title");
+  renderForge();
+
+  var forgeRandom = document.getElementById("forgeRandom");
+  if (forgeRandom) {
+    forgeRandom.addEventListener("click", function () {
+      var powers = ["Flame", "Ice", "Thunder", "Shadow"];
+      var weapons = ["Sword", "Axe", "Bow", "Staff"];
+      var titles = ["the Brave", "the Swift", "the Wise", "the Unstoppable"];
+      forge = {
+        power: powers[Math.floor(Math.random() * powers.length)],
+        weapon: weapons[Math.floor(Math.random() * weapons.length)],
+        title: titles[Math.floor(Math.random() * titles.length)]
+      };
+      ["powerChips", "weaponChips", "titleChips"].forEach(function (id) {
+        var box = document.getElementById(id);
+        if (!box) return;
+        box.querySelectorAll(".chip").forEach(function (c) {
+          var val = c.getAttribute("data-val");
+          c.classList.toggle("active",
+            (id === "powerChips" && val === forge.power) ||
+            (id === "weaponChips" && val === forge.weapon) ||
+            (id === "titleChips" && val === forge.title));
+        });
+      });
+      renderForge();
+      blip(980, 0.1, "square", 0.05);
+    });
+  }
+
+  /* ==========================================================
+     SCROLL BUTTONS
+     ========================================================== */
+  document.querySelectorAll("[data-scroll]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = document.querySelector(btn.getAttribute("data-scroll"));
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  /* ==========================================================
+     FINAL BOSS QUIZ
+     ========================================================== */
+  var bossQuestions = [
+    {
+      q: 'Làm sao lặp chuỗi "ha" 3 lần?',
+      code: 'print("ha" ??? 3)',
+      opts: ['"ha" * 3', '"ha" + 3', '3 + "ha"'],
+      answer: 0,
+      ok: '"ha" * 3 → hahaha. Phép nhân lặp chuỗi!'
+    },
+    {
+      q: "Cách nào tạo chuỗi nhiều dòng?",
+      code: 'banner = ???\n  +=====+\n  | WIN |\n  +=====+\n???',
+      opts: ['Ba dấu nháy """..."""', 'Dấu cộng +', 'Dấu chấm phẩy ;'],
+      answer: 0,
+      ok: 'Ba dấu nháy """ giữ nguyên mọi dòng và dấu cách.'
+    },
+    {
+      q: 'Kết quả của "Fire" + "Sword" là gì?',
+      code: 'print("Fire" + "Sword")',
+      opts: ['Fire Sword', 'FireSword', 'Lỗi vì thiếu dấu cách'],
+      answer: 1,
+      ok: 'FireSword — dấu + nối liền, không tự thêm dấu cách!'
+    },
+    {
+      q: "Dòng nào là string hợp lệ?",
+      code: 'A. "Dragon"   B. \'Dragon"   C. Dragon',
+      opts: ['A. "Dragon"', "B. 'Dragon\"", "C. Dragon"],
+      answer: 0,
+      ok: 'A đúng: mở và đóng cùng nháy kép. B lẫn nháy, C thiếu nháy.'
+    }
+  ];
+
+  var bossIndex = 0;
+  var bossHP = 100;
+  var bossLocked = false;
+  var bossQuestion = document.getElementById("bossQuestion");
+  var bossCode = document.getElementById("bossCode");
+  var bossOpts = document.getElementById("bossOpts");
+  var bossMsg = document.getElementById("bossMsg");
+  var bossFill = document.getElementById("bossFill");
+  var bossHpText = document.getElementById("bossHpText");
+  var bossQBox = document.getElementById("bossQ");
+  var victory = document.getElementById("victory");
+  var victoryBanner = document.getElementById("victoryBanner");
+  var bossReset = document.getElementById("bossReset");
+
+  function updateBossHP() {
+    if (bossFill) {
+      bossFill.style.width = bossHP + "%";
+      bossFill.classList.toggle("low", bossHP <= 50);
+    }
+    if (bossHpText) bossHpText.textContent = bossHP + " / 100";
+  }
+
+  function renderBoss() {
+    if (!bossQuestion || !bossOpts) return;
+    bossLocked = false;
+    var q = bossQuestions[bossIndex];
+    bossQuestion.textContent = q.q;
+    if (q.code) {
+      bossCode.hidden = false;
+      bossCode.textContent = q.code;
+    } else {
+      bossCode.hidden = true;
+      bossCode.textContent = "";
+    }
+    bossOpts.innerHTML = "";
+    q.opts.forEach(function (label, i) {
+      var btn = document.createElement("button");
+      btn.className = "boss-opt";
+      btn.type = "button";
+      btn.textContent = label;
+      btn.addEventListener("click", function () { answerBoss(i, btn); });
+      bossOpts.appendChild(btn);
+    });
+    if (bossMsg) bossMsg.textContent = "";
+  }
+
+  function answerBoss(index, btn) {
+    if (bossLocked) return;
+    var q = bossQuestions[bossIndex];
+    var buttons = Array.prototype.slice.call(bossOpts.querySelectorAll(".boss-opt"));
+    if (index === q.answer) {
+      bossLocked = true;
+      btn.classList.add("correct");
+      buttons.forEach(function (b) { b.disabled = true; });
+      bossHP = bossHP - 25;
+      if (bossHP < 0) bossHP = 0;
+      updateBossHP();
+      addXP(10, "Đòn đánh trúng!");
+      if (bossMsg) bossMsg.textContent = "💥 " + q.ok;
+      blip(240, 0.1, "sawtooth", 0.06);
+      setTimeout(function () { blip(160, 0.14, "sawtooth", 0.05); }, 90);
+      if (bossHP <= 0) {
+        setTimeout(winBoss, 650);
+      } else {
+        setTimeout(function () {
+          bossIndex++;
+          if (bossIndex >= bossQuestions.length) bossIndex = 0;
+          renderBoss();
+        }, 1050);
+      }
+    } else {
+      btn.classList.add("wrong");
+      btn.disabled = true;
+      if (bossMsg) bossMsg.textContent = "🛡 Trùm đỡ được! Thử đáp án khác.";
+      blip(170, 0.12, "sawtooth", 0.05);
+    }
+  }
+
+  function winBoss() {
+    if (bossQBox) bossQBox.style.display = "none";
+    if (victory) victory.classList.add("show");
+    if (victoryBanner) {
+      victoryBanner.textContent =
+        "+==========================================+\n" +
+        "|          VICTORY! BOSS DEFEATED!         |\n" +
+        "|                                          |\n" +
+        "|   You mastered strings, String Mage!     |\n" +
+        "|   +50 XP  ·  TITLE: QUOTE SLAYER         |\n" +
+        "+==========================================+";
+    }
+    addXP(50, "HẠ GỤC TRÙM!");
+    burst(180);
+    blip(660, 0.1, "square", 0.06);
+    setTimeout(function () { blip(880, 0.1, "square", 0.06); }, 130);
+    setTimeout(function () { blip(1180, 0.18, "square", 0.06); }, 260);
+  }
+
+  if (bossReset) {
+    bossReset.addEventListener("click", function () {
+      bossHP = 100;
+      bossIndex = 0;
+      updateBossHP();
+      if (victory) victory.classList.remove("show");
+      if (bossQBox) bossQBox.style.display = "";
+      renderBoss();
+      showToast("⚔ Trùm đã hồi máu! Đánh lại nào.");
+    });
+  }
+
+  updateBossHP();
+  renderBoss();
+
+  /* ==========================================================
+     BONUS: DRAG & DROP SPELL BUILDER
+     ========================================================== */
+  var SPELL = ['print(', '"Hello"', '+', '" "', '+', '"Hero"', ')'];
+  var SPELL_TARGET = 'print("Hello"+" "+"Hero")';
+  var POOL_ORDER = [2, 5, 0, 3, 6, 1, 4];
+  var dropLine = document.getElementById("dropLine");
+  var dragPool = document.getElementById("dragPool");
+  var spellPreview = document.getElementById("spellPreview");
+  var spellHint = document.getElementById("spellHint");
+  var checkSpell = document.getElementById("checkSpell");
+  var resetSpell = document.getElementById("resetSpell");
+  var spellSlots = [];
+  var dragPayload = null;
+  var spellWon = false;
+
+  function makeChip(index, source) {
+    var chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "chip drag-chip";
+    chip.textContent = SPELL[index];
+    chip.setAttribute("data-piece", String(index));
+    chip.setAttribute("data-source", source);
+    chip.draggable = true;
+    chip.addEventListener("dragstart", function (e) {
+      dragPayload = { index: index, source: source };
+      chip.classList.add("dragging");
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = "move";
+        try { e.dataTransfer.setData("text/plain", String(index)); } catch (err) {}
+      }
+    });
+    chip.addEventListener("dragend", function () {
+      chip.classList.remove("dragging");
+      dragPayload = null;
+    });
+    if (source === "pool") {
+      chip.addEventListener("click", function () {
+        if (chip.classList.contains("used")) return;
+        var empty = spellSlots.indexOf(null);
+        if (empty === -1) {
+          showToast("Ô đã đầy — bấm một mảnh trong ô để lấy lại.");
+          return;
+        }
+        spellSlots[empty] = index;
+        blip(720, 0.06, "square", 0.045);
+        renderSpell();
+      });
+    } else {
+      chip.addEventListener("click", function () {
+        spellSlots[source] = null;
+        blip(430, 0.06, "square", 0.04);
+        renderSpell();
+      });
+    }
+    return chip;
+  }
+
+  function renderSpell() {
+    if (!dropLine || !dragPool) return;
+    dropLine.innerHTML = "";
+    spellSlots.forEach(function (piece, slotIndex) {
+      var slot = document.createElement("div");
+      slot.className = "drop-slot" + (piece === null ? "" : " filled");
+      slot.setAttribute("data-slot", String(slotIndex));
+      if (piece === null) {
+        slot.textContent = "?";
+        slot.setAttribute("aria-label", "Ô " + (slotIndex + 1) + " trống");
+      } else {
+        slot.appendChild(makeChip(piece, slotIndex));
+      }
+      slot.addEventListener("dragover", function (e) {
+        e.preventDefault();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+        slot.classList.add("over");
+      });
+      slot.addEventListener("dragleave", function () { slot.classList.remove("over"); });
+      slot.addEventListener("drop", function (e) {
+        e.preventDefault();
+        slot.classList.remove("over");
+        var payload = dragPayload;
+        if (!payload && e.dataTransfer) {
+          var raw = e.dataTransfer.getData("text/plain");
+          if (raw !== "") payload = { index: parseInt(raw, 10), source: "pool" };
+        }
+        if (!payload || isNaN(payload.index)) return;
+        var target = spellSlots[slotIndex];
+        if (payload.source === "slot") {
+          spellSlots[payload.source] = target;
+          spellSlots[slotIndex] = payload.index;
+        } else {
+          spellSlots[slotIndex] = payload.index;
+        }
+        blip(720, 0.06, "square", 0.045);
+        renderSpell();
+      });
+      dropLine.appendChild(slot);
+    });
+
+    dragPool.innerHTML = "";
+    POOL_ORDER.forEach(function (piece) {
+      var chip = makeChip(piece, "pool");
+      if (spellSlots.indexOf(piece) !== -1) chip.classList.add("used");
+      dragPool.appendChild(chip);
+    });
+    updateSpellPreview();
+  }
+
+  function updateSpellPreview() {
+    if (!spellPreview) return;
+    var filled = spellSlots.filter(function (p) { return p !== null; }).length;
+    var line = spellSlots.map(function (p) { return p === null ? "???" : SPELL[p]; }).join("");
+    if (filled === 0) {
+      spellPreview.innerHTML = '<span class="lab"># kết quả sẽ hiện ở đây</span>';
+      return;
+    }
+    var status = filled < SPELL.length
+      ? "# còn " + (SPELL.length - filled) + " mảnh nữa…"
+      : "# bấm KIỂM TRA";
+    spellPreview.textContent = line + "\n" + status;
+  }
+
+  function checkSpellLine() {
+    if (!dropLine) return;
+    var slots = Array.prototype.slice.call(dropLine.querySelectorAll(".drop-slot"));
+    var allFilled = spellSlots.every(function (p) { return p !== null; });
+    if (!allFilled) {
+      showToast("Còn ô trống! Cần đủ 7 mảnh mới ghép được lệnh.");
+      blip(200, 0.1, "sawtooth", 0.045);
+      slots.forEach(function (slot, i) {
+        if (spellSlots[i] === null) slot.classList.add("bad");
+      });
+      return;
+    }
+    var correct = spellSlots.every(function (p, i) { return SPELL[p] === SPELL[i]; });
+    slots.forEach(function (slot, i) {
+      slot.classList.toggle("good", SPELL[spellSlots[i]] === SPELL[i]);
+      slot.classList.toggle("bad", SPELL[spellSlots[i]] !== SPELL[i]);
+    });
+    if (correct) {
+      if (!spellWon) {
+        spellWon = true;
+        addXP(15, "Ghép lệnh hoàn hảo!");
+        burst(90);
+      }
+      if (spellPreview) {
+        spellPreview.textContent = 'print("Hello" + " " + "Hero")\nHello Hero\n\n# ✔ ĐÚNG! Dấu + nối chuỗi, " " tạo dấu cách.\n# Không có " " thì sẽ ra HelloHero.';
+        spellPreview.style.color = "var(--lime)";
+      }
+      if (spellHint) spellHint.textContent = "✔ Chính xác! Thử đổi Hero thành tên con.";
+      blip(880, 0.1, "square", 0.06);
+      setTimeout(function () { blip(1180, 0.12, "square", 0.06); }, 130);
+    } else {
+      if (spellPreview) {
+        spellPreview.textContent = 'print("Hello" + " " + "Hero")\nHello Hero\n\n# ✘ Chưa đúng. Thứ tự: print( → "Hello" → + → " " → + → "Hero" → )';
+        spellPreview.style.color = "var(--red)";
+      }
+      blip(190, 0.12, "sawtooth", 0.05);
+    }
+  }
+
+  if (dropLine && dragPool) {
+    for (var si = 0; si < SPELL.length; si++) spellSlots.push(null);
+    renderSpell();
+    if (checkSpell) checkSpell.addEventListener("click", checkSpellLine);
+    if (resetSpell) {
+      resetSpell.addEventListener("click", function () {
+        spellSlots = spellSlots.map(function () { return null; });
+        spellWon = false;
+        if (spellPreview) { spellPreview.style.color = ""; }
+        if (spellHint) spellHint.textContent = "7 mảnh · 1 lệnh đúng";
+        renderSpell();
+        showToast("↺ Đã xếp lại. Thử lần nữa nhé!");
+      });
+    }
+  }
+
+  /* ==========================================================
+     FIRST-CLICK AUDIO UNLOCK + WELCOME
+     ========================================================== */
+  document.addEventListener("pointerdown", function once() {
+    initAudio();
+    document.removeEventListener("pointerdown", once);
+  });
+
+  setTimeout(function () {
+    showToast("👋 Chào Khải Nguyên! Bấm <b>PRESS START</b> để vào game.");
+  }, 900);
+})();
+</script>
+</body>
+</html>

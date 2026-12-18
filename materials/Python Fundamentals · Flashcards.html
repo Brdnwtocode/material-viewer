@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python Fundamentals · Flashcards</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--acc:#1e3a5f;--ok:#0f766e;--bad:#b91c1c;--sh:0 1px 2px #0f172a14,0 8px 24px #0f172a0f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e131b;--card:#161d29;--ink:#e8edf5;--mute:#8b98ad;--line:#273244;--acc:#7aa7dc;--ok:#2dd4bf;--bad:#f87171;--sh:0 1px 2px #0006;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e131b;--card:#161d29;--ink:#e8edf5;--mute:#8b98ad;--line:#273244;--acc:#7aa7dc;--ok:#2dd4bf;--bad:#f87171;--sh:0 1px 2px #0006;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;display:flex;justify-content:center;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+main{width:100%;max-width:560px;padding:22px 16px 32px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+h1{font-size:20px;margin:0;font-weight:700;letter-spacing:-.01em}
+.sub{font-size:13px;color:var(--mute);margin-top:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{all:unset;cursor:pointer;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--mute)}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--card)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh)}
+.kpi div{padding:12px 14px;border-left:1px solid var(--line)}
+.kpi div:first-child{border-left:0}
+.kpi small{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.kpi b{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;display:inline-block}
+.kpi .tag{font-size:11px;font-weight:700;color:var(--ok);margin-left:6px;opacity:0;transition:opacity .3s}
+.kpi .tag.on{opacity:1}
+.bump{animation:bump .4s ease-out}
+@keyframes bump{40%{transform:translateY(-3px);color:var(--ok)}}
+.dots{display:flex;gap:4px;margin:16px 0 6px}
+.dots i{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .3s}
+.dots i.cur{background:var(--mute);opacity:.55}
+.dots i.ok{background:var(--ok);animation:grow .4s ease-out}
+.dots i.bad{background:var(--bad);animation:grow .4s ease-out}
+@keyframes grow{from{transform:scaleY(2.2)}}
+.meta{font-size:12px;color:var(--mute);margin-bottom:10px;display:flex;justify-content:space-between}
+.scene{perspective:1200px;height:290px;position:relative;cursor:pointer}
+.scene.in{animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.1,.2,1)}
+.scene.flip .card{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:26px 28px;display:flex;flex-direction:column;justify-content:center;overflow:auto}
+.back{transform:rotateY(180deg);border-left:4px solid var(--ok)}
+.lbl{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--mute);margin-bottom:10px}
+.q{font-size:23px;line-height:1.3;font-weight:650;letter-spacing:-.01em}
+.a{font-size:24px;line-height:1.25;font-weight:700;color:var(--ok);letter-spacing:-.01em}
+.fact{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--mute)}
+.fact b{color:var(--ink);font-weight:600}
+.hint{font-size:12px;color:var(--mute);margin-top:18px}
+.scene.ok::after,.scene.no::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;animation:ring .7s ease-out}
+.scene.ok::after{--c:#0f766e66}.scene.no::after{--c:#b91c1c55}
+@keyframes ring{from{box-shadow:0 0 0 0 var(--c)}to{box-shadow:0 0 0 16px transparent}}
+.scene.no .card{animation:nudge .35s}
+@keyframes nudge{25%{margin-left:-6px}75%{margin-left:6px}}
+.badge{position:absolute;top:-12px;right:-8px;width:38px;height:38px;border-radius:50%;background:var(--ok);display:grid;place-items:center;z-index:3;transform:scale(0);pointer-events:none}
+.badge svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
+.scene.ok .badge{animation:badge .9s ease-out forwards}
+.scene.ok .badge svg{animation:draw .35s .15s ease-out forwards}
+@keyframes badge{0%{transform:scale(0)}25%{transform:scale(1.1)}40%{transform:scale(1)}85%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.gain{position:fixed;font-weight:700;font-size:20px;color:var(--ok);pointer-events:none;z-index:9;animation:gain 1s ease-out forwards;font-variant-numeric:tabular-nums}
+@keyframes gain{to{transform:translateY(-46px);opacity:0}}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btns button{font:inherit;font-size:15px;font-weight:650;padding:13px;border-radius:10px;cursor:pointer;transition:transform .1s,opacity .2s,background .2s}
+.btns button:active:not(:disabled){transform:scale(.98)}
+.btns button:disabled{opacity:.4;cursor:not-allowed}
+.miss{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.miss:hover:not(:disabled){border-color:var(--bad);color:var(--bad)}
+.got{background:var(--acc);color:var(--card);border:1px solid var(--acc)}
+.keys{font-size:11px;color:var(--mute);text-align:center;margin-top:10px}
+.end{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:26px 24px;margin-top:16px;animation:in .4s ease-out}
+.end h2{margin:0 0 4px;font-size:20px;letter-spacing:-.01em}
+.nb{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ok);border:1px solid var(--ok);border-radius:99px;padding:3px 9px;margin-bottom:10px;animation:bump .6s ease-out}
+.sum{display:flex;gap:22px;align-items:center;margin:16px 0}
+.ring{width:104px;height:104px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .t{stroke:var(--line)}
+.ring .v{stroke:var(--ok);stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.1s cubic-bezier(.3,.1,.2,1)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.rows{flex:1;font-size:14px}
+.rows div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.rows div:last-child{border:0}
+.rows span{color:var(--mute)}
+.rev{margin-top:6px;font-size:13px}
+.rev h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.rev li{padding:7px 0;border-bottom:1px solid var(--line);list-style:none;line-height:1.4}
+.rev ul{margin:0;padding:0}
+.rev em{font-style:normal;color:var(--ok);font-weight:600}
+.end .got{width:100%;margin-top:18px;font:inherit;font-weight:650;font-size:15px;padding:13px;border-radius:10px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1 data-i="title"></h1><div class="sub" data-i="sub"></div></div>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">EN</button><button id="bVi" aria-pressed="false">VI</button>
+    </div>
+  </header>
+  <div class="kpi">
+    <div><small data-i="score"></small><b id="score">0</b></div>
+    <div><small data-i="streak"></small><b id="streakN">0</b><span class="tag" id="tag"></span></div>
+    <div><small data-i="best"></small><b id="best">0</b></div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div id="game">
+    <div class="meta"><span id="count"></span><span id="hint" data-i="flip"></span></div>
+    <div class="scene" id="scene">
+      <div class="badge"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div class="card">
+        <div class="face front"><div class="lbl" data-i="q"></div><div class="q" id="q"></div></div>
+        <div class="face back"><div class="lbl" data-i="a"></div><div class="a" id="a"></div><div class="fact"><b data-i="fact"></b> · <span id="f"></span></div></div>
+      </div>
+    </div>
+    <div class="btns"><button class="miss" id="miss" disabled></button><button class="got" id="got" disabled></button></div>
+    <div class="keys">Space · 1 / 2</div>
+  </div>
+  <div id="end" hidden></div>
+</main>
+<script>
+const T={
+en:{title:"Python Fundamentals",sub:"History & characteristics",score:"Score",streak:"Streak",best:"High score",q:"Question",a:"Answer",fact:"Key fact",flip:"Tap the card to flip",card:(a,b)=>"Card "+a+" of "+b,got:"Got it",miss:"Missed",done:"Round complete",nb:"New high score",acc:"Accuracy",pts:"Points",bs:"Best streak",rev:"To review",again:"Start new round",perfect:"No cards to review. Clean round.",st:n=>"×"+n+" streak"},
+vi:{title:"Python cơ bản",sub:"Lịch sử & đặc điểm",score:"Điểm",streak:"Chuỗi",best:"Điểm cao nhất",q:"Câu hỏi",a:"Đáp án",fact:"Lưu ý",flip:"Chạm vào thẻ để lật",card:(a,b)=>"Thẻ "+a+" / "+b,got:"Đã nhớ",miss:"Chưa nhớ",done:"Hoàn thành vòng",nb:"Điểm cao mới",acc:"Độ chính xác",pts:"Điểm",bs:"Chuỗi dài nhất",rev:"Cần ôn lại",again:"Bắt đầu vòng mới",perfect:"Không có thẻ cần ôn. Vòng hoàn hảo.",st:n=>"Chuỗi ×"+n}
+};
+const C=[
+{q:{en:["Who created Python?","Which developer is Python’s creator?","Name the person behind Python."],vi:["Ai là người tạo ra Python?","Người sáng lập ngôn ngữ Python là ai?","Hãy nêu tên người đứng sau Python."]},a:{en:"Guido van Rossum",vi:"Guido van Rossum"},f:{en:"Guido was nicknamed the “Benevolent Dictator For Life” of Python.",vi:"Guido được cộng đồng gọi là “Nhà độc tài nhân từ trọn đời” của Python."}},
+{q:{en:["When did Python development begin?","In which period did work on Python start?"],vi:["Python bắt đầu được phát triển vào thời điểm nào?","Quá trình phát triển Python khởi đầu trong giai đoạn nào?"]},a:{en:"The late 1980s",vi:"Cuối thập niên 1980"},f:{en:"It began as a personal project over a winter holiday.",vi:"Python khởi đầu như một dự án cá nhân trong kỳ nghỉ cuối năm."}},
+{q:{en:["In what year was Python first released?","Python’s first public release came in which year?"],vi:["Python được phát hành lần đầu vào năm nào?","Bản phát hành đầu tiên của Python ra mắt năm nào?"]},a:{en:"1991",vi:"1991"},f:{en:"That first release was version 0.9.0.",vi:"Bản đầu tiên là phiên bản 0.9.0."}},
+{q:{en:["What level of language is Python?","Is Python a low-level or high-level language?"],vi:["Python thuộc cấp độ ngôn ngữ nào?","Python là ngôn ngữ bậc thấp hay bậc cao?"]},a:{en:"High-level",vi:"Ngôn ngữ bậc cao"},f:{en:"High-level means it hides hardware details such as memory management.",vi:"Bậc cao nghĩa là che giấu chi tiết phần cứng như quản lý bộ nhớ."}},
+{q:{en:["Is Python commonly classified as compiled or interpreted?","Python is usually called what kind of language?"],vi:["Python thường được phân loại là ngôn ngữ biên dịch hay thông dịch?","Python thường được gọi là loại ngôn ngữ nào?"]},a:{en:"Interpreted",vi:"Thông dịch"},f:{en:"Code is executed by the Python interpreter.",vi:"Mã được thực thi bởi trình thông dịch Python."}},
+{q:{en:["Which main paradigm, built on objects and classes, does Python support?","Python supports which object-based programming style?"],vi:["Python hỗ trợ mô hình lập trình nào dựa trên đối tượng và lớp?","Mô hình lập trình xoay quanh đối tượng mà Python hỗ trợ là gì?"]},a:{en:"Object-oriented programming",vi:"Lập trình hướng đối tượng"},f:{en:"In Python, almost everything is an object, even functions and numbers.",vi:"Trong Python, hầu hết mọi thứ đều là đối tượng, kể cả hàm và số."}},
+{q:{en:["Besides OOP, which two other paradigms does Python support?","Name Python’s other supported programming styles."],vi:["Ngoài OOP, Python còn hỗ trợ hai mô hình nào?","Kể tên các phong cách lập trình khác mà Python hỗ trợ."]},a:{en:"Procedural and functional",vi:"Lập trình thủ tục và hàm"},f:{en:"Features such as map() and lambda support the functional style.",vi:"Các tính năng như map() và lambda hỗ trợ phong cách lập trình hàm."}},
+{q:{en:["Is Python specialised or general-purpose?","Python fits web, data and automation work. What type of language is it?"],vi:["Python là ngôn ngữ chuyên biệt hay đa dụng?","Python dùng cho web, dữ liệu, tự động hóa. Đây là loại ngôn ngữ gì?"]},a:{en:"General-purpose",vi:"Ngôn ngữ đa dụng"},f:{en:"Used across web development, AI, science and automation.",vi:"Dùng trong phát triển web, AI, khoa học và tự động hóa."}},
+{q:{en:["Is Python open-source or proprietary?","What kind of licence model does Python follow?"],vi:["Python là mã nguồn mở hay độc quyền?","Python theo mô hình giấy phép nào?"]},a:{en:"Open-source",vi:"Mã nguồn mở"},f:{en:"Anyone can use, modify and share it under the PSF licence.",vi:"Ai cũng có thể sử dụng, chỉnh sửa và chia sẻ theo giấy phép PSF."}},
+{q:{en:["Is Python cross-platform?","Can Python code run on different operating systems?"],vi:["Python có đa nền tảng không?","Mã Python có chạy được trên nhiều hệ điều hành không?"]},a:{en:"Yes, it is cross-platform",vi:"Có, Python đa nền tảng"},f:{en:"The same code can run on many systems with little or no rewriting.",vi:"Cùng một mã có thể chạy trên nhiều hệ thống mà ít phải viết lại."}},
+{q:{en:["Which operating systems can run Python programs?","Name the major operating systems where Python runs."],vi:["Chương trình Python chạy được trên những hệ điều hành nào?","Kể tên các hệ điều hành chính chạy được Python."]},a:{en:"Windows, macOS and Linux",vi:"Windows, macOS và Linux"},f:{en:"It also runs on many other platforms beyond these three.",vi:"Python còn chạy trên nhiều nền tảng khác ngoài ba hệ điều hành này."}},
+{q:{en:["How does Python define code blocks?","What replaces curly braces in Python?"],vi:["Python xác định khối mã bằng cách nào?","Python dùng gì thay cho dấu ngoặc nhọn?"]},a:{en:"Indentation",vi:"Thụt lề"},f:{en:"Incorrect indentation raises an IndentationError.",vi:"Thụt lề sai sẽ gây ra lỗi IndentationError."}},
+{q:{en:["What design emphasis does Python have?","Python’s design puts special focus on what?"],vi:["Python nhấn mạnh điều gì trong thiết kế?","Thiết kế của Python đặc biệt chú trọng điều gì?"]},a:{en:"Code readability",vi:"Khả năng đọc hiểu mã"},f:{en:"“Readability counts” is a principle in the Zen of Python.",vi:"“Readability counts” là một nguyên tắc trong Zen of Python."}},
+{q:{en:["Is Python statically or dynamically typed?","Do you declare variable types in Python?"],vi:["Python định kiểu tĩnh hay động?","Trong Python có phải khai báo kiểu cho biến không?"]},a:{en:"Dynamically typed",vi:"Định kiểu động"},f:{en:"Types are checked at runtime, so x = 5 followed by x = 'hi' is valid.",vi:"Kiểu được kiểm tra lúc chạy, nên x = 5 rồi x = 'hi' vẫn hợp lệ."}},
+{q:{en:["Is Python case-sensitive?","Are 'Name' and 'name' the same variable in Python?"],vi:["Python có phân biệt chữ hoa, chữ thường không?","'Name' và 'name' có phải cùng một biến trong Python không?"]},a:{en:"Yes, it is case-sensitive",vi:"Có, phân biệt hoa thường"},f:{en:"So 'Name' and 'name' are two different identifiers.",vi:"Vì vậy 'Name' và 'name' là hai định danh khác nhau."}},
+{q:{en:["Which file extension do Python source files use?","Python scripts are saved with what extension?"],vi:["Tệp mã nguồn Python dùng phần mở rộng nào?","Script Python được lưu với đuôi tệp gì?"]},a:{en:".py",vi:".py"},f:{en:"Example: hello.py",vi:"Ví dụ: hello.py"}},
+{q:{en:["What commonly executes Python code?","Which tool runs your Python program?"],vi:["Công cụ nào thường dùng để thực thi mã Python?","Thành phần nào chạy chương trình Python của bạn?"]},a:{en:"The Python interpreter",vi:"Trình thông dịch Python"},f:{en:"Typical command: python hello.py",vi:"Lệnh thường dùng: python hello.py"}},
+{q:{en:["What does CPython do to source code before executing it?","CPython turns source code into what before running it?"],vi:["CPython làm gì với mã nguồn trước khi thực thi?","CPython chuyển mã nguồn thành gì trước khi chạy?"]},a:{en:"Compiles it into bytecode",vi:"Biên dịch thành bytecode"},f:{en:"Bytecode is cached in .pyc files inside __pycache__.",vi:"Bytecode được lưu đệm trong tệp .pyc trong thư mục __pycache__."}}
+];
+const $=id=>document.getElementById(id);
+let lang="en",deck,i,score,streak,correct,bestStreak,missed,flipped,locked,best=0;
+try{best=+localStorage.getItem("pyfc_best")||0;lang=localStorage.getItem("pyfc_lang")==="vi"?"vi":"en"}catch(e){}
+const shuffle=a=>{a=a.slice();for(let n=a.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[a[n],a[j]]=[a[j],a[n]]}return a};
+const bump=el=>{el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")};
+function tween(el,to){const from=+el.textContent||0,t0=performance.now();(function s(t){const p=Math.min((t-t0)/450,1);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(s)})(t0)}
+function setLang(l){
+  lang=l;try{localStorage.setItem("pyfc_lang",l)}catch(e){}
+  document.documentElement.lang=l;
+  $("bEn").setAttribute("aria-pressed",l==="en");$("bVi").setAttribute("aria-pressed",l==="vi");
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T[l][e.dataset.i]);
+  $("got").textContent=T[l].got;$("miss").textContent=T[l].miss;
+  if(deck&&i<deck.length&&!$("game").hidden)render();
+  if(deck&&!$("end").hidden)finish(true);
+  tagUpdate();
+}
+function tagUpdate(){const t=$("tag");if(streak>=3){t.textContent=T[lang].st(streak);t.classList.add("on")}else t.classList.remove("on")}
+function start(){
+  deck=shuffle(C).map(c=>({c,v:Math.floor(Math.random()*6)}));
+  i=0;score=0;streak=0;correct=0;bestStreak=0;missed=[];locked=false;
+  $("score").textContent=0;$("streakN").textContent=0;$("best").textContent=best;
+  $("dots").innerHTML=deck.map(()=>"<i></i>").join("");
+  $("game").hidden=false;$("end").hidden=true;tagUpdate();show();
+}
+function render(){
+  const d=deck[i],c=d.c,qs=c.q[lang];
+  $("q").textContent=qs[d.v%qs.length];$("a").textContent=c.a[lang];$("f").textContent=c.f[lang];
+  $("count").textContent=T[lang].card(i+1,deck.length);
+}
+function show(){
+  flipped=false;locked=false;
+  const s=$("scene");s.classList.remove("flip","ok","no","in");void s.offsetWidth;s.classList.add("in");
+  [...$("dots").children].forEach((d,n)=>d.classList.toggle("cur",n===i));
+  render();$("got").disabled=$("miss").disabled=true;
+}
+function flip(){
+  if(locked)return;
+  flipped=!flipped;$("scene").classList.toggle("flip",flipped);
+  $("got").disabled=$("miss").disabled=!flipped;
+}
+function answer(ok){
+  if(!flipped||locked)return;locked=true;
+  const s=$("scene"),r=s.getBoundingClientRect();
+  $("got").disabled=$("miss").disabled=true;
+  const dot=$("dots").children[i];dot.classList.remove("cur");
+  if(ok){
+    streak++;correct++;bestStreak=Math.max(bestStreak,streak);
+    const g=10+Math.min(streak-1,5)*2;score+=g;
+    s.classList.add("ok");dot.classList.add("ok");
+    const e=document.createElement("div");e.className="gain";e.textContent="+"+g;
+    e.style.left=(r.left+r.width/2-16)+"px";e.style.top=(r.top+r.height/2)+"px";
+    document.body.appendChild(e);setTimeout(()=>e.remove(),1000);
+  }else{
+    streak=0;missed.push(deck[i].c);s.classList.add("no");dot.classList.add("bad");
+  }
+  tween($("score"),score);bump($("score"));
+  $("streakN").textContent=streak;bump($("streakN"));tagUpdate();
+  i++;
+  setTimeout(()=>i>=deck.length?finish():show(),850);
+}
+function finish(rerender){
+  const L=T[lang],pct=Math.round(correct/deck.length*100);
+  let isNew=false;
+  if(!rerender){
+    isNew=score>best;
+    if(isNew){best=score;try{localStorage.setItem("pyfc_best",best)}catch(e){}}
+    $("best").textContent=best;if(isNew)bump($("best"));
+    window._new=isNew;
+  }else isNew=window._new;
+  $("game").hidden=true;$("end").hidden=false;
+  $("end").className="end";
+  $("end").innerHTML=(isNew?'<div class="nb">'+L.nb+'</div>':"")+'<h2>'+L.done+'</h2>'
+  +'<div class="sum"><div class="ring"><svg viewBox="0 0 100 100" width="104" height="104"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" id="rv" cx="50" cy="50" r="42"/></svg><span>'+pct+'%</span></div>'
+  +'<div class="rows"><div><span>'+L.acc+'</span><b>'+correct+' / '+deck.length+'</b></div><div><span>'+L.pts+'</span><b>'+score+'</b></div><div><span>'+L.bs+'</span><b>'+bestStreak+'</b></div></div></div>'
+  +'<div class="rev"><h3>'+L.rev+'</h3>'+(missed.length?'<ul>'+missed.map(c=>'<li>'+c.q[lang][0]+' <em>'+c.a[lang]+'</em></li>').join("")+'</ul>':'<div>'+L.perfect+'</div>')+'</div>'
+  +'<button class="got" id="again">'+L.again+'</button>';
+  $("again").onclick=start;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{$("rv").style.strokeDashoffset=264*(1-pct/100)}));
+}
+$("scene").onclick=flip;
+$("got").onclick=()=>answer(true);
+$("miss").onclick=()=>answer(false);
+$("bEn").onclick=()=>setLang("en");
+$("bVi").onclick=()=>setLang("vi");
+document.addEventListener("keydown",e=>{
+  if($("game").hidden)return;
+  if(e.code==="Space"||e.key==="Enter"){e.preventDefault();flip()}
+  else if(e.key==="1")answer(true);
+  else if(e.key==="2")answer(false);
+});
+$("best").textContent=best;
+start();setLang(lang);
+</script>
+</body>
+</html>

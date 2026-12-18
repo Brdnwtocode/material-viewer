@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3, Lesson 4: While Loop</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d2b2a;--mute:#5d6b69;--line:#d9dedc;--acc:#0f7b6c;--code:#eef3f1}
+@media (prefers-color-scheme:dark){:root{--bg:#10201f;--ink:#e8f0ee;--mute:#9db0ad;--line:#2b403e;--acc:#4fd1bb;--code:#18302d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.3rem;margin:44px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 4px}
+p{margin:8px 0}
+.sub{color:var(--mute);margin:0}
+pre{background:var(--code);border-left:3px solid var(--acc);padding:12px 14px;margin:8px 0;overflow-x:auto;font:15px/1.5 Consolas,Menlo,monospace;border-radius:4px}
+code{font-family:Consolas,Menlo,monospace;background:var(--code);padding:1px 5px;border-radius:3px;font-size:.92em}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+.three{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.three div{flex:1 1 150px;border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+.three b{color:var(--acc)}
+ul{padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+
+<h1>While Loop</h1>
+<p class="sub">Module 3, Lesson 4. Minimal theory, hands-on practice. The first half focuses on syntax drills, while the second half invites you to solve a problem of your own using while loops. Each mission is located in a <code>.py</code> file: open it, read the hints, write code, and click Run.</p>
+
+<h2>Theory in 5 Minutes</h2>
+
+<h3>What is While?</h3>
+<p>Repeats an action <b>while</b> a given condition remains true. Every while loop requires 3 elements:</p>
+<div class="three">
+  <div><b>Initial Value</b><br>Create variables before loop</div>
+  <div><b>Condition</b><br>Runs as long as it is true</div>
+  <div><b>Update</b><br>Modify variables each iteration</div>
+</div>
+<pre>count = 3              # initial value
+while count &gt; 0:       # condition
+    print(count)
+    count = count - 1    # update
+print("Blast off!")</pre>
+
+<h3>When to use while vs. for?</h3>
+<p>Use <code>while</code> when you <b>do not know in advance how many iterations are needed</b>, only knowing when to stop (re-enter incorrect PIN, pay off a balance, guess until correct). When the exact number of iterations is known upfront (e.g., "exactly 10 times"), use <code>for</code>.</p>
+
+<h3>break: stop immediately</h3>
+<pre>while True:
+    guess = int(input("Guess number: "))
+    if guess == 7:
+        break</pre>
+
+<h3>continue: skip current iteration</h3>
+<pre>num = 0
+while num &lt; 10:
+    num = num + 1          # update BEFORE continue
+    if num == 5:
+        continue
+    print(num)</pre>
+
+<h3>Infinite Loop</h3>
+<p>Occurs when the condition is never false (commonly due to forgetting the update step). If your program freezes, press <code>Ctrl + C</code>. Use <code>while True</code> intentionally with an explicit <code>break</code> statement to exit.</p>
+
+<h3>Nested Loops</h3>
+<p>The outer loop represents each <b>row</b>, while the inner loop represents each <b>column</b>. Remember to reset <code>col = 1</code> inside each row. <code>print("*", end="")</code> outputs without a newline, while <code>print()</code> prints a newline.</p>
+<pre>row = 1
+while row &lt;= 3:
+    col = 1
+    while col &lt;= 6:
+        print("*", end="")
+        col = col + 1
+    print()
+    row = row + 1</pre>
+
+<h2>Schedule (120 minutes)</h2>
+<div class="wrap">
+<table>
+<tr><th>Time</th><th>Activity</th></tr>
+<tr><td>0:00 to 0:15</td><td>Warm-up &amp; Vocabulary</td></tr>
+<tr><td>0:15 to 0:45</td><td>Part A1: Syntax (30 mins)</td></tr>
+<tr><td>0:45 to 1:30</td><td>Part A2: Ladder Challenges (45 mins), with 5-min nested loops mini-lesson at min 55</td></tr>
+<tr><td>1:30 to 1:35</td><td>Bug Hunt</td></tr>
+<tr><td>1:35 to 1:55</td><td>Part B: Mini Project (20 mins)</td></tr>
+<tr><td>1:55 to 2:00</td><td>Wrap-up &amp; Recap</td></tr>
+</table>
+</div>
+
+<h2>Part A1: Syntax (30 mins)</h2>
+<div class="wrap">
+<table>
+<tr><th>File</th><th>Exercises</th><th>Duration</th></tr>
+<tr><td><code>mission1_syntax.py</code></td><td>1.1, 1.2, 1.3</td><td>8 mins</td></tr>
+<tr><td><code>mission2_outside_variable.py</code></td><td>2.1, 2.2</td><td>7 mins</td></tr>
+<tr><td><code>mission3_break.py</code></td><td>3.1, 3.2</td><td>8 mins</td></tr>
+<tr><td><code>mission4_continue.py</code>, <code>mission5_infinite.py</code></td><td>4.1, 5.1</td><td>7 mins</td></tr>
+</table>
+</div>
+<p>Run the sample example first, predict how many times the loop will execute before clicking Run. If stuck, review Hint 1, then Hint 2, then Hint 3. Remaining exercises are assigned as homework.</p>
+
+<h2>Part A2: Practice Ladders (45 mins)</h2>
+<p>Four challenge tracks (breadth), each featuring 6 progressive tiers (depth). Each correct solution earns points equal to its tier level (Tier 1 = 1 pt, Tier 6 = 6 pts). Pick your preferred track, but try at least <b>3 tracks</b>, including Star Shapes.</p>
+<div class="wrap">
+<table>
+<tr><th>Tier</th><th><code>ladder_stars_shapes.py</code><br>Star Shapes</th><th><code>ladder_math.py</code><br>Math</th><th><code>ladder_digits.py</code><br>Digits</th><th><code>ladder_multi_loops.py</code><br>Multi Loops</th></tr>
+<tr><td>★1</td><td>Stars on single line</td><td>Sum 1 to n, factorial</td><td>Count &amp; sum digits</td><td>Multiplication table for 1 number</td></tr>
+<tr><td>★2</td><td>Triangles: up, down</td><td>Even numbers, multiples of 3 or 5</td><td>Reverse number, max digit</td><td>Multiplication table, retry until 0</td></tr>
+<tr><td>★3</td><td>Pyramid</td><td>Divisors, perfect number, Fibonacci</td><td>Palindrome, count digit d</td><td>Multiplication tables 2 to 9</td></tr>
+<tr><td>★4</td><td>Rectangle, nested triangle</td><td>Prime number, GCD, exponentiation</td><td>Armstrong, binary conversion</td><td>Multiplication grid and triangle</td></tr>
+<tr><td>★5</td><td>Hollow square, chessboard, number triangle</td><td>Primes up to 100, perfect numbers, LCM</td><td>All palindromes, all Armstrong, digital root</td><td>Count pairs, month calendar</td></tr>
+<tr><td>★6</td><td>Diamond, letter X, pine tree, drawing menu</td><td>Pythagorean triples, twin primes, Collatz</td><td>Happy numbers, bank card (Luhn)</td><td>Coin change (3 loops), crack passcode</td></tr>
+</table>
+</div>
+<ul>
+<li>★1 to ★3: inline hints provided. ★4 to ★6: expected outputs provided for self-checking.</li>
+<li>Common mistakes in nested loops: forgetting to reset <code>col = 1</code>, omitting <code>print()</code>, or forgetting counter updates. Remember that <code>break</code> only exits the innermost loop.</li>
+</ul>
+
+<h2>Part B: Mini Project (20 mins)</h2>
+<p>Select a card from <code>idea_cards.html</code> (or come up with your own idea), and build a <b>minimal working prototype</b> in <code>my_project_template.py</code>. Requirement: a simplified simulation of a real-world system that naturally requires a while loop because the exact number of iterations is unknown.</p>
+<ul>
+<li><b>4 mins:</b> pick card, write 5-line specification at top of file (real-world system, why iteration count is unpredictable, termination condition).</li>
+<li><b>12 mins:</b> implement minimal working prototype, add extra features if time permits.</li>
+<li><b>4 mins:</b> 30-second peer demo: "The loop stops when...".</li>
+</ul>
+<p>Unfinished projects can be completed as homework.</p>
+
+<h2>Evaluation Rubric</h2>
+<p><b>Ladders (Part A2):</b> Total score = sum of ★ from completed exercises. Assessed on both depth (highest tier achieved) and breadth (number of tracks attempted).</p>
+<h3>Project (Part B)</h3>
+<p>Each criterion scored 0 to 3 points (maximum 12).</p>
+<div class="wrap">
+<table>
+<tr><th>Criterion</th><th>1 Point</th><th>2 Points</th><th>3 Points</th></tr>
+<tr><td>Real-World Relevance</td><td>Copied directly from card without explaining real-world system</td><td>Adapted from card, identified real-world system using this loop</td><td>Clear rationale for unpredictable loop count, tied to personal interest</td></tr>
+<tr><td>Correct While Usage</td><td>Infinite loop or fails to run</td><td>Runs properly with all 3 parts (init, condition, update)</td><td>Complete 3 parts, effective and clean use of break/continue</td></tr>
+<tr><td>Autonomy &amp; Problem Solving</td><td>Heavy teacher assistance needed</td><td>Self-corrected following hints</td><td>Solved independently, added extra features</td></tr>
+<tr><td>Explanation &amp; Demo</td><td>Unable to explain logic</td><td>Clearly states termination condition</td><td>Articulates rationale behind design and implementation choices</td></tr>
+</table>
+</div>
+<p><b>Proficiency:</b> 9 to 12 points: Excellent; 6 to 8 points: Good; below 6 points: continue with guidance.</p>
+
+<h2>Homework</h2>
+<ul>
+<li><b>Standard</b> (<code>homework_standard.py</code>): multiplication table for any number; guessing game with 3 lives; sum of even numbers 1 to 50 (expected answer: 650).</li>
+<li><b>Advanced</b> (<code>homework_advanced_atm.py</code>): ATM machine with 3 PIN attempts, balance check, deposit, withdraw, and exit menu.</li>
+<li><b>Ladders:</b> continue unfinished tiers across remaining tracks (each exercise continues to award ★ points).</li>
+<li><b>Project:</b> polish your project, add an extra feature, or explore an alternate concept.</li>
+</ul>
+
+</main>
+</body>
+</html>

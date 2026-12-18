@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python Terminology · Flashcards</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--acc:#1e3a5f;--ok:#0f766e;--bad:#b91c1c;--sh:0 1px 2px #0f172a14,0 8px 24px #0f172a0f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e131b;--card:#161d29;--ink:#e8edf5;--mute:#8b98ad;--line:#273244;--acc:#7aa7dc;--ok:#2dd4bf;--bad:#f87171;--sh:0 1px 2px #0006;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e131b;--card:#161d29;--ink:#e8edf5;--mute:#8b98ad;--line:#273244;--acc:#7aa7dc;--ok:#2dd4bf;--bad:#f87171;--sh:0 1px 2px #0006;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;display:flex;justify-content:center;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+main{width:100%;max-width:560px;padding:22px 16px 32px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+h1{font-size:20px;margin:0;font-weight:700;letter-spacing:-.01em}
+.sub{font-size:13px;color:var(--mute);margin-top:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{all:unset;cursor:pointer;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--mute)}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--card)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh)}
+.kpi div{padding:12px 14px;border-left:1px solid var(--line)}
+.kpi div:first-child{border-left:0}
+.kpi small{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.kpi b{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;display:inline-block}
+.kpi .tag{font-size:11px;font-weight:700;color:var(--ok);margin-left:6px;opacity:0;transition:opacity .3s}
+.kpi .tag.on{opacity:1}
+.bump{animation:bump .4s ease-out}
+@keyframes bump{40%{transform:translateY(-3px);color:var(--ok)}}
+.dots{display:flex;gap:4px;margin:16px 0 6px}
+.dots i{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .3s}
+.dots i.cur{background:var(--mute);opacity:.55}
+.dots i.ok{background:var(--ok);animation:grow .4s ease-out}
+.dots i.bad{background:var(--bad);animation:grow .4s ease-out}
+@keyframes grow{from{transform:scaleY(2.2)}}
+.meta{font-size:12px;color:var(--mute);margin-bottom:10px;display:flex;justify-content:space-between}
+.scene{perspective:1200px;height:340px;position:relative;cursor:pointer}
+.scene.in{animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.1,.2,1)}
+.scene.flip .card{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:26px 28px;display:flex;flex-direction:column;justify-content:center;overflow:auto}
+.back{transform:rotateY(180deg);border-left:4px solid var(--ok)}
+.lbl{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--mute);margin-bottom:10px}
+.q{font-size:23px;line-height:1.3;font-weight:650;letter-spacing:-.01em}
+.a{font-size:24px;line-height:1.25;font-weight:700;color:var(--ok);letter-spacing:-.01em}
+.fact{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--mute)}
+.fact b{color:var(--ink);font-weight:600}
+.hint{font-size:12px;color:var(--mute);margin-top:18px}
+.scene.ok::after,.scene.no::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;animation:ring .7s ease-out}
+.scene.ok::after{--c:#0f766e66}.scene.no::after{--c:#b91c1c55}
+@keyframes ring{from{box-shadow:0 0 0 0 var(--c)}to{box-shadow:0 0 0 16px transparent}}
+.scene.no .card{animation:nudge .35s}
+@keyframes nudge{25%{margin-left:-6px}75%{margin-left:6px}}
+.badge{position:absolute;top:-12px;right:-8px;width:38px;height:38px;border-radius:50%;background:var(--ok);display:grid;place-items:center;z-index:3;transform:scale(0);pointer-events:none}
+.badge svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
+.scene.ok .badge{animation:badge .9s ease-out forwards}
+.scene.ok .badge svg{animation:draw .35s .15s ease-out forwards}
+@keyframes badge{0%{transform:scale(0)}25%{transform:scale(1.1)}40%{transform:scale(1)}85%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.gain{position:fixed;font-weight:700;font-size:20px;color:var(--ok);pointer-events:none;z-index:9;animation:gain 1s ease-out forwards;font-variant-numeric:tabular-nums}
+@keyframes gain{to{transform:translateY(-46px);opacity:0}}
+.srch{margin:14px 0 0;position:relative}
+.srch input{width:100%;font:inherit;font-size:14px;padding:10px 12px 10px 36px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);outline:none}
+.srch input:focus{border-color:var(--acc)}
+.srch svg{position:absolute;left:12px;top:11px;width:16px;height:16px;stroke:var(--mute);fill:none;stroke-width:2;stroke-linecap:round}
+.res{margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);max-height:280px;overflow:auto;box-shadow:var(--sh)}
+.res .cnt{padding:8px 12px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line)}
+.ri{border-bottom:1px solid var(--line)}.ri:last-child{border:0}
+.ri button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:10px;padding:10px 12px;font-size:14px;line-height:1.4}
+.ri button:hover{background:var(--bg)}.ri button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.ri b{color:var(--acc);font-variant-numeric:tabular-nums;min-width:30px}
+.rd{display:none;padding:2px 12px 12px 52px;font-size:13px;line-height:1.5}
+.ri.open .rd{display:block}
+.rd .ra{color:var(--ok);font-weight:650}
+.rd p{margin:4px 0 0;color:var(--mute)}
+.meta{flex-wrap:wrap;gap:8px;align-items:center}.mr{display:flex;gap:14px;align-items:center;margin-left:auto}
+.meta .seg button{padding:6px 10px;display:flex}
+.seg svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.face{justify-content:safe center}
+.xtra{display:none}.scene.x .xtra{display:block}
+pre{margin:8px 0 0;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);overflow-x:auto;white-space:pre}
+.exl{margin-top:12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--mute)}
+.tg{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);font-weight:600}
+.sw{width:28px;height:16px;border-radius:9px;background:var(--line);position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--card);transition:transform .2s}
+.tg[aria-pressed="true"] .sw{background:var(--ok)}.tg[aria-pressed="true"] .sw::after{transform:translateX(12px)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btns button{font:inherit;font-size:15px;font-weight:650;padding:13px;border-radius:10px;cursor:pointer;transition:transform .1s,opacity .2s,background .2s}
+.btns button:active:not(:disabled){transform:scale(.98)}
+.btns button:disabled{opacity:.4;cursor:not-allowed}
+.miss{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.miss:hover:not(:disabled){border-color:var(--bad);color:var(--bad)}
+.got{background:var(--acc);color:var(--card);border:1px solid var(--acc)}
+.keys{font-size:11px;color:var(--mute);text-align:center;margin-top:10px}
+.end{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:26px 24px;margin-top:16px;animation:in .4s ease-out}
+.end h2{margin:0 0 4px;font-size:20px;letter-spacing:-.01em}
+.nb{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ok);border:1px solid var(--ok);border-radius:99px;padding:3px 9px;margin-bottom:10px;animation:bump .6s ease-out}
+.sum{display:flex;gap:22px;align-items:center;margin:16px 0}
+.ring{width:104px;height:104px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .t{stroke:var(--line)}
+.ring .v{stroke:var(--ok);stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.1s cubic-bezier(.3,.1,.2,1)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.rows{flex:1;font-size:14px}
+.rows div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.rows div:last-child{border:0}
+.rows span{color:var(--mute)}
+.rev{margin-top:6px;font-size:13px}
+.rev h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.rev li{padding:7px 0;border-bottom:1px solid var(--line);list-style:none;line-height:1.4}
+.rev ul{margin:0;padding:0}
+.rev em{font-style:normal;color:var(--ok);font-weight:600}
+.end .got{width:100%;margin-top:18px;font:inherit;font-weight:650;font-size:15px;padding:13px;border-radius:10px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1 data-i="title"></h1><div class="sub" data-i="sub"></div></div>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">EN</button><button id="bVi" aria-pressed="false">VI</button>
+    </div>
+  </header>
+  <div class="kpi">
+    <div><small data-i="score"></small><b id="score">0</b></div>
+    <div><small data-i="streak"></small><b id="streakN">0</b><span class="tag" id="tag"></span></div>
+    <div><small data-i="best"></small><b id="best">0</b></div>
+  </div>
+  <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="sr" type="search" autocomplete="off"><div class="res" id="res" hidden></div></div>
+<div class="dots" id="dots"></div>
+  <div id="game">
+    <div class="meta"><span id="count"></span><div class="mr"><div class="seg" role="group"><button id="oR" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button><button id="oS" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button></div><button class="tg" id="tg" aria-pressed="true"><span data-i="xt"></span><i class="sw"></i></button></div></div>
+    <div class="scene" id="scene">
+      <div class="badge"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div class="card">
+        <div class="face front"><div class="lbl" data-i="q"></div><div class="q" id="q"></div><div class="hint" data-i="flip"></div></div>
+        <div class="face back"><div class="lbl" data-i="a"></div><div class="a" id="a"></div><div class="xtra"><div class="fact"><b data-i="more"></b><div id="f" style="margin-top:4px"></div><div class="exl" data-i="exl"></div><pre id="ex"></pre></div></div></div>
+      </div>
+    </div>
+    <div class="btns"><button class="miss" id="miss" disabled></button><button class="got" id="got" disabled></button></div>
+    <div class="keys">Space · 1 / 2</div>
+  </div>
+  <div id="end" hidden></div>
+</main>
+<script>
+const T={
+en:{title:"Python Terminology",sub:"Terms, comments & execution",score:"Score",streak:"Streak",best:"High score",q:"Question",a:"Answer",more:"Clarification",exl:"Example",xt:"Extra notes",rnd:"Random (mixed) order",seqL:"In order (list)",sp:"Search by number or keyword",nr:"No matching cards",rs:n=>n+(n==1?" result":" results"),flip:"Tap the card to flip",card:(a,b)=>"Card "+a+" of "+b,got:"Got it",miss:"Missed",done:"Round complete",nb:"New high score",acc:"Accuracy",pts:"Points",bs:"Best streak",rev:"To review",again:"Start new round",perfect:"No cards to review. Clean round.",st:n=>"×"+n+" streak"},
+vi:{title:"Thuật ngữ Python",sub:"Thuật ngữ, chú thích & thực thi",score:"Điểm",streak:"Chuỗi",best:"Điểm cao nhất",q:"Câu hỏi",a:"Đáp án",more:"Giải thích thêm",exl:"Ví dụ",xt:"Ghi chú thêm",rnd:"Thứ tự ngẫu nhiên",seqL:"Theo thứ tự (danh sách)",sp:"Tìm theo số thứ tự hoặc từ khóa",nr:"Không có thẻ phù hợp",rs:n=>n+" kết quả",flip:"Chạm vào thẻ để lật",card:(a,b)=>"Thẻ "+a+" / "+b,got:"Đã nhớ",miss:"Chưa nhớ",done:"Hoàn thành vòng",nb:"Điểm cao mới",acc:"Độ chính xác",pts:"Điểm",bs:"Chuỗi dài nhất",rev:"Cần ôn lại",again:"Bắt đầu vòng mới",perfect:"Không có thẻ cần ôn. Vòng hoàn hảo.",st:n=>"Chuỗi ×"+n}
+};
+const R=[
+[["What is a program?","Which term describes a set of instructions that tells a computer what to do?"],["Chương trình là gì?","Thuật ngữ nào chỉ tập hợp lệnh yêu cầu máy tính làm việc?"],["A set of instructions for a computer","Một tập hợp lệnh chỉ cho máy tính biết cần làm gì"],["A program can be a few lines or millions. The computer follows the instructions in order unless control flow changes that.","Chương trình có thể chỉ vài dòng hoặc hàng triệu dòng. Máy tính thực hiện lệnh theo thứ tự, trừ khi luồng điều khiển thay đổi."],`print('Hello')
+print('Bye')`],
+[["What is a statement?","Which term means an instruction that performs an action?"],["Câu lệnh (statement) là gì?","Thuật ngữ nào chỉ một lệnh thực hiện một hành động?"],["An instruction that performs an action","Một lệnh thực hiện một hành động"],["Examples: assignment, print calls, if and for. Statements do something; expressions produce values.","Ví dụ: gán giá trị, gọi print, if, for. Câu lệnh thực hiện việc gì đó, còn biểu thức tạo ra giá trị."],`x = 10        # assignment statement
+print(x)      # call statement`],
+[["What is an expression?","What do you call a combination of values, variables and operators that produces a value?"],["Biểu thức (expression) là gì?","Sự kết hợp giữa giá trị, biến và toán tử tạo ra một giá trị gọi là gì?"],["A combination that produces a value","Một tổ hợp tạo ra một giá trị"],["Every expression evaluates to a value, which can be stored or used inside a larger expression.","Mọi biểu thức đều cho ra một giá trị, có thể lưu lại hoặc dùng trong biểu thức lớn hơn."],`3 + 4 * 2     # evaluates to 11
+x * 2 + 1     # uses variable x`],
+[["What is an operator?","Which term means a symbol or keyword that performs an operation?"],["Toán tử (operator) là gì?","Thuật ngữ nào chỉ ký hiệu hoặc từ khóa thực hiện một phép toán?"],["A symbol or keyword that performs an operation","Ký hiệu hoặc từ khóa thực hiện một phép toán"],["Symbols: + - * / ==. Keywords: and, or, not, in.","Ký hiệu: + - * / ==. Từ khóa: and, or, not, in."],`2 + 3        # + is an operator
+x and y      # and is a keyword operator`],
+[["What is an operand?","In 4 * y, what do we call 4 and y?"],["Toán hạng (operand) là gì?","Trong 4 * y, 4 và y được gọi là gì?"],["A value or variable on which an operator acts","Giá trị hoặc biến mà toán tử tác động lên"],["Operands can be literals (4) or variables (y). Most operators take one or two operands.","Toán hạng có thể là giá trị cụ thể (4) hoặc biến (y). Hầu hết toán tử nhận một hoặc hai toán hạng."],`4 * y     # operator *, operands 4 and y
+-y        # one operand`],
+[["In a + b, which is the operator and which are the operands?","Identify the parts of a + b."],["Trong a + b, đâu là toán tử và đâu là toán hạng?","Xác định các thành phần của a + b."],["+ is the operator; a and b are operands","+ là toán tử; a và b là toán hạng"],["Binary operators take two operands; unary ones, like -a, take one.","Toán tử hai ngôi nhận hai toán hạng; toán tử một ngôi như -a chỉ nhận một."],`a = 2
+b = 3
+print(a + b)   # 5`],
+[["In x = a + 5 - b, what is the expression?","Which part of x = a + 5 - b produces a value?"],["Trong x = a + 5 - b, đâu là biểu thức?","Phần nào của x = a + 5 - b tạo ra giá trị?"],["a + 5 - b","a + 5 - b"],["The right side is evaluated first; its value is then assigned to x.","Vế phải được tính trước, rồi kết quả được gán cho x."],`a = 4
+b = 1
+x = a + 5 - b   # a + 5 - b gives 8
+print(x)        # 8`],
+[["In x = a + 5 - b, which items are operands?","Name the operands in x = a + 5 - b."],["Trong x = a + 5 - b, những mục nào là toán hạng?","Kể tên các toán hạng trong x = a + 5 - b."],["a, 5 and b","a, 5 và b"],["Operands can be variables (a, b) or literal values (5). x only receives the result.","Toán hạng có thể là biến (a, b) hoặc giá trị cụ thể (5). x chỉ nhận kết quả."],`x = a + 5 - b
+# operands: a, 5, b`],
+[["In x = a + 5 - b, which are the arithmetic operators?","Which operators perform arithmetic in x = a + 5 - b?"],["Trong x = a + 5 - b, đâu là các toán tử số học?","Những toán tử nào thực hiện phép tính trong x = a + 5 - b?"],["+ and -","+ và -"],["Other arithmetic operators: * / // % **. + and - are evaluated left to right.","Các toán tử số học khác: * / // % **. Phép + và - được tính từ trái sang phải."],`print(7 + 2)    # 9
+print(7 - 2)    # 5
+print(7 // 2)   # 3
+print(7 ** 2)   # 49`],
+[["What do assignment statements do?","Which kind of statement gives a variable a value?"],["Câu lệnh gán làm gì?","Loại câu lệnh nào gán giá trị cho biến?"],["They assign values to variables","Gán giá trị cho biến"],["The right side is evaluated, then its value is stored under the name on the left.","Vế phải được tính, rồi giá trị được lưu vào tên ở vế trái."],`price = 20
+total = price * 3
+print(total)   # 60`],
+[["Which operator is the assignment operator in Python?","What does the = operator do in Python?"],["Toán tử nào là toán tử gán trong Python?","Toán tử = làm gì trong Python?"],["= is the assignment operator","= là toán tử gán"],["It assigns, it does not compare. Use == to compare.","= dùng để gán, không phải so sánh. Dùng == để so sánh."],`x = 5      # assign 5 to x
+x == 5     # compare: True`],
+[["What does the == operator do?","Which operator checks whether two values are equal?"],["Toán tử == làm gì?","Toán tử nào kiểm tra hai giá trị có bằng nhau không?"],["It checks whether two values are equal","Kiểm tra hai giá trị có bằng nhau không"],["It returns True or False. Don’t confuse it with =, which assigns.","Trả về True hoặc False. Đừng nhầm với =, dùng để gán."],`print(3 == 3)   # True
+print(3 == 4)   # False
+x = 3           # assignment, not a comparison`],
+[["When does a syntax error occur?","What causes a syntax error?"],["Lỗi cú pháp xảy ra khi nào?","Điều gì gây ra lỗi cú pháp?"],["When code violates Python’s grammar rules","Khi mã vi phạm quy tắc ngữ pháp của Python"],["Detected before the program runs. Typical causes: a missing colon, unbalanced brackets or quotes.","Được phát hiện trước khi chương trình chạy. Nguyên nhân thường gặp: thiếu dấu hai chấm, ngoặc hoặc nháy không khớp."],`if x > 3        # SyntaxError: missing colon
+    print(x)`],
+[["What is a runtime error?","When does a runtime error occur?"],["Lỗi thời gian chạy (runtime error) là gì?","Lỗi thời gian chạy xảy ra khi nào?"],["An error that occurs while the program is executing","Lỗi xảy ra trong khi chương trình đang thực thi"],["The syntax is valid, but an operation fails when it runs, such as dividing by zero.","Cú pháp hợp lệ nhưng một thao tác thất bại khi chạy, ví dụ chia cho 0."],`x = 10 / 0      # ZeroDivisionError
+int('abc')      # ValueError`],
+[["What is a logical error?","A program runs but gives a wrong result. What error is this?"],["Lỗi logic là gì?","Chương trình chạy nhưng cho kết quả sai. Đây là loại lỗi nào?"],["The program runs but produces an incorrect result","Chương trình chạy được nhưng cho kết quả không đúng"],["No error message appears, so logical errors are the hardest to find. Testing and tracing help.","Không có thông báo lỗi nên lỗi logic khó tìm nhất. Kiểm thử và theo dõi từng bước sẽ giúp ích."],`# average of 4 and 6
+avg = 4 + 6 / 2     # 7.0, wrong
+avg = (4 + 6) / 2   # 5.0, correct`],
+[["What is an algorithm?","Which term means a finite sequence of steps used to solve a problem?"],["Thuật toán là gì?","Thuật ngữ nào chỉ dãy hữu hạn các bước để giải quyết một vấn đề?"],["A finite sequence of steps to solve a problem","Một dãy hữu hạn các bước để giải quyết vấn đề"],["It must finish after a finite number of steps and is independent of language: write the steps first, then code them.","Phải kết thúc sau số bước hữu hạn và không phụ thuộc ngôn ngữ: viết các bước trước, rồi mới lập trình."],`# find the larger of a and b
+if a > b:
+    larger = a
+else:
+    larger = b`],
+[["What is a keyword in Python?","What do we call a reserved word with a special meaning?"],["Từ khóa (keyword) trong Python là gì?","Từ dành riêng có ý nghĩa đặc biệt được gọi là gì?"],["A reserved word with a special meaning","Từ dành riêng có ý nghĩa đặc biệt"],["Keywords cannot be used as identifiers. Examples: if, else, for, while, def, class, True.","Không được dùng từ khóa làm định danh. Ví dụ: if, else, for, while, def, class, True."],`import keyword
+print(keyword.kwlist)   # lists every keyword`],
+[["What is an identifier?","What do you call the name of a variable, function or class?"],["Định danh (identifier) là gì?","Tên của biến, hàm hoặc lớp được gọi là gì?"],["A name for a variable, function, class or other element","Tên của biến, hàm, lớp hoặc thành phần khác"],["It can’t be a keyword, can’t start with a digit, and is case-sensitive.","Không được trùng từ khóa, không bắt đầu bằng chữ số và có phân biệt hoa thường."],`total_score = 5    # valid identifier
+2nd_try = 1        # invalid: starts with a digit`],
+[["What do comments do for code?","Why do programmers add comments?"],["Chú thích có tác dụng gì với mã?","Vì sao lập trình viên thêm chú thích?"],["They explain code and improve readability","Giải thích mã và tăng khả năng đọc hiểu"],["Good comments explain why something is done, not just what.","Chú thích tốt giải thích vì sao làm vậy, không chỉ là làm gì."],`# convert minutes to seconds
+seconds = minutes * 60`],
+[["Which symbol begins a single-line comment?","How do you start a one-line comment in Python?"],["Ký hiệu nào bắt đầu chú thích một dòng?","Bắt đầu chú thích một dòng trong Python bằng gì?"],["#","#"],["Everything after # to the end of the line is the comment.","Mọi thứ sau # đến hết dòng là chú thích."],`# full-line comment
+x = 1   # comment after code`],
+[["What does Python do with comments when running a program?","Are comments executed?"],["Python xử lý chú thích thế nào khi chạy chương trình?","Chú thích có được thực thi không?"],["It ignores them during normal execution","Python bỏ qua chúng khi thực thi bình thường"],["The interpreter skips comments, so they have no effect at runtime.","Trình thông dịch bỏ qua chú thích nên chúng không ảnh hưởng khi chạy."],`# print('never runs')
+print('runs')`],
+[["Do comments affect a program’s output?","If you delete all comments, what happens to the output?"],["Chú thích có ảnh hưởng đến kết quả đầu ra không?","Nếu xóa hết chú thích thì kết quả đầu ra thay đổi thế nào?"],["No, comments do not affect the output","Không, chú thích không ảnh hưởng đến kết quả"],["Output is identical with or without comments; only readability changes. (Docstrings are strings, not comments.)","Kết quả giống hệt dù có hay không có chú thích; chỉ khả năng đọc hiểu thay đổi. (Docstring là chuỗi, không phải chú thích.)"],`# add the numbers
+print(2 + 2)   # output: 4
+# same output with or without these comments`],
+[["Does Python have a dedicated multi-line comment syntax?","Is there a special symbol for multi-line comments in Python?"],["Python có cú pháp chú thích nhiều dòng riêng không?","Python có ký hiệu đặc biệt cho chú thích nhiều dòng không?"],["No, it does not","Không có"],["The only comment symbol is #, and it covers one line. For several lines, start each line with #. Triple quotes do not create comments: they create strings (see #42).","Ký hiệu chú thích duy nhất là #, chỉ áp dụng cho một dòng. Muốn chú thích nhiều dòng, đặt # ở đầu mỗi dòng. Ba dấu nháy không tạo chú thích: chúng tạo chuỗi (xem #42)."],`# line one of the note
+# line two of the note
+# every line needs its own #`],
+[["What can be used as multi-line documentation strings?","Which kind of string can span several lines for documentation?"],["Cái gì có thể dùng làm chuỗi tài liệu nhiều dòng?","Loại chuỗi nào trải dài nhiều dòng để làm tài liệu?"],["Triple-quoted strings (as documentation strings, not comments)","Chuỗi ba dấu nháy (làm chuỗi tài liệu, không phải chú thích)"],["A triple-quoted string is still a string, not a comment, so it is not a multi-line comment syntax (#41). As the first statement of a module, class or function it becomes a docstring (#43) and Python keeps it in __doc__. Anywhere else it is just an unused string value.","Chuỗi ba dấu nháy vẫn là chuỗi, không phải chú thích, nên không phải cú pháp chú thích nhiều dòng (#41). Khi là câu lệnh đầu tiên của module, lớp hoặc hàm, nó trở thành docstring (#43) và Python lưu nó trong __doc__. Ở vị trí khác, nó chỉ là một giá trị chuỗi không được dùng."],`def greet():
+    """Print a greeting.
+    Spans several lines."""
+    print('Hi')
+
+print(greet.__doc__)   # kept as documentation`],
+[["What is a docstring?","Which string literal documents a module, class or function?"],["Docstring là gì?","Chuỗi ký tự nào dùng để mô tả module, lớp hoặc hàm?"],["A string literal used to document a module, class or function","Chuỗi ký tự dùng để mô tả module, lớp hoặc hàm"],["A docstring is a string literal in the documented position, usually triple-quoted (#42). You can read it at runtime with help() or __doc__.","Docstring là chuỗi ký tự đặt đúng vị trí tài liệu, thường dùng ba dấu nháy (#42). Có thể đọc lúc chạy bằng help() hoặc __doc__."],`def hi():
+    """Say hi."""
+    print('hi')
+
+print(hi.__doc__)`],
+[["Where is a function’s docstring usually placed?","Where do you put the docstring for a function?"],["Docstring của hàm thường đặt ở đâu?","Bạn đặt docstring của hàm ở vị trí nào?"],["Immediately after the function definition","Ngay sau dòng định nghĩa hàm"],["It is the first line inside the function body, indented.","Nó là dòng đầu tiên trong thân hàm và được thụt lề."],`def add(a, b):
+    """Return a + b."""   # right after def
+    return a + b`],
+[["Which two forms can triple quotes take?","How can triple quotes be written in Python?"],["Ba dấu nháy có thể viết theo hai dạng nào?","Ba dấu nháy được viết thế nào trong Python?"],[`''' or """`,`''' hoặc """`],["Both work the same; just open and close with the same type.","Hai dạng hoạt động như nhau; chỉ cần mở và đóng bằng cùng một loại."],`a = '''single-quote style'''
+b = """double-quote style"""`],
+[["What executes Python programs?","Which component runs a Python program?"],["Cái gì thực thi chương trình Python?","Thành phần nào chạy chương trình Python?"],["The Python interpreter","Trình thông dịch Python"],["You give it a file and it runs the code.","Bạn đưa tệp cho nó và nó chạy mã."],`# in a terminal:
+python hello.py`],
+[["According to what does Python execute statements?","What determines the order Python runs statements in?"],["Python thực thi các câu lệnh theo điều gì?","Điều gì quyết định thứ tự Python chạy các câu lệnh?"],["The program’s control flow","Luồng điều khiển của chương trình"],["Top to bottom by default; if, loops and function calls change it.","Mặc định từ trên xuống; if, vòng lặp và lời gọi hàm làm thay đổi."],`x = 3
+if x > 2:
+    print('big')    # runs only if true
+print('end')`],
+[["Which function displays output on the screen?","What does print() do?"],["Hàm nào hiển thị kết quả ra màn hình?","print() làm gì?"],["print() displays output on the screen","print() hiển thị kết quả ra màn hình"],["print() accepts several values, puts a space between them and ends with a newline.","print() nhận nhiều giá trị, tự thêm dấu cách giữa chúng và xuống dòng ở cuối."],`print('Total:', 25)   # Total: 25`],
+[["What does the input() function do?","Which function reads input from the user?"],["Hàm input() làm gì?","Hàm nào đọc dữ liệu từ người dùng?"],["It reads input from the user","Đọc dữ liệu từ người dùng"],["The text in the brackets is a prompt shown before it waits.","Văn bản trong ngoặc là lời nhắc hiển thị trước khi chờ nhập."],`name = input('Name? ')
+print('Hi', name)`],
+[["What type of value does input() return?","If the user types 7 at input(), what is returned?"],["input() trả về giá trị kiểu nào?","Nếu người dùng gõ 7 tại input(), giá trị nào được trả về?"],["A string","Một chuỗi"],["Typing 7 returns '7', not the number 7. Convert it before calculating.","Gõ 7 trả về '7', không phải số 7. Hãy chuyển đổi trước khi tính toán."],`n = input()      # user types 7
+print(type(n))   # <class 'str'>`],
+[["What does int() do?","Which function converts a compatible value into an integer?"],["Hàm int() làm gì?","Hàm nào chuyển một giá trị tương thích thành số nguyên?"],["It converts a compatible value into an integer","Chuyển giá trị tương thích thành số nguyên"],["int('12') gives 12; int(3.9) gives 3, dropping the decimals.","int('12') cho 12; int(3.9) cho 3, bỏ phần thập phân."],`int('12')    # 12
+int(3.9)     # 3`],
+[["What does float() do?","Which function converts a compatible value into a floating-point number?"],["Hàm float() làm gì?","Hàm nào chuyển một giá trị tương thích thành số thực?"],["It converts a compatible value into a floating-point number","Chuyển giá trị tương thích thành số thực"],["float('2.5') gives 2.5; float(3) gives 3.0.","float('2.5') cho 2.5; float(3) cho 3.0."],`float('2.5')   # 2.5
+float(3)       # 3.0`],
+[["What does str() do?","Which function converts a value into a string?"],["Hàm str() làm gì?","Hàm nào chuyển một giá trị thành chuỗi?"],["It converts a value into a string","Chuyển một giá trị thành chuỗi"],["Useful for joining numbers to text with +.","Hữu ích khi nối số với văn bản bằng dấu +."],`age = 20
+print('Age: ' + str(age))`],
+[["Is a function executed automatically once it has been defined?","Does defining a function run it?"],["Hàm có tự chạy sau khi được định nghĩa không?","Định nghĩa hàm có làm hàm chạy không?"],["No, defining a function does not execute it","Không, định nghĩa hàm không làm nó chạy"],["Defining only stores the function for later.","Định nghĩa chỉ lưu hàm để dùng sau."],`def hello():
+    print('Hi')
+# nothing is printed yet`],
+[["What must happen for a function’s body to run?","How do you execute a function you have defined?"],["Cần làm gì để thân hàm được chạy?","Làm thế nào để thực thi một hàm đã định nghĩa?"],["The function must be called","Phải gọi hàm"],["Write its name followed by parentheses.","Viết tên hàm kèm cặp ngoặc đơn."],`def hello():
+    print('Hi')
+
+hello()   # now it prints Hi`],
+[["Does Python require a function named main()?","Must a Python program contain main() to run?"],["Python có yêu cầu hàm tên main() không?","Chương trình Python có bắt buộc chứa main() để chạy không?"],["No, main() is not required","Không, main() không bắt buộc"],["A script runs from its first line even without main().","Một script chạy từ dòng đầu tiên dù không có main()."],`print('This runs with no main()')`],
+[["If you define main(), is it invoked automatically?","Does defining main() run it?"],["Nếu định nghĩa main(), nó có tự được gọi không?","Định nghĩa main() có làm nó chạy không?"],["No, you must call it yourself","Không, bạn phải tự gọi"],["Define main(), then call it at the bottom of the file.","Định nghĩa main(), rồi gọi nó ở cuối tệp."],`def main():
+    print('Hello')
+
+main()   # without this, nothing prints`],
+[["When might a program produce no visible output?","A program runs without error but shows nothing. Why?"],["Khi nào chương trình có thể không hiển thị kết quả nào?","Chương trình chạy không lỗi nhưng không hiển thị gì. Vì sao?"],["When it contains no output instruction","Khi nó không chứa lệnh xuất nào"],["Without print() or similar, calculations stay invisible.","Không có print() hay lệnh tương tự thì các phép tính không hiển thị."],`x = 2 + 3     # computed, but not shown
+print(x)      # add this to see 5`],
+[["What may a program do when it reaches an input() call?","Why might a running program seem to pause?"],["Chương trình có thể làm gì khi gặp lời gọi input()?","Vì sao chương trình đang chạy có vẻ như bị dừng?"],["It may wait for user input","Có thể chờ người dùng nhập dữ liệu"],["Execution resumes after the user types and presses Enter.","Chương trình tiếp tục sau khi người dùng gõ và nhấn Enter."],`print('Start')
+name = input()   # waits here
+print('Done')`],
+[["Where are error messages normally sent?","Which stream normally receives error messages?"],["Thông báo lỗi thường được gửi đến đâu?","Luồng nào thường nhận thông báo lỗi?"],["The standard error stream (stderr)","Luồng lỗi chuẩn (stderr)"],["It is separate from standard output (stdout), so errors can be redirected independently.","Tách biệt với đầu ra chuẩn (stdout) nên có thể chuyển hướng riêng."],`import sys
+print('oops', file=sys.stderr)`]
+];
+const C=R.map((r,k)=>({n:19+k,q:{en:r[0],vi:r[1]},a:{en:r[2][0],vi:r[2][1]},x:{en:r[3][0],vi:r[3][1]},e:r[4]}));
+const $=id=>document.getElementById(id);
+let lang="en",deck,i,score,streak,correct,bestStreak,missed,flipped,locked,best=0;
+try{best=+localStorage.getItem("pyfc2_best")||0;lang=localStorage.getItem("pyfc_lang")==="vi"?"vi":"en"}catch(e){}
+const shuffle=a=>{a=a.slice();for(let n=a.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[a[n],a[j]]=[a[j],a[n]]}return a};
+const bump=el=>{el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")};
+function tween(el,to){const from=+el.textContent||0,t0=performance.now();(function s(t){const p=Math.min((t-t0)/450,1);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(s)})(t0)}
+function setLang(l){
+  lang=l;try{localStorage.setItem("pyfc_lang",l)}catch(e){}
+  document.documentElement.lang=l;
+  $("bEn").setAttribute("aria-pressed",l==="en");$("bVi").setAttribute("aria-pressed",l==="vi");
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T[l][e.dataset.i]);
+  $("got").textContent=T[l].got;$("miss").textContent=T[l].miss;$("sr").placeholder=T[l].sp;doSearch();$("oR").title=T[l].rnd;$("oR").setAttribute("aria-label",T[l].rnd);$("oS").title=T[l].seqL;$("oS").setAttribute("aria-label",T[l].seqL);
+  if(deck&&i<deck.length&&!$("game").hidden)render();
+  if(deck&&!$("end").hidden)finish(true);
+  tagUpdate();
+}
+function tagUpdate(){const t=$("tag");if(streak>=3){t.textContent=T[lang].st(streak);t.classList.add("on")}else t.classList.remove("on")}
+function start(){
+  deck=(seq?C:shuffle(C)).map(c=>({c,v:Math.floor(Math.random()*6)}));
+  i=0;score=0;streak=0;correct=0;bestStreak=0;missed=[];locked=false;
+  $("score").textContent=0;$("streakN").textContent=0;$("best").textContent=best;
+  $("dots").innerHTML=deck.map(()=>"<i></i>").join("");
+  $("game").hidden=false;$("end").hidden=true;tagUpdate();show();
+}
+function render(){
+  const d=deck[i],c=d.c,qs=c.q[lang];
+  $("q").textContent=qs[d.v%qs.length];$("a").textContent=c.a[lang];$("f").textContent=c.x[lang];$("ex").textContent=c.e;
+  $("count").textContent=T[lang].card(i+1,deck.length)+" · #"+d.c.n;
+}
+function show(){
+  flipped=false;locked=false;
+  const s=$("scene");s.classList.remove("flip","ok","no","in");void s.offsetWidth;s.classList.add("in");
+  [...$("dots").children].forEach((d,n)=>d.classList.toggle("cur",n===i));
+  render();$("got").disabled=$("miss").disabled=true;
+}
+function flip(){
+  if(locked)return;
+  flipped=!flipped;$("scene").classList.toggle("flip",flipped);
+  $("got").disabled=$("miss").disabled=!flipped;
+}
+function answer(ok){
+  if(!flipped||locked)return;locked=true;
+  const s=$("scene"),r=s.getBoundingClientRect();
+  $("got").disabled=$("miss").disabled=true;
+  const dot=$("dots").children[i];dot.classList.remove("cur");
+  if(ok){
+    streak++;correct++;bestStreak=Math.max(bestStreak,streak);
+    const g=10+Math.min(streak-1,5)*2;score+=g;
+    s.classList.add("ok");dot.classList.add("ok");
+    const e=document.createElement("div");e.className="gain";e.textContent="+"+g;
+    e.style.left=(r.left+r.width/2-16)+"px";e.style.top=(r.top+r.height/2)+"px";
+    document.body.appendChild(e);setTimeout(()=>e.remove(),1000);
+  }else{
+    streak=0;missed.push(deck[i].c);s.classList.add("no");dot.classList.add("bad");
+  }
+  tween($("score"),score);bump($("score"));
+  $("streakN").textContent=streak;bump($("streakN"));tagUpdate();
+  i++;
+  setTimeout(()=>i>=deck.length?finish():show(),850);
+}
+function finish(rerender){
+  const L=T[lang],pct=Math.round(correct/deck.length*100);
+  let isNew=false;
+  if(!rerender){
+    isNew=score>best;
+    if(isNew){best=score;try{localStorage.setItem("pyfc2_best",best)}catch(e){}}
+    $("best").textContent=best;if(isNew)bump($("best"));
+    window._new=isNew;
+  }else isNew=window._new;
+  $("game").hidden=true;$("end").hidden=false;
+  $("end").className="end";
+  $("end").innerHTML=(isNew?'<div class="nb">'+L.nb+'</div>':"")+'<h2>'+L.done+'</h2>'
+  +'<div class="sum"><div class="ring"><svg viewBox="0 0 100 100" width="104" height="104"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" id="rv" cx="50" cy="50" r="42"/></svg><span>'+pct+'%</span></div>'
+  +'<div class="rows"><div><span>'+L.acc+'</span><b>'+correct+' / '+deck.length+'</b></div><div><span>'+L.pts+'</span><b>'+score+'</b></div><div><span>'+L.bs+'</span><b>'+bestStreak+'</b></div></div></div>'
+  +'<div class="rev"><h3>'+L.rev+'</h3>'+(missed.length?'<ul>'+missed.map(c=>'<li>'+c.q[lang][0]+' <em>'+c.a[lang]+'</em></li>').join("")+'</ul>':'<div>'+L.perfect+'</div>')+'</div>'
+  +'<button class="got" id="again">'+L.again+'</button>';
+  $("again").onclick=start;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{$("rv").style.strokeDashoffset=264*(1-pct/100)}));
+}
+$("scene").onclick=flip;
+$("got").onclick=()=>answer(true);
+$("miss").onclick=()=>answer(false);
+$("bEn").onclick=()=>setLang("en");
+$("bVi").onclick=()=>setLang("vi");
+document.addEventListener("keydown",e=>{
+  if($("game").hidden||e.target.tagName==="INPUT")return;
+  if(e.code==="Space"||e.key==="Enter"){e.preventDefault();flip()}
+  else if(e.key==="1")answer(true);
+  else if(e.key==="2")answer(false);
+});
+$("best").textContent=best;
+const nrm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+function doSearch(){
+  const box=$("res"),q=nrm($("sr").value.trim().replace(/^#/,""));
+  if(!q){box.hidden=true;box.innerHTML="";return}
+  const num=/^\d+$/.test(q),esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const hits=C.filter(c=>num?String(c.n).startsWith(q):nrm([...c.q[lang],c.a[lang],c.x[lang],c.e].join(" ")).includes(q));
+  box.hidden=false;
+  box.innerHTML='<div class="cnt">'+(hits.length?T[lang].rs(hits.length):T[lang].nr)+'</div>'+hits.map(c=>'<div class="ri"><button><b>#'+c.n+'</b><span>'+esc(c.q[lang][0])+'</span></button><div class="rd"><div class="ra">'+esc(c.a[lang])+'</div><p>'+esc(c.x[lang])+'</p><pre>'+esc(c.e)+'</pre></div></div>').join("");
+  box.querySelectorAll(".ri button").forEach(b=>b.onclick=()=>b.parentNode.classList.toggle("open"));
+  if(hits.length===1)box.querySelector(".ri").classList.add("open");
+}
+$("sr").oninput=doSearch;
+let seq=false;try{seq=localStorage.getItem("pyfc_seq")==="1"}catch(e){}
+function ordUI(){$("oR").setAttribute("aria-pressed",!seq);$("oS").setAttribute("aria-pressed",seq)}
+function setOrder(s){
+  if(s===seq)return;
+  seq=s;try{localStorage.setItem("pyfc_seq",s?"1":"0")}catch(e){}
+  ordUI();
+  if(deck&&!$("game").hidden&&i<deck.length){
+    const st=locked?i:i+1,tail=deck.slice(st);
+    deck.splice(st,tail.length,...(seq?tail.sort((a,b)=>a.c.n-b.c.n):shuffle(tail)));
+  }
+}
+$("oR").onclick=()=>{setOrder(false);$("oR").blur()};$("oS").onclick=()=>{setOrder(true);$("oS").blur()};ordUI();
+let xOn=true;try{xOn=localStorage.getItem("pyfc_x")!=="0"}catch(e){}
+function sync(){$("tg").setAttribute("aria-pressed",xOn);$("scene").classList.toggle("x",xOn)}
+$("tg").onclick=()=>{xOn=!xOn;try{localStorage.setItem("pyfc_x",xOn?"1":"0")}catch(e){}sync();$("tg").blur()};
+sync();start();setLang(lang);
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKICO Scratch — Part 3: Sprites &amp; Costumes Flashcards</title>
+<style>
+:root{
+  --bg:#f3f6fb; --surface:#ffffff; --ink:#1d2b4a; --muted:#5b6785; --line:#d5dcea;
+  --front:#4c97ff; --front-ink:#ffffff; --back:#ffab19; --back-ink:#2b1d00;
+  --ok:#0f9d6b; --bad:#d9475a; --chip:#e6ecf8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121a2e; --surface:#1b2540; --ink:#e8edf9; --muted:#9aa8c7; --line:#2d3a5e;
+    --front:#3d7fe0; --front-ink:#ffffff; --back:#e09a16; --back-ink:#201500;
+    --ok:#33c493; --bad:#ef6d7e; --chip:#26335a;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;
+  min-height:100vh; padding:20px 16px 48px;
+}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{
+  border:2px solid transparent;background:var(--chip);color:var(--ink);
+  padding:7px 13px;border-radius:999px;font:inherit;font-size:.88rem;cursor:pointer;
+}
+.chip[aria-pressed="true"]{background:var(--front);color:var(--front-ink)}
+.chip:focus-visible,.btn:focus-visible,.card:focus-visible{outline:3px solid var(--back);outline-offset:2px}
+.stats{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin:6px 2px 10px}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.progress div{height:100%;background:var(--ok);width:0;transition:width .25s}
+.scene{perspective:1200px}
+.card{
+  position:relative;width:100%;min-height:300px;cursor:pointer;border:0;padding:0;background:none;
+  transform-style:preserve-3d;transition:transform .45s;font:inherit;text-align:left;display:block;
+}
+.card.flipped{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:18px;padding:26px 26px 22px;display:flex;flex-direction:column;justify-content:center;
+  box-shadow:0 2px 0 var(--line);
+}
+.face.f{background:var(--front);color:var(--front-ink)}
+.face.b{background:var(--back);color:var(--back-ink);transform:rotateY(180deg)}
+.tag{font-size:.8rem;opacity:.85;margin-bottom:12px}
+.q{font-size:1.45rem;line-height:1.35;font-weight:700}
+.a{font-size:1.25rem;line-height:1.45}
+.note{margin-top:14px;font-size:.92rem;line-height:1.45;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.35)}
+.hint{position:absolute;bottom:10px;right:16px;font-size:.78rem;opacity:.8}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.btn{
+  font:inherit;font-size:.92rem;padding:11px 8px;border-radius:12px;border:2px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;
+}
+.btn.ok{border-color:var(--ok);color:var(--ok)}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.btn:hover{background:var(--chip)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.done{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:28px;text-align:center}
+.done h2{margin:0 0 8px}
+.hidden{display:none}
+@media (max-width:520px){
+  .q{font-size:1.2rem}.a{font-size:1.1rem}.actions{grid-template-columns:repeat(2,1fr)}
+  .card{min-height:340px}
+}
+@media (prefers-reduced-motion: reduce){.card,.progress div{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Scratch: sprites &amp; costumes</h1>
+  <p class="sub">Part 3 — Sprites, scripts and block shapes. Click the card (or press Space) to flip. Use ← → to move, K = know it, R = review again.</p>
+
+  <div class="bar" id="filters" role="group" aria-label="Filter by topic"></div>
+
+  <div class="stats"><span id="pos"></span><span id="score"></span></div>
+  <div class="progress"><div id="bar"></div></div>
+
+  <div id="study">
+    <div class="scene">
+      <button class="card" id="card" aria-live="polite">
+        <div class="face f"><div class="tag" id="ftag"></div><div class="q" id="front"></div><div class="hint">flip</div></div>
+        <div class="face b"><div class="tag" id="btag"></div><div class="a" id="back"></div><div id="extra"></div></div>
+      </button>
+    </div>
+    <div class="actions">
+      <button class="btn" id="prev">Previous</button>
+      <button class="btn bad" id="again">Review again</button>
+      <button class="btn ok" id="know">I know it</button>
+      <button class="btn" id="next">Next</button>
+    </div>
+    <div class="tools">
+      <button class="chip" id="shuffle">Shuffle</button>
+      <button class="chip" id="reverse" aria-pressed="false">Show answer first</button>
+      <button class="chip" id="reset">Reset progress</button>
+    </div>
+  </div>
+
+  <div class="done hidden" id="done">
+    <h2>Deck finished</h2>
+    <p id="doneText"></p>
+    <button class="chip" id="restart">Review missed cards</button>
+    <button class="chip" id="restartAll">Start over</button>
+  </div>
+</div>
+
+<script>
+/* Each card: [topic, question, answer, optional note]. Notes add a little extra
+   explanation so the answer stays accurate and easy to remember. */
+const CARDS = [
+ // ---- Sprites
+ ["Sprites","What is a sprite?","An object or character in Scratch that can be programmed to perform actions using scripts."],
+ ["Sprites","Where do sprites appear in the Scratch interface?","In the Sprite Pane, below the Stage."],
+ ["Sprites","What does each sprite have of its own?","Its own scripts, costumes and sounds, and it can move on its own."],
+ ["Sprites","What actions can a sprite perform?","It can move, rotate, speak and interact with other sprites."],
+ ["Sprites","Can each sprite have its own scripts?","Yes. Every sprite has its own set of scripts."],
+ ["Sprites","Is the Stage a sprite?","No. The Stage is separate from the sprites."],
+ ["Sprites","What does the default Scratch project start with?","A cat sprite."],
+ ["Sprites","Can a sprite be duplicated?","Yes."],
+ ["Sprites","Where can sprites be imported from?","From the Scratch library."],
+ ["Sprites","Can a sprite detect collisions with other sprites?","Yes, using sensing blocks."],
+ ["Sprites","Can a sprite detect whether it is touching the edge of the Stage?","Yes, using the touching edge condition."],
+
+ // ---- Costumes and backdrops
+ ["Costumes","What is a costume?","Something that changes the appearance of a sprite."],
+ ["Costumes","How many costumes can one sprite have?","Multiple costumes."],
+ ["Costumes","What can switching costumes create?","The appearance of animation."],
+ ["Costumes","Where can users draw their own sprites?","In the costume editor."],
+ ["Costumes","What is a backdrop?","The background image of the Stage."],
+ ["Costumes","How many backdrops can a project have?","A project can have multiple backdrops."],
+
+ // ---- Scripts
+ ["Scripts","What is a script?","A collection, or \"stack\", of blocks that all interlock with one another."],
+ ["Scripts","Why are the blocks and their order in a script important?","They determine how sprites interact with each other and the Stage."],
+
+ // ---- Block shapes
+ ["Block Shapes","How many block shapes are there in Scratch?","Six: Hat, Stack, Boolean, Reporter, C and Cap."],
+ ["Block Shapes","What do Hat blocks do?","They start every script."],
+ ["Block Shapes","What shape is a Hat block?","A rounded top with a bump at the bottom, so blocks can only be placed below it."],
+ ["Block Shapes","How many Hat blocks are in the Scratch editor?","Eight: six in Events, one in Control, and one in My Blocks (if a custom block has been created)."],
+ ["Block Shapes","What do Stack blocks do?","They perform specific commands."],
+ ["Block Shapes","What shape is a Stack block?","A notch at the top and a bump at the bottom, so blocks can be placed above and below it."],
+ ["Block Shapes","How many Stack blocks are there?","62 — the most common block shape."],
+ ["Block Shapes","What do Boolean blocks do?","They act like conditions and report \"true\" or \"false\"."],
+ ["Block Shapes","What shape is a Boolean block?","An elongated hexagonal shape."],
+ ["Block Shapes","Where can Boolean blocks be inserted?","Into holes of other blocks with the same shape, or the shape of a Reporter block."],
+ ["Block Shapes","What do Reporter blocks do?","They act as values."],
+ ["Block Shapes","What shape is a Reporter block?","Rounded edges."],
+ ["Block Shapes","What can Reporter blocks hold?","Numbers and strings, and they can report a variable."],
+ ["Block Shapes","How many Reporter blocks can exist for a variable or list?","Theoretically an infinite number."],
+ ["Block Shapes","Where can Reporter blocks be inserted?","Into holes of other blocks with the same shape."],
+ ["Block Shapes","What do C blocks do?","Also called Wrap blocks, they loop the blocks inside them or check whether a condition is true."],
+ ["Block Shapes","What shape is a C block?","It takes the shape of a \"C\"."],
+ ["Block Shapes","How many C blocks are there, and where are they found?","Five, all in the Control category."],
+ ["Block Shapes","What are the two bottom styles of C blocks?","Bumped at the bottom (blocks can be attached below) or capped (no blocks can be placed below)."],
+ ["Block Shapes","What do Cap blocks do?","They end scripts."],
+ ["Block Shapes","What shape is a Cap block?","A notch at the top and a flat bottom, so no blocks can be placed below it."],
+ ["Block Shapes","How many Cap blocks are there, and where are they found?","Two, both in the Control category."]
+];
+
+const TOPICS = ["All", ...new Set(CARDS.map(c => c[0]))];
+
+let state = {topic:"All", deck:[], i:0, known:new Set(), missed:new Set(), flipped:false, reverse:false, review:false};
+const $ = id => document.getElementById(id);
+
+function build(){
+  const base = CARDS.map((c,idx)=>({idx,c})).filter(o => state.topic==="All" || o.c[0]===state.topic);
+  state.deck = state.review ? base.filter(o=>state.missed.has(o.idx)) : base;
+  state.i = 0; state.flipped = false;
+  render();
+}
+function renderFilters(){
+  const f = $("filters"); f.innerHTML = "";
+  TOPICS.forEach(t=>{
+    const b = document.createElement("button");
+    b.className="chip"; b.textContent=t; b.setAttribute("aria-pressed", String(state.topic===t));
+    b.onclick=()=>{state.topic=t; state.review=false; renderFilters(); build();};
+    f.appendChild(b);
+  });
+}
+function render(){
+  const total = state.deck.length;
+  const finished = total===0 || state.i>=total;
+  $("study").classList.toggle("hidden", finished);
+  $("done").classList.toggle("hidden", !finished);
+  const knownInDeck = state.deck.filter(o=>state.known.has(o.idx)).length;
+  $("bar").style.width = total ? (knownInDeck/total*100)+"%" : "0%";
+  $("score").textContent = `Known: ${knownInDeck} / ${total}`;
+  if(finished){
+    const miss = state.deck.filter(o=>state.missed.has(o.idx)).length;
+    $("doneText").textContent = total===0 ? "No cards to show here." : `You know ${knownInDeck} of ${total} cards. ${miss} marked for review.`;
+    $("restart").style.display = miss ? "" : "none";
+    $("pos").textContent = "";
+    return;
+  }
+  const o = state.deck[state.i], [topic,q,a,note] = o.c;
+  $("pos").textContent = `Card ${state.i+1} of ${total}`;
+  const first = state.reverse ? a : q, second = state.reverse ? q : a;
+  $("ftag").textContent = topic; $("btag").textContent = state.reverse ? "Question" : "Answer";
+  $("front").textContent = first; $("back").textContent = second;
+  let ex = "";
+  if(note) ex += `<div class="note">${note}</div>`;
+  $("extra").innerHTML = ex;
+  $("card").classList.toggle("flipped", state.flipped);
+}
+function flip(){state.flipped=!state.flipped; $("card").classList.toggle("flipped",state.flipped);}
+function go(d){state.i=Math.max(0,Math.min(state.deck.length, state.i+d)); state.flipped=false; render();}
+function mark(known){
+  const o=state.deck[state.i]; if(!o) return;
+  if(known){state.known.add(o.idx); state.missed.delete(o.idx);} else {state.missed.add(o.idx); state.known.delete(o.idx);}
+  go(1);
+}
+$("card").onclick=flip;
+$("next").onclick=()=>go(1); $("prev").onclick=()=>go(-1);
+$("know").onclick=()=>mark(true); $("again").onclick=()=>mark(false);
+$("shuffle").onclick=()=>{
+  for(let k=state.deck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[state.deck[k],state.deck[j]]=[state.deck[j],state.deck[k]];}
+  state.i=0; state.flipped=false; render();
+};
+$("reverse").onclick=e=>{state.reverse=!state.reverse; e.currentTarget.setAttribute("aria-pressed",state.reverse); state.flipped=false; render();};
+$("reset").onclick=()=>{state.known.clear(); state.missed.clear(); state.review=false; build();};
+$("restart").onclick=()=>{state.review=true; build();};
+$("restartAll").onclick=()=>{state.known.clear(); state.missed.clear(); state.review=false; build();};
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight") go(1);
+  else if(e.key==="ArrowLeft") go(-1);
+  else if(e.key===" "){e.preventDefault(); flip();}
+  else if(e.key.toLowerCase()==="k") mark(true);
+  else if(e.key.toLowerCase()==="r") mark(false);
+});
+renderFilters(); build();
+</script>
+</body>
+</html>
